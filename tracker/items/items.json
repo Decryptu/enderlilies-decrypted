@@ -1,0 +1,113 @@
+[
+  {
+    "name": "Guardian's Wings",
+    "type": "toggle",
+    "img": "images/items/dodge.png",
+    "codes": "dodge"
+  },
+  {
+    "name": "Guardian's Leap",
+    "type": "toggle",
+    "img": "images/items/djump.png",
+    "codes": "djump"
+  },
+  {
+    "name": "Dash",
+    "type": "toggle",
+    "img": "images/items/dash.png",
+    "codes": "dash"
+  },
+  {
+    "name": "Piercing Spectral Lance",
+    "type": "toggle",
+    "img": "images/items/pierce.png",
+    "codes": "pierce"
+  },
+  {
+    "name": "Giant's Hammer",
+    "type": "toggle",
+    "img": "images/items/slam.png",
+    "codes": "slam"
+  },
+  {
+    "name": "Witch's Bubble",
+    "type": "toggle",
+    "img": "images/items/swim.png",
+    "codes": "swim"
+  },
+  {
+    "name": "Bloody Knight's Claws",
+    "type": "toggle",
+    "img": "images/items/claw.png",
+    "codes": "claw"
+  },
+  {
+    "name": "Executioner's Hook",
+    "type": "toggle",
+    "img": "images/items/hook.png",
+    "codes": "hook"
+  },
+  {
+    "name": "Unlock",
+    "type": "toggle",
+    "img": "images/items/unlock.png",
+    "codes": "unlock"
+  },
+  {
+    "name": "Last Rites",
+    "type": "toggle",
+    "img": "images/items/ults.png",
+    "codes": "ults"
+  },
+  {
+    "name": "Guardian Silva",
+    "type": "toggle",
+    "img": "images/items/silva.png",
+    "codes": "silva"
+  },
+  {
+    "name": "Verboten Champion",
+    "type": "toggle",
+    "img": "images/items/champion.png",
+    "codes": "champion"
+  },
+  {
+    "name": "Incompetent Sinner",
+    "type": "toggle",
+    "img": "images/items/sinner.png",
+    "codes": "sinner"
+  },
+  {
+    "name": "Heretic's Mask",
+    "type": "toggle",
+    "img": "images/items/mask.png",
+    "codes": "mask"
+  },
+  {
+    "name": "White Priestess Statue",
+    "type": "toggle",
+    "img": "images/items/heal1.png",
+    "codes": "heal1"
+  },
+  {
+    "name": "White Priestess' Earrings",
+    "type": "toggle",
+    "img": "images/items/heal2.png",
+    "codes": "heal2"
+  },
+  {
+    "name": "Priestess' Doll",
+    "type": "toggle",
+    "img": "images/items/heal3.png",
+    "codes": "heal3"
+  },
+  {
+    "name": "Stone Tablet Fragment",
+    "type": "consumable",
+    "img": "images/items/tablet.png",
+    "codes": "tablet",
+    "max_quantity": 7,
+    "increment": 1,
+    "decrement": 1
+  }
+]

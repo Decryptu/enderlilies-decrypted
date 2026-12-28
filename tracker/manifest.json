@@ -1,0 +1,16 @@
+{
+  "name": "Ender Lilies Decrypted Tracker",
+  "game_name": "Ender Lilies",
+  "package_version": "1.0.0",
+  "package_uid": "enderlilies_decrypted_tracker",
+  "author": "Ender Lilies Decrypted contributors (informed by Lurch9229)",
+  "platform": "PC",
+  "variants": {
+    "standard": {
+      "display_name": "Archipelago Tracker",
+      "flags": [
+        "ap"
+      ]
+    }
+  }
+}

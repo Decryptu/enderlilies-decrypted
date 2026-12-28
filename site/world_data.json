@@ -1,0 +1,4765 @@
+{
+  "game": "Ender Lilies",
+  "world_version": "1.0.0",
+  "minimum_ap_version": "0.6.8",
+  "summary": {
+    "unique_items": 163,
+    "addressable_locations": 333,
+    "areas": {
+      "The Abyss": 11,
+      "Ruined Castle": 52,
+      "Catacombs": 43,
+      "White Parish": 20,
+      "Witch's Thicket": 38,
+      "Twin Spires": 43,
+      "Stockade": 41,
+      "Hinterlands": 4,
+      "Verboten Domain": 37,
+      "Cliffside Hamlet": 44
+    }
+  },
+  "options": [
+    {
+      "name": "starting_spirit",
+      "display_name": "Starting spirit",
+      "type": "Choice",
+      "default": "any_main_spirit",
+      "choices": [
+        "any_main_spirit",
+        "any_sub_spirit",
+        "umbral",
+        "gerrod",
+        "silva",
+        "julius",
+        "ulv",
+        "eleine",
+        "hoenir",
+        "faden",
+        "siegrid",
+        "youth",
+        "defender",
+        "bird",
+        "dog",
+        "archer",
+        "crypt",
+        "fungal",
+        "floral",
+        "sentinel",
+        "subject",
+        "executionner",
+        "sinner",
+        "champion",
+        "elder",
+        "chief",
+        "aegis",
+        "fellwyrm"
+      ],
+      "range_start": null,
+      "range_end": null,
+      "description": "Defines the spirit you start with, starting spirit will have infinite usage. default: Any Main Spirit"
+    },
+    {
+      "name": "starting_location",
+      "display_name": "Starting location",
+      "type": "Choice",
+      "default": "start",
+      "choices": [
+        "start",
+        "cellar",
+        "cathedral_cloister",
+        "saints_passage",
+        "crossroads",
+        "collapsed_shack",
+        "bridgehead",
+        "ruined_castle_cellar",
+        "guest_chamber",
+        "maelstrom_remparts",
+        "bastion_gates",
+        "courtyard",
+        "second_spire_chamber",
+        "monument_of_the_wind",
+        "mourninghall",
+        "dryad_lake",
+        "witchs_hermitage",
+        "covenhalls",
+        "bottom_of_the_well",
+        "charnel",
+        "ossuary",
+        "great_hall",
+        "aqueduct",
+        "cells",
+        "dark_chamber",
+        "execution_grounds",
+        "lab1",
+        "lab2"
+      ],
+      "range_start": null,
+      "range_end": null,
+      "description": "Defines where you start the game. default: Start"
+    },
+    {
+      "name": "item_pool_priority",
+      "display_name": "Prioritize Useful Items",
+      "type": "Choice",
+      "default": "useful",
+      "choices": [
+        "any",
+        "useful",
+        "all"
+      ],
+      "range_start": null,
+      "range_end": null,
+      "description": "Defines what items will be kept in the pool when there are more items than locations left Useful: Give priority to useful items over filler (Default). Any: Priority is the same for any non-progression items. All: Leave all items in the pool and let Archipelago pick"
+    },
+    {
+      "name": "goal",
+      "display_name": "Goal",
+      "type": "Choice",
+      "default": "ending_c",
+      "choices": [
+        "ending_a",
+        "ending_b",
+        "ending_c",
+        "any_ending"
+      ],
+      "range_start": null,
+      "range_end": null,
+      "description": "Goal to complete for Archipelago Ending A - Benevolence. Ending B - Journey's End. Ending C - Dawn Prayer. (Default) Any Ending: Achieving any Ending."
+    },
+    {
+      "name": "early_maneuver",
+      "display_name": "Force early maneuver",
+      "type": "Choice",
+      "default": "none",
+      "choices": [
+        "none",
+        "local",
+        "global"
+      ],
+      "range_start": null,
+      "range_end": null,
+      "description": "Defines if a maneuver item, e.g. claw, should be placed early. The goal of this option is to reduce possibility of early BK. local: Ensure that a maneuver item is in sphere 1 of the EL player. global: Ensure that a maneuver item is in sphere 1 of any player in the multiworld. none: Do nothing. (Default)"
+    },
+    {
+      "name": "shuffle_slots",
+      "display_name": "Shuffle relics costs",
+      "type": "Toggle",
+      "default": false,
+      "choices": [],
+      "range_start": null,
+      "range_end": null,
+      "description": "Shuffle the how many slots you need to equip each relics default: Off"
+    },
+    {
+      "name": "shuffle_enemies",
+      "display_name": "Shuffle Enemies",
+      "type": "Toggle",
+      "default": false,
+      "choices": [],
+      "range_start": null,
+      "range_end": null,
+      "description": "Shuffle enemies spawn location in each room default: Off"
+    },
+    {
+      "name": "minibosses_chapter",
+      "display_name": "Sub-spirits chapters",
+      "type": "Toggle",
+      "default": false,
+      "choices": [],
+      "range_start": null,
+      "range_end": null,
+      "description": "Increase the game difficulty whenever you defeat a Sub Spirit in Addition to Main Bosses default: Off"
+    },
+    {
+      "name": "ng_plus",
+      "display_name": "NG+ AI",
+      "type": "Toggle",
+      "default": false,
+      "choices": [],
+      "range_start": null,
+      "range_end": null,
+      "description": "Use NG+ AI for enemies with new patterns behaviours default: Off"
+    },
+    {
+      "name": "shuffle_upgrades",
+      "display_name": "Shuffle spirits upgrades",
+      "type": "Toggle",
+      "default": false,
+      "choices": [],
+      "range_start": null,
+      "range_end": null,
+      "description": "Shuffle what currency is required to upgrade each weapon default: Off"
+    },
+    {
+      "name": "force_ancient_souls",
+      "display_name": "Starter uses ancient souls",
+      "type": "Toggle",
+      "default": false,
+      "choices": [],
+      "range_start": null,
+      "range_end": null,
+      "description": "Upgrading your starting spirit will require ancient souls default: Off"
+    },
+    {
+      "name": "shuffle_bgm",
+      "display_name": "Random background music",
+      "type": "Toggle",
+      "default": false,
+      "choices": [],
+      "range_start": null,
+      "range_end": null,
+      "description": "Each room will have a random music from the BGM list default: Off"
+    },
+    {
+      "name": "start_chapter",
+      "display_name": "Starting chapter",
+      "type": "Range",
+      "default": 1,
+      "choices": [],
+      "range_start": 1,
+      "range_end": 10,
+      "description": "Defines starting chapter difficulty default: 1"
+    },
+    {
+      "name": "max_chapter",
+      "display_name": "Max chapter",
+      "type": "Range",
+      "default": 10,
+      "choices": [],
+      "range_start": 1,
+      "range_end": 10,
+      "description": "Defines max chapter difficulty that you can reach during gameplay default: 10"
+    },
+    {
+      "name": "stone_tablets_placement",
+      "display_name": "Stone tablets placement",
+      "type": "Choice",
+      "default": "any",
+      "choices": [
+        "any",
+        "region"
+      ],
+      "range_start": null,
+      "range_end": null,
+      "description": "any: Stone tablets can be anywhere. (Default) region: Force stone tablet to be placed locally one in each main regions."
+    },
+    {
+      "name": "balance_enemies",
+      "display_name": "Enemy Rebalance",
+      "type": "Toggle",
+      "default": false,
+      "choices": [],
+      "range_start": null,
+      "range_end": null,
+      "description": "Scale down some enemies locked to late game chapters when fought on lower chapters default: Off"
+    },
+    {
+      "name": "add_unused_items",
+      "display_name": "Add unused items",
+      "type": "Toggle",
+      "default": false,
+      "choices": [],
+      "range_start": null,
+      "range_end": null,
+      "description": "Add 7 unused relics and a +50HP jewel to the items pool default: Off"
+    },
+    {
+      "name": "dash_before_lance",
+      "display_name": "Dash before lance",
+      "type": "Toggle",
+      "default": false,
+      "choices": [],
+      "range_start": null,
+      "range_end": null,
+      "description": "Replace Dash and Piercing Spectral Lance with two Progressive Dash items so you always find Dash first. default: Off"
+    },
+    {
+      "name": "entrance_randomizer",
+      "display_name": "Randomize Entrances",
+      "type": "Toggle",
+      "default": false,
+      "choices": [],
+      "range_start": null,
+      "range_end": null,
+      "description": "Randomize every room entrances and exits, ensure transitions are two-ways so you can go back and forth default: Off"
+    },
+    {
+      "name": "death_link",
+      "display_name": "Death Link",
+      "type": "Toggle",
+      "default": false,
+      "choices": [],
+      "range_start": null,
+      "range_end": null,
+      "description": "When you die, everyone who enabled death link dies. Of course, the reverse is true too."
+    }
+  ],
+  "items": [
+    {
+      "name": "Guardian's Wings",
+      "key": "Aptitude.Dodge",
+      "code": 7434725,
+      "count": 1,
+      "group": "Action",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Executioner's Hook",
+      "key": "Aptitude.Hook",
+      "code": 7434726,
+      "count": 1,
+      "group": "Action",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Dash",
+      "key": "Aptitude.dash",
+      "code": 7434727,
+      "count": 1,
+      "group": "Action",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Piercing Spectral Lance",
+      "key": "Aptitude.dash_attack",
+      "code": 7434728,
+      "count": 1,
+      "group": "Action",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Witch's Bubble",
+      "key": "Aptitude.dive",
+      "code": 7434729,
+      "count": 1,
+      "group": "Action",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Unlock",
+      "key": "Aptitude.door_unlock",
+      "code": 7434730,
+      "count": 1,
+      "group": "Action",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Guardian's Leap",
+      "key": "Aptitude.double_jump",
+      "code": 7434731,
+      "count": 1,
+      "group": "Action",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Giant's Hammer",
+      "key": "Aptitude.pound_attack",
+      "code": 7434732,
+      "count": 1,
+      "group": "Action",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Last Rites",
+      "key": "Aptitude.special_attack",
+      "code": 7434733,
+      "count": 1,
+      "group": "Action",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Bloody Knight's Claws",
+      "key": "Aptitude.wallgrab",
+      "code": 7434734,
+      "count": 1,
+      "group": "Action",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Stone Tablet Fragment",
+      "key": "Generic.i_FinalPassivePart_Up",
+      "code": 7434735,
+      "count": 7,
+      "group": "Misc",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Priestess' Wish",
+      "key": "Generic.i_HealPower_Up",
+      "code": 7434736,
+      "count": 8,
+      "group": "Misc",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Chain of Sorcery",
+      "key": "Generic.i_PassiveSlot_Up",
+      "code": 7434737,
+      "count": 18,
+      "group": "Misc",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Stagnant Blight x100",
+      "key": "Generic.i_SpiritCurrencyLv1_L",
+      "code": 7434738,
+      "count": 12,
+      "group": "Residue",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Stagnant Blight x800",
+      "key": "Generic.i_SpiritCurrencyLv1_LL",
+      "code": 7434739,
+      "count": 5,
+      "group": "Residue",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Stagnant Blight x30",
+      "key": "Generic.i_SpiritCurrencyLv1_M",
+      "code": 7434740,
+      "count": 26,
+      "group": "Residue",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Stagnant Blight x10",
+      "key": "Generic.i_SpiritCurrencyLv1_S",
+      "code": 7434741,
+      "count": 49,
+      "group": "Residue",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Furious Blight x100",
+      "key": "Generic.i_SpiritCurrencyLv2_L",
+      "code": 7434742,
+      "count": 5,
+      "group": "Residue",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Furious Blight x800",
+      "key": "Generic.i_SpiritCurrencyLv2_LL",
+      "code": 7434743,
+      "count": 2,
+      "group": "Residue",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Furious Blight x30",
+      "key": "Generic.i_SpiritCurrencyLv2_M",
+      "code": 7434744,
+      "count": 11,
+      "group": "Residue",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Furious Blight x10",
+      "key": "Generic.i_SpiritCurrencyLv2_S",
+      "code": 7434745,
+      "count": 19,
+      "group": "Residue",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Ancient Soul x1",
+      "key": "Generic.i_SpiritCurrencyLv3_1",
+      "code": 7434746,
+      "count": 1,
+      "group": "Residue",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Ancient Soul x2",
+      "key": "Generic.i_SpiritCurrencyLv3_2",
+      "code": 7434747,
+      "count": 2,
+      "group": "Residue",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Amulet Fragment",
+      "key": "Parameter.i_maxHPUp_01",
+      "code": 7434748,
+      "count": 36,
+      "group": "Amulet",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Amulet Gem",
+      "key": "Parameter.i_maxHPUp_02",
+      "code": 7434749,
+      "count": 6,
+      "group": "Amulet",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Amulet Jewel",
+      "key": "Parameter.i_maxHPUp_03",
+      "code": 7434750,
+      "count": 1,
+      "group": "Amulet",
+      "classification": "useful",
+      "unused": true
+    },
+    {
+      "name": "Broken Music Box",
+      "key": "Passive.i_passive_dmgcut_LV1",
+      "code": 7434751,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Cracked Familiar Stone",
+      "key": "Passive.i_passive_dmgcut_LV2",
+      "code": 7434752,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Snowdrop Bracelet",
+      "key": "Passive.i_passive_dmgcut_LV3",
+      "code": 7434753,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Blighted Appendage",
+      "key": "Passive.i_passive_dmgup",
+      "code": 7434754,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Ancient Dragon Claw",
+      "key": "Passive.i_passive_dmgup_airborne",
+      "code": 7434755,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Unused Relic 1",
+      "key": "Passive.i_passive_dmgup_airborne_LV2",
+      "code": 7434756,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": true
+    },
+    {
+      "name": "Giant's Ring",
+      "key": "Passive.i_passive_dmgup_grounded",
+      "code": 7434757,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Unused Relic 2",
+      "key": "Passive.i_passive_dmgup_grounded_LV2",
+      "code": 7434758,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": true
+    },
+    {
+      "name": "Executioner's Gloves",
+      "key": "Passive.i_passive_dmgup_maxhp",
+      "code": 7434759,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Rusted Blue Ornament",
+      "key": "Passive.i_passive_dmgup_swimming",
+      "code": 7434760,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Bloodstained Ribbon",
+      "key": "Passive.i_passive_expup_1",
+      "code": 7434761,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Blightwreathed Blade",
+      "key": "Passive.i_passive_expup_2",
+      "code": 7434762,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "White Priestess Statue",
+      "key": "Passive.i_passive_heal_count_up_1",
+      "code": 7434763,
+      "count": 1,
+      "group": "Relic",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "White Priestess' Earrings",
+      "key": "Passive.i_passive_heal_count_up_2",
+      "code": 7434764,
+      "count": 1,
+      "group": "Relic",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Priestess' Doll",
+      "key": "Passive.i_passive_heal_count_up_3",
+      "code": 7434765,
+      "count": 1,
+      "group": "Relic",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Holy Spring Water",
+      "key": "Passive.i_passive_heal_power_up",
+      "code": 7434766,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Heretic's Mask",
+      "key": "Passive.i_passive_ignore_damage_area",
+      "code": 7434767,
+      "count": 1,
+      "group": "Relic",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Vibrant Plume",
+      "key": "Passive.i_passive_jump_height_up",
+      "code": 7434768,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Soiled Prayer Beads",
+      "key": "Passive.i_passive_maxhpup_LV1",
+      "code": 7434769,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Royal Aegis Crest",
+      "key": "Passive.i_passive_maxhpup_LV2",
+      "code": 7434770,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Unused Relic 3",
+      "key": "Passive.i_passive_maxhpup_LV3",
+      "code": 7434771,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": true
+    },
+    {
+      "name": "Ricorus' Ring",
+      "key": "Passive.i_passive_maxmpup",
+      "code": 7434772,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Spellbound Anklet",
+      "key": "Passive.i_passive_move_speed_up",
+      "code": 7434773,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Eldred's Ring",
+      "key": "Passive.i_passive_mp_restore_up_LV1",
+      "code": 7434774,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Lost Heirloom",
+      "key": "Passive.i_passive_override_skin_level",
+      "code": 7434775,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Blighted Phantom",
+      "key": "Passive.i_passive_override_skin_level_max",
+      "code": 7434776,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Fretia's Ring",
+      "key": "Passive.i_passive_parry",
+      "code": 7434777,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Iris' Ring",
+      "key": "Passive.i_passive_post_damage_invincibility",
+      "code": 7434778,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": true
+    },
+    {
+      "name": "Kilteus' Ring",
+      "key": "Passive.i_passive_recast_time_cut_LV1",
+      "code": 7434779,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Calivia's Ring",
+      "key": "Passive.i_passive_recast_time_cut_LV2",
+      "code": 7434780,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Unused Relic 4",
+      "key": "Passive.i_passive_recast_time_cut_LV3",
+      "code": 7434781,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": true
+    },
+    {
+      "name": "Immortal's Crest",
+      "key": "Passive.i_passive_regenHP_attack",
+      "code": 7434782,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Weathered Necklace",
+      "key": "Passive.i_passive_regenHP_kill",
+      "code": 7434783,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Nymphilia's Ring",
+      "key": "Passive.i_passive_shortheal",
+      "code": 7434784,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Manisa's Ring",
+      "key": "Passive.i_passive_spirit_maxcast_count_up_LV1",
+      "code": 7434785,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Aura's Ring",
+      "key": "Passive.i_passive_spirit_maxcast_count_up_LV2",
+      "code": 7434786,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Unused Relic 5",
+      "key": "Passive.i_passive_spirit_maxcast_count_up_LV3",
+      "code": 7434787,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": true
+    },
+    {
+      "name": "Unused Relic 6",
+      "key": "Passive.i_passive_stamina_up",
+      "code": 7434788,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": true
+    },
+    {
+      "name": "Decayed Crown",
+      "key": "Passive.i_passive_stunstamina_damage_up",
+      "code": 7434789,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Ruined Witch's Book",
+      "key": "Passive.i_passive_swim_fast",
+      "code": 7434790,
+      "count": 1,
+      "group": "Relic",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Headless Defender",
+      "key": "Spirit.s2002",
+      "code": 7434791,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Cliffside Hamlet Youth",
+      "key": "Spirit.s2012",
+      "code": 7434792,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Fallen Archer",
+      "key": "Spirit.s2022",
+      "code": 7434793,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "One-Eyed Royal Aegis",
+      "key": "Spirit.s2032",
+      "code": 7434794,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Incompetent Sinner",
+      "key": "Spirit.s2052",
+      "code": 7434795,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Hidden Test Subject",
+      "key": "Spirit.s2072",
+      "code": 7434796,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Castle Town Maiden",
+      "key": "Spirit.s2082",
+      "code": 7434797,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Chief Guardian",
+      "key": "Spirit.s2092",
+      "code": 7434798,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Western Merchant",
+      "key": "Spirit.s2102",
+      "code": 7434799,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Cliffside Hamlet Elder",
+      "key": "Spirit.s2112",
+      "code": 7434800,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Fungal Sorcerer",
+      "key": "Spirit.s2122",
+      "code": 7434801,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Floral Sorceress",
+      "key": "Spirit.s2132",
+      "code": 7434802,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Elder Crypt Keeper",
+      "key": "Spirit.s2162",
+      "code": 7434803,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Verboten Champion",
+      "key": "Spirit.s2172",
+      "code": 7434804,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Dark Executioner",
+      "key": "Spirit.s2182",
+      "code": 7434805,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Fallen Sentinel",
+      "key": "Spirit.s2192",
+      "code": 7434806,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Forsaken Fellwyrm",
+      "key": "Spirit.s2232",
+      "code": 7434807,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Umbral Knight",
+      "key": "Spirit.s5000",
+      "code": 7434808,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Guardian Siegrid",
+      "key": "Spirit.s5010",
+      "code": 7434809,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Guardian Silva",
+      "key": "Spirit.s5020",
+      "code": 7434810,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "progression",
+      "unused": false
+    },
+    {
+      "name": "Knight Captain Julius",
+      "key": "Spirit.s5030",
+      "code": 7434811,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Dark Witch Eleine",
+      "key": "Spirit.s5040",
+      "code": 7434812,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Gerrod, the Elder Warrior",
+      "key": "Spirit.s5050",
+      "code": 7434813,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Hoenir, Keeper of the Abyss",
+      "key": "Spirit.s5060",
+      "code": 7434814,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Ulv, the Mad Knight",
+      "key": "Spirit.s5070",
+      "code": 7434815,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Faden, the Heretic",
+      "key": "Spirit.s5080",
+      "code": 7434816,
+      "count": 1,
+      "group": "Spirit",
+      "classification": "useful",
+      "unused": false
+    },
+    {
+      "name": "Statue Inscription",
+      "key": "Tip.tip_001",
+      "code": 7434817,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Eleine's Letter",
+      "key": "Tip.tip_002",
+      "code": 7434818,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "On the Blighted 1",
+      "key": "Tip.tip_003",
+      "code": 7434819,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "On the Blighted 2",
+      "key": "Tip.tip_004",
+      "code": 7434820,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Groa's Letter",
+      "key": "Tip.tip_005",
+      "code": 7434821,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Hamlet Scrawl",
+      "key": "Tip.tip_006",
+      "code": 7434822,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Hamlet Request 1",
+      "key": "Tip.tip_007",
+      "code": 7434823,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Hamlet Request 2",
+      "key": "Tip.tip_008",
+      "code": 7434824,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "True Believer's Note",
+      "key": "Tip.tip_009",
+      "code": 7434825,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Coven Handbook",
+      "key": "Tip.tip_010",
+      "code": 7434826,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Lover's Letter",
+      "key": "Tip.tip_011",
+      "code": 7434827,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Tarnished Picture",
+      "key": "Tip.tip_012",
+      "code": 7434828,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Sorcerer's Notes",
+      "key": "Tip.tip_013",
+      "code": 7434829,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Forbidden Text Scrap",
+      "key": "Tip.tip_014",
+      "code": 7434830,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "The Parish Way 1",
+      "key": "Tip.tip_015",
+      "code": 7434831,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "The Parish Way 2",
+      "key": "Tip.tip_016",
+      "code": 7434832,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "The Parish Way 3",
+      "key": "Tip.tip_017",
+      "code": 7434833,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Adherent's Letter",
+      "key": "Tip.tip_018",
+      "code": 7434834,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Proof of Founding",
+      "key": "Tip.tip_019",
+      "code": 7434835,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "The Next White Priestess",
+      "key": "Tip.tip_020",
+      "code": 7434836,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Defense of the Twin Spires 1",
+      "key": "Tip.tip_021",
+      "code": 7434837,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Defense of the Twin Spires 2",
+      "key": "Tip.tip_022",
+      "code": 7434838,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "The Heirloom of Land's End",
+      "key": "Tip.tip_023",
+      "code": 7434839,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Fretia's Memoirs 1",
+      "key": "Tip.tip_024",
+      "code": 7434840,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Fretia's Memoirs 2",
+      "key": "Tip.tip_025",
+      "code": 7434841,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Fretia's Memoirs 3",
+      "key": "Tip.tip_026",
+      "code": 7434842,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Fretia's Memoirs 4",
+      "key": "Tip.tip_027",
+      "code": 7434843,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Fretia's Memoirs 5",
+      "key": "Tip.tip_028",
+      "code": 7434844,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Silva's Note 1",
+      "key": "Tip.tip_029",
+      "code": 7434845,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Silva's Note 2",
+      "key": "Tip.tip_030",
+      "code": 7434846,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Unfinished Note",
+      "key": "Tip.tip_031",
+      "code": 7434847,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Executioner's Vow",
+      "key": "Tip.tip_032",
+      "code": 7434848,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Slip of Paper",
+      "key": "Tip.tip_033",
+      "code": 7434849,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Executioner's Missive",
+      "key": "Tip.tip_034",
+      "code": 7434850,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Report from a Verboten Mage",
+      "key": "Tip.tip_035",
+      "code": 7434851,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "White Priestess' Bastion Letter",
+      "key": "Tip.tip_036",
+      "code": 7434852,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Bloodied Note 1",
+      "key": "Tip.tip_037",
+      "code": 7434853,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Bloodied Note 2",
+      "key": "Tip.tip_038",
+      "code": 7434854,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Bloodied Note 3",
+      "key": "Tip.tip_039",
+      "code": 7434855,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Monument Engraving",
+      "key": "Tip.tip_040",
+      "code": 7434856,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Note on the Castle Wall",
+      "key": "Tip.tip_041",
+      "code": 7434857,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "King of the First Age's Diary 1",
+      "key": "Tip.tip_042",
+      "code": 7434858,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "King of the First Age's Diary 2",
+      "key": "Tip.tip_043",
+      "code": 7434859,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "King of the First Age's Diary 3",
+      "key": "Tip.tip_044",
+      "code": 7434860,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "King of the First Age's Torn Note 1",
+      "key": "Tip.tip_045",
+      "code": 7434861,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "King of the First Age's Torn Note 2",
+      "key": "Tip.tip_046",
+      "code": 7434862,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Miriel's Blighted Letter",
+      "key": "Tip.tip_047",
+      "code": 7434863,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Verboten Domain Notice",
+      "key": "Tip.tip_048",
+      "code": 7434864,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Faden's Archives 1",
+      "key": "Tip.tip_049",
+      "code": 7434865,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Faden's Archives 2",
+      "key": "Tip.tip_050",
+      "code": 7434866,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Faden's Archives 3",
+      "key": "Tip.tip_051",
+      "code": 7434867,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Faden's Archives 4",
+      "key": "Tip.tip_052",
+      "code": 7434868,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Faden's Archives 5",
+      "key": "Tip.tip_053",
+      "code": 7434869,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Faden's Letter",
+      "key": "Tip.tip_054",
+      "code": 7434870,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Eleine's Diary 1",
+      "key": "Tip.tip_055",
+      "code": 7434871,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Eleine's Diary 2",
+      "key": "Tip.tip_056",
+      "code": 7434872,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Eleine's Diary 3",
+      "key": "Tip.tip_057",
+      "code": 7434873,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Hoenir's Diary 1",
+      "key": "Tip.tip_058",
+      "code": 7434874,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Hoenir's Diary 2",
+      "key": "Tip.tip_059",
+      "code": 7434875,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Hoenir's Diary 3",
+      "key": "Tip.tip_060",
+      "code": 7434876,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Writing on the Wall",
+      "key": "Tip.tip_061",
+      "code": 7434877,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "King's Note 1",
+      "key": "Tip.tip_062",
+      "code": 7434878,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "King's Note 2",
+      "key": "Tip.tip_063",
+      "code": 7434879,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Julius' Book",
+      "key": "Tip.tip_064",
+      "code": 7434880,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "The Deathless Pact",
+      "key": "Tip.tip_065",
+      "code": 7434881,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Silva's Blight-Stained Note 1",
+      "key": "Tip.tip_066",
+      "code": 7434882,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Silva's Blight-Stained Note 2",
+      "key": "Tip.tip_067",
+      "code": 7434883,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Restoring the Aegis Curio",
+      "key": "Tip.tip_068",
+      "code": 7434884,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Priestess' Castle Memo",
+      "key": "Tip.tip_069",
+      "code": 7434885,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Lily's Note",
+      "key": "Tip.tip_070",
+      "code": 7434886,
+      "count": 1,
+      "group": "Finding",
+      "classification": "filler",
+      "unused": false
+    },
+    {
+      "name": "Progressive Dash",
+      "key": "Aptitude.dash,Aptitude.dash_attack",
+      "code": 7434887,
+      "count": 0,
+      "group": "Action",
+      "classification": "progression",
+      "unused": false
+    }
+  ],
+  "locations": [
+    {
+      "name": "The Abyss 01 - Silva's Blight-Stained Note 1",
+      "address": 7434725,
+      "key": "Abyss_01_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_066",
+      "room": "The Abyss 01",
+      "area": "The Abyss"
+    },
+    {
+      "name": "The Abyss 01 - Furious Blight x100",
+      "address": 7434726,
+      "key": "Abyss_01_GAMEPLAY.BP_SCR_LV2M_2171_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_L",
+      "room": "The Abyss 01",
+      "area": "The Abyss"
+    },
+    {
+      "name": "The Abyss 02 - Amulet Fragment",
+      "address": 7434727,
+      "key": "Abyss_02_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "The Abyss 02",
+      "area": "The Abyss"
+    },
+    {
+      "name": "The Abyss 02 - Silva's Blight-Stained Note 2",
+      "address": 7434728,
+      "key": "Abyss_02_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_067",
+      "room": "The Abyss 02",
+      "area": "The Abyss"
+    },
+    {
+      "name": "The Abyss 02 - Fretia's Memoirs 5",
+      "address": 7434729,
+      "key": "Abyss_02_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_028",
+      "room": "The Abyss 02",
+      "area": "The Abyss"
+    },
+    {
+      "name": "The Abyss 02 - White Priestess' Earrings",
+      "address": 7434730,
+      "key": "Abyss_02_GAMEPLAY.BP_Interactable_Passive_healcountup_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_heal_count_up_2",
+      "room": "The Abyss 02",
+      "area": "The Abyss"
+    },
+    {
+      "name": "The Abyss 04 - Upper Stagnant Blight x100",
+      "address": 7434731,
+      "key": "Abyss_04_GAMEPLAY.BP_SCR_LV1L_2170_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_L",
+      "room": "The Abyss 04",
+      "area": "The Abyss"
+    },
+    {
+      "name": "The Abyss 04 - Lower Stagnant Blight x100",
+      "address": 7434732,
+      "key": "Abyss_04_GAMEPLAY.BP_SCR_LV1L_2170_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_L",
+      "room": "The Abyss 04",
+      "area": "The Abyss"
+    },
+    {
+      "name": "The Abyss 05 - Stone Tablet Fragment",
+      "address": 7434733,
+      "key": "Abyss_05_GAMEPLAY.BP_Interactable_Item_FinalPassivePart_2",
+      "group": "Tablet",
+      "vanilla_content": "Generic.i_FinalPassivePart_Up",
+      "room": "The Abyss 05",
+      "area": "The Abyss"
+    },
+    {
+      "name": "The Abyss 05 - The Deathless Pact",
+      "address": 7434734,
+      "key": "Abyss_05_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_065",
+      "room": "The Abyss 05",
+      "area": "The Abyss"
+    },
+    {
+      "name": "The Abyss 05 - Ancient Soul x2",
+      "address": 7434735,
+      "key": "Abyss_05_GAMEPLAY.BP_SCR_LV3S_5000_1",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv3_2",
+      "room": "The Abyss 05",
+      "area": "The Abyss"
+    },
+    {
+      "name": "Ruined Castle 01 - Castle Town Maiden",
+      "address": 7434736,
+      "key": "Castle_01_GAMEPLAY.BP_e2082_Dog",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2082",
+      "room": "Ruined Castle 01",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 01 - Priestess' Doll",
+      "address": 7434737,
+      "key": "Castle_01_GAMEPLAY.BP_Interactable_Passive_healcountup_4",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_heal_count_up_3",
+      "room": "Ruined Castle 01",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 01 - Decayed Crown",
+      "address": 7434738,
+      "key": "Castle_01_GAMEPLAY.BP_Interactable_Passive_Spirit_StunStaminaDamageUp_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_stunstamina_damage_up",
+      "room": "Ruined Castle 01",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 01 - Stagnant Blight x100",
+      "address": 7434739,
+      "key": "Castle_01_GAMEPLAY.BP_SCR_LV1L_2031_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_L",
+      "room": "Ruined Castle 01",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 01 - Furious Blight x100",
+      "address": 7434740,
+      "key": "Castle_01_GAMEPLAY.BP_SCR_LV2M_2001_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_L",
+      "room": "Ruined Castle 01",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 02 - Amulet Fragment",
+      "address": 7434741,
+      "key": "Castle_02_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Ruined Castle 02",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 02 - Stagnant Blight x30",
+      "address": 7434742,
+      "key": "Castle_02_GAMEPLAY.BP_SCR_LV1M_2000_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Ruined Castle 02",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 03 - Amulet Fragment",
+      "address": 7434743,
+      "key": "Castle_03_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Ruined Castle 03",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 03 - Stagnant Blight x30",
+      "address": 7434744,
+      "key": "Castle_03_GAMEPLAY.BP_SCR_LV1M_2001_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Ruined Castle 03",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 04 - Report from a Verboten Mage",
+      "address": 7434745,
+      "key": "Castle_04_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_035",
+      "room": "Ruined Castle 04",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 06 - Royal Aegis Crest",
+      "address": 7434746,
+      "key": "Castle_06_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_maxhpup_LV2",
+      "room": "Ruined Castle 06",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 06 - Stagnant Blight x30",
+      "address": 7434747,
+      "key": "Castle_06_GAMEPLAY.BP_SCR_LV1L_2030_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Ruined Castle 06",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 07 - Proof of Founding",
+      "address": 7434748,
+      "key": "Castle_07_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_019",
+      "room": "Ruined Castle 07",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 08 - Chain of Sorcery",
+      "address": 7434749,
+      "key": "Castle_08_GAMEPLAY.BP_Interactable_Item_PassiveSlot_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Ruined Castle 08",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 08 - Blightwreathed Blade",
+      "address": 7434750,
+      "key": "Castle_08_GAMEPLAY.BP_Interactable_Passive_expup_5",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_expup_2",
+      "room": "Ruined Castle 08",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 08 - Stagnant Blight x10",
+      "address": 7434751,
+      "key": "Castle_08_GAMEPLAY.BP_SCR_LV1M_2000_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Ruined Castle 08",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 08 - Upper Stagnant Blight x10",
+      "address": 7434752,
+      "key": "Castle_08_GAMEPLAY.BP_SCR_LV1M_2000_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Ruined Castle 08",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 08 - Lower Stagnant Blight x10",
+      "address": 7434753,
+      "key": "Castle_08_GAMEPLAY.BP_SCR_LV1S_2010_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Ruined Castle 08",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 09 - Furious Blight x30",
+      "address": 7434754,
+      "key": "Castle_09_GAMEPLAY.BP_SCR_LV2M_2000_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_M",
+      "room": "Ruined Castle 09",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 10 - Julius' Book",
+      "address": 7434755,
+      "key": "Castle_10_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_064",
+      "room": "Ruined Castle 10",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 10 - Stagnant Blight x30",
+      "address": 7434756,
+      "key": "Castle_10_GAMEPLAY.BP_SCR_LV1M_2000_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Ruined Castle 10",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 12 - Chain of Sorcery",
+      "address": 7434757,
+      "key": "Castle_12_GAMEPLAY.BP_Interactable_Item_PassiveSlot_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Ruined Castle 12",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 12 - King of the First Age's Diary 1",
+      "address": 7434758,
+      "key": "Castle_12_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_042",
+      "room": "Ruined Castle 12",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 12 - King of the First Age's Diary 2",
+      "address": 7434759,
+      "key": "Castle_12_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_043",
+      "room": "Ruined Castle 12",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 12 - Stagnant Blight x30",
+      "address": 7434760,
+      "key": "Castle_12_GAMEPLAY.BP_SCR_LV1M_2001_1",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Ruined Castle 12",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 13 - Amulet Gem",
+      "address": 7434761,
+      "key": "Castle_13_GAMEPLAY.BP_Interactable_Item_MaxHPUp_02_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_02",
+      "room": "Ruined Castle 13",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 14 - Amulet Fragment",
+      "address": 7434762,
+      "key": "Castle_14_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Ruined Castle 14",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 14 - Stagnant Blight x100",
+      "address": 7434763,
+      "key": "Castle_14_GAMEPLAY.BP_SCR_LV1L_2220_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_L",
+      "room": "Ruined Castle 14",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 14 - Furious Blight x800",
+      "address": 7434764,
+      "key": "Castle_14_GAMEPLAY.BP_SCR_LV2LL_0000_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_LL",
+      "room": "Ruined Castle 14",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 15 - Priestess' Wish",
+      "address": 7434765,
+      "key": "Castle_15_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_HealPower_Up",
+      "room": "Ruined Castle 15",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 15 - Priestess' Castle Memo",
+      "address": 7434766,
+      "key": "Castle_15_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_069",
+      "room": "Ruined Castle 15",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 16 - One-Eyed Royal Aegis",
+      "address": 7434767,
+      "key": "Castle_16_GAMEPLAY.BP_e2032_BigKnight",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2032",
+      "room": "Ruined Castle 16",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 16 - 2nd Stagnant Blight x10",
+      "address": 7434768,
+      "key": "Castle_16_GAMEPLAY.BP_SCR_LV1M_2190_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Ruined Castle 16",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 16 - 5th Stagnant Blight x10",
+      "address": 7434769,
+      "key": "Castle_16_GAMEPLAY.BP_SCR_LV1M_2190_4",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Ruined Castle 16",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 16 - 9th Stagnant Blight x10",
+      "address": 7434770,
+      "key": "Castle_16_GAMEPLAY.BP_SCR_LV1M_2190_6",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Ruined Castle 16",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 16 - 1st Stagnant Blight x10",
+      "address": 7434771,
+      "key": "Castle_16_GAMEPLAY.BP_SCR_LV1M_2190_7",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Ruined Castle 16",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 16 - 8th Stagnant Blight x10",
+      "address": 7434772,
+      "key": "Castle_16_GAMEPLAY.BP_SCR_LV1M_2191_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Ruined Castle 16",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 16 - 3rd Stagnant Blight x10",
+      "address": 7434773,
+      "key": "Castle_16_GAMEPLAY.BP_SCR_LV1S_2100_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Ruined Castle 16",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 16 - 7th Stagnant Blight x10",
+      "address": 7434774,
+      "key": "Castle_16_GAMEPLAY.BP_SCR_LV1S_2100_4",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Ruined Castle 16",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 16 - 6th Stagnant Blight x10",
+      "address": 7434775,
+      "key": "Castle_16_GAMEPLAY.BP_SCR_LV1S_2100_6",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Ruined Castle 16",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 16 - 4th Stagnant Blight x10",
+      "address": 7434776,
+      "key": "Castle_16_GAMEPLAY.BP_SCR_LV1S_2101_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Ruined Castle 16",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 16 - 10th Stagnant Blight x10",
+      "address": 7434777,
+      "key": "Castle_16_GAMEPLAY.BP_SCR_LV1S_2101_4",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Ruined Castle 16",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 17 - Stagnant Blight x30",
+      "address": 7434778,
+      "key": "Castle_17_GAMEPLAY.BP_SCR_LV1M_2000_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Ruined Castle 17",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 18 - Amulet Fragment",
+      "address": 7434779,
+      "key": "Castle_18_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Ruined Castle 18",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 18 - King's Note 2",
+      "address": 7434780,
+      "key": "Castle_18_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_063",
+      "room": "Ruined Castle 18",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 18 - Eldred's Ring",
+      "address": 7434781,
+      "key": "Castle_18_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_mp_restore_up_LV1",
+      "room": "Ruined Castle 18",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 18 - Furious Blight x100",
+      "address": 7434782,
+      "key": "Castle_18_GAMEPLAY.BP_SCR_LV2L_2221_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_L",
+      "room": "Ruined Castle 18",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 19 - King's Note 1",
+      "address": 7434783,
+      "key": "Castle_19_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_062",
+      "room": "Ruined Castle 19",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 20 - Knight Captain Julius",
+      "address": 7434784,
+      "key": "Castle_20_GAMEPLAY.BP_e5030_Leader",
+      "group": "Boss",
+      "vanilla_content": "Spirit.s5030",
+      "room": "Ruined Castle 20",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 21 - King of the First Age's Diary 3",
+      "address": 7434785,
+      "key": "Castle_21_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_044",
+      "room": "Ruined Castle 21",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 21 - Stone Tablet Fragment",
+      "address": 7434786,
+      "key": "Castle_21_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Tablet",
+      "vanilla_content": "Generic.i_FinalPassivePart_Up",
+      "room": "Ruined Castle 21",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Ruined Castle 21 - Stagnant Blight x100",
+      "address": 7434787,
+      "key": "Castle_21_GEO.BP_SCR_LV1L_2120_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_L",
+      "room": "Ruined Castle 21",
+      "area": "Ruined Castle"
+    },
+    {
+      "name": "Catacombs 01 - Fretia's Ring",
+      "address": 7434788,
+      "key": "Cave_01_GAMEPLAY.BP_Interactable_Passive_Parry_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_parry",
+      "room": "Catacombs 01",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 01 - Furious Blight x800",
+      "address": 7434789,
+      "key": "Cave_01_GAMEPLAY.BP_SCR_LV2LL_0000_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_LL",
+      "room": "Catacombs 01",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 02 - Stagnant Blight x30",
+      "address": 7434790,
+      "key": "Cave_02_GAMEPLAY.BP_SCR_LV1M_2160_1",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Catacombs 02",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 02 - Stagnant Blight x10",
+      "address": 7434791,
+      "key": "Cave_02_GAMEPLAY.BP_SCR_LV1S_2020_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Catacombs 02",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 03 - Defense of the Twin Spires 2",
+      "address": 7434792,
+      "key": "Cave_03_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_022",
+      "room": "Catacombs 03",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 03 - Fretia's Memoirs 4",
+      "address": 7434793,
+      "key": "Cave_03_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_027",
+      "room": "Catacombs 03",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 04 - Amulet Fragment",
+      "address": 7434794,
+      "key": "Cave_04_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Catacombs 04",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 05 - Furious Blight x10",
+      "address": 7434795,
+      "key": "Cave_05_GAMEPLAY.BP_SCR_LV1M_2161_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Catacombs 05",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 06 - Fretia's Memoirs 2",
+      "address": 7434796,
+      "key": "Cave_06_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_025",
+      "room": "Catacombs 06",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 06 - Fretia's Memoirs 1",
+      "address": 7434797,
+      "key": "Cave_06_GAMEPLAY.BP_Interactable_Item_Tip5",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_024",
+      "room": "Catacombs 06",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 06 - Kilteus' Ring",
+      "address": 7434798,
+      "key": "Cave_06_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_recast_time_cut_LV1",
+      "room": "Catacombs 06",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 07 - Elder Crypt Keeper",
+      "address": 7434799,
+      "key": "Cave_07_GAMEPLAY.BP_e2162_Spider",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2162",
+      "room": "Catacombs 07",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 07 - Stagnant Blight x10",
+      "address": 7434800,
+      "key": "Cave_07_GAMEPLAY.BP_SCR_LV1M_2161_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Catacombs 07",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 08 - Amulet Fragment",
+      "address": 7434801,
+      "key": "Cave_08_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Catacombs 08",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 09 - Amulet Fragment",
+      "address": 7434802,
+      "key": "Cave_09_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Catacombs 09",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 09 - Chain of Sorcery",
+      "address": 7434803,
+      "key": "Cave_09_GAMEPLAY.BP_Interactable_Item_PassiveSlot_Drop",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Catacombs 09",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 10 - Amulet Fragment",
+      "address": 7434804,
+      "key": "Cave_10_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Catacombs 10",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 10 - Stagnant Blight x10",
+      "address": 7434805,
+      "key": "Cave_10_GAMEPLAY.BP_SCR_LV1S_2011_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Catacombs 10",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 11 - Silva's Note 2",
+      "address": 7434806,
+      "key": "Cave_11_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_030",
+      "room": "Catacombs 11",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 11 - Stagnant Blight x10",
+      "address": 7434807,
+      "key": "Cave_11_GAMEPLAY.BP_SCR_LV1M_2161_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Catacombs 11",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 11 - Furious Blight x10",
+      "address": 7434808,
+      "key": "Cave_11_GAMEPLAY.BP_SCR_LV2M_2050_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Catacombs 11",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 12 - Stone Tablet Fragment",
+      "address": 7434809,
+      "key": "Cave_12_GAMEPLAY.BP_Interactable_Item_FinalPassivePart_2",
+      "group": "Tablet",
+      "vanilla_content": "Generic.i_FinalPassivePart_Up",
+      "room": "Catacombs 12",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 13 - Silva's Note 1",
+      "address": 7434810,
+      "key": "Cave_13_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_029",
+      "room": "Catacombs 13",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 13 - Furious Blight x30",
+      "address": 7434811,
+      "key": "Cave_13_GAMEPLAY.BP_SCR_LV2L_2091_4",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_M",
+      "room": "Catacombs 13",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 13 - Furious Blight x10",
+      "address": 7434812,
+      "key": "Cave_13_GAMEPLAY.BP_SCR_LV2M_2161_5",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Catacombs 13",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 14 - Stagnant Blight x10",
+      "address": 7434813,
+      "key": "Cave_14_GAMEPLAY.BP_SCR_LV1S_2020_7",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Catacombs 14",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 15 - Defense of the Twin Spires 1",
+      "address": 7434814,
+      "key": "Cave_15_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_021",
+      "room": "Catacombs 15",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 15 - Right Stagnant Blight x10",
+      "address": 7434815,
+      "key": "Cave_15_GAMEPLAY.BP_SCR_LV1L_2070_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Catacombs 15",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 15 - Left Stagnant Blight x10",
+      "address": 7434816,
+      "key": "Cave_15_GAMEPLAY.BP_SCR_LV1S_2020_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Catacombs 15",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 16 - The Next White Priestess",
+      "address": 7434817,
+      "key": "Cave_16_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_020",
+      "room": "Catacombs 16",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 16 - Stagnant Blight x30",
+      "address": 7434818,
+      "key": "Cave_16_GAMEPLAY.BP_SCR_LV1L_2091_5",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Catacombs 16",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 17 - Ancient Soul x2",
+      "address": 7434819,
+      "key": "Cave_17_GAMEPLAY.BP_SCR_LV3M_5000_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv3_2",
+      "room": "Catacombs 17",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 18 - Holy Spring Water",
+      "address": 7434820,
+      "key": "Cave_18_GAMEPLAY.BP_Interactable_Passive_healpowerup_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_heal_power_up",
+      "room": "Catacombs 18",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 19 - Fallen Archer",
+      "address": 7434821,
+      "key": "Cave_19_GAMEPLAY.BP_e2022_Soldier",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2022",
+      "room": "Catacombs 19",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 19 - Priestess' Wish",
+      "address": 7434822,
+      "key": "Cave_19_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_HealPower_Up",
+      "room": "Catacombs 19",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 19 - Chain of Sorcery",
+      "address": 7434823,
+      "key": "Cave_19_GAMEPLAY.BP_Interactable_Item_PassiveSlot_Drop",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Catacombs 19",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 20 - Amulet Fragment",
+      "address": 7434824,
+      "key": "Cave_20_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Catacombs 20",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 20 - The Heirloom of Land's End",
+      "address": 7434825,
+      "key": "Cave_20_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_023",
+      "room": "Catacombs 20",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 20 - Stagnant Blight x10",
+      "address": 7434826,
+      "key": "Cave_20_GAMEPLAY.BP_SCR_LV1S_2011_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Catacombs 20",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 21 - White Priestess Statue",
+      "address": 7434827,
+      "key": "Cave_21_GAMEPLAY.BP_Interactable_Passive_healcountup_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_heal_count_up_1",
+      "room": "Catacombs 21",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 22 - Fretia's Memoirs 3",
+      "address": 7434828,
+      "key": "Cave_22_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_026",
+      "room": "Catacombs 22",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 23 - Guardian Silva",
+      "address": 7434829,
+      "key": "Cave_23_GAMEPLAY.BP_e5021_OlderSister",
+      "group": "Boss",
+      "vanilla_content": "Spirit.s5020",
+      "room": "Catacombs 23",
+      "area": "Catacombs"
+    },
+    {
+      "name": "Catacombs 23 - Unfinished Note",
+      "address": 7434830,
+      "key": "Cave_23_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_031",
+      "room": "Catacombs 23",
+      "area": "Catacombs"
+    },
+    {
+      "name": "White Parish 02 - Amulet Fragment",
+      "address": 7434831,
+      "key": "Church_02_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "White Parish 02",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 02 - Eleine's Letter",
+      "address": 7434832,
+      "key": "Church_02_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_002",
+      "room": "White Parish 02",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 03 - Guardian Siegrid",
+      "address": 7434833,
+      "key": "Church_03_GAMEPLAY.BP_e5011_YoungerSister",
+      "group": "Boss",
+      "vanilla_content": "Spirit.s5010",
+      "room": "White Parish 03",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 04 - Groa's Letter",
+      "address": 7434834,
+      "key": "Church_04_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_005",
+      "room": "White Parish 04",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 05 - Soiled Prayer Beads",
+      "address": 7434835,
+      "key": "Church_05_GAMEPLAY.BP_Interactable_Passive_MaxHPUp_Lv1_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_maxhpup_LV1",
+      "room": "White Parish 05",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 07 - Cliffside Hamlet Youth",
+      "address": 7434836,
+      "key": "Church_07_GAMEPLAY.BP_e2012_Slime_Unique",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2012",
+      "room": "White Parish 07",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 07 - Chain of Sorcery",
+      "address": 7434837,
+      "key": "Church_07_GAMEPLAY.BP_Interactable_Item_PassiveSlot_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "White Parish 07",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 08 - Amulet Fragment",
+      "address": 7434838,
+      "key": "Church_08_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "White Parish 08",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 08 - The Parish Way 2",
+      "address": 7434839,
+      "key": "Church_08_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_016",
+      "room": "White Parish 08",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 09 - Chief Guardian",
+      "address": 7434840,
+      "key": "Church_09_GAMEPLAY.BP_e2092_Priest",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2092",
+      "room": "White Parish 09",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 09 - Vibrant Plume",
+      "address": 7434841,
+      "key": "Church_09_GAMEPLAY.BP_Interactable_Passive_JumpHeightUp_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_jump_height_up",
+      "room": "White Parish 09",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 09 - Furious Blight x30",
+      "address": 7434842,
+      "key": "Church_09_GAMEPLAY.BP_SCR_LV2M_2001_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_M",
+      "room": "White Parish 09",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 10 - On the Blighted 1",
+      "address": 7434843,
+      "key": "Church_10_GAMEPLAY.BP_Interactable_Item_Tip_2",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_003",
+      "room": "White Parish 10",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 10 - On the Blighted 2",
+      "address": 7434844,
+      "key": "Church_10_GAMEPLAY.BP_Interactable_Item_Tip2",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_004",
+      "room": "White Parish 10",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 11 - Amulet Fragment",
+      "address": 7434845,
+      "key": "Church_11_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "White Parish 11",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 11 - The Parish Way 1",
+      "address": 7434846,
+      "key": "Church_11_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_015",
+      "room": "White Parish 11",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 12 - Statue Inscription",
+      "address": 7434847,
+      "key": "Church_12_GAMEPLAY.BP_Interactable_Item_Tip1",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_001",
+      "room": "White Parish 12",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 13 - Restoring the Aegis Curio",
+      "address": 7434848,
+      "key": "Church_13_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_068",
+      "room": "White Parish 13",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 14 - Priestess' Wish",
+      "address": 7434849,
+      "key": "Church_14_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_HealPower_Up",
+      "room": "White Parish 14",
+      "area": "White Parish"
+    },
+    {
+      "name": "White Parish 14 - Lily's Note",
+      "address": 7434850,
+      "key": "Church_14_GAMEPLAY.BP_Interactable_Item_Tip5",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_070",
+      "room": "White Parish 14",
+      "area": "White Parish"
+    },
+    {
+      "name": "Witch's Thicket 02 - Stagnant Blight x10",
+      "address": 7434851,
+      "key": "Forest_02_GAMEPLAY.BP_SCR_LV1S_2130_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Witch's Thicket 02",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 03 - Amulet Fragment",
+      "address": 7434852,
+      "key": "Forest_03_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Witch's Thicket 03",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 03 - Chain of Sorcery",
+      "address": 7434853,
+      "key": "Forest_03_GAMEPLAY.BP_Interactable_Item_PassiveSlot_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Witch's Thicket 03",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 04 - Amulet Fragment",
+      "address": 7434854,
+      "key": "Forest_04_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Witch's Thicket 04",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 04 - Rusted Blue Ornament",
+      "address": 7434855,
+      "key": "Forest_04_GAMEPLAY.BP_Interactable_Passive_dmgup_swimming_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_dmgup_swimming",
+      "room": "Witch's Thicket 04",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 04 - Stagnant Blight x10",
+      "address": 7434856,
+      "key": "Forest_04_GAMEPLAY.BP_SCR_LV1S_2100_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Witch's Thicket 04",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 05 - Coven Handbook",
+      "address": 7434857,
+      "key": "Forest_05_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_010",
+      "room": "Witch's Thicket 05",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 06 - Fungal Sorcerer",
+      "address": 7434858,
+      "key": "Forest_06_GAMEPLAY.BP_e2122_Fungus",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2122",
+      "room": "Witch's Thicket 06",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 06 - Lover's Letter",
+      "address": 7434859,
+      "key": "Forest_06_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_011",
+      "room": "Witch's Thicket 06",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 06 - Furious Blight x10",
+      "address": 7434860,
+      "key": "Forest_06_GAMEPLAY.BP_SCR_LV2M_2120_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Witch's Thicket 06",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 07 - Amulet Fragment",
+      "address": 7434861,
+      "key": "Forest_07_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Witch's Thicket 07",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 07 - Stagnant Blight x30",
+      "address": 7434862,
+      "key": "Forest_07_GAMEPLAY.BP_SCR_LV1S_2121_1",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Witch's Thicket 07",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 07 - Stagnant Blight x10",
+      "address": 7434863,
+      "key": "Forest_07_GAMEPLAY.BP_SCR_LV1S_2130_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Witch's Thicket 07",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 08 - Manisa's Ring",
+      "address": 7434864,
+      "key": "Forest_08_GAMEPLAY.BP_Interactable_Passive_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_spirit_maxcast_count_up_LV1",
+      "room": "Witch's Thicket 08",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 08 - Cracked Familiar Stone",
+      "address": 7434865,
+      "key": "Forest_08_GAMEPLAY.BP_Interactable_Passive_Treasure2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_dmgcut_LV2",
+      "room": "Witch's Thicket 08",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 08 - Furious Blight x10",
+      "address": 7434866,
+      "key": "Forest_08_GAMEPLAY.BP_SCR_LV2M_2120_1",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Witch's Thicket 08",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 09 - Priestess' Wish",
+      "address": 7434867,
+      "key": "Forest_09_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_HealPower_Up",
+      "room": "Witch's Thicket 09",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 09 - Tarnished Picture",
+      "address": 7434868,
+      "key": "Forest_09_GAMEPLAY.BP_Interactable_Item_Tip1",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_012",
+      "room": "Witch's Thicket 09",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 09 - Furious Blight x10",
+      "address": 7434869,
+      "key": "Forest_09_GAMEPLAY.BP_SCR_LV2S_2130_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Witch's Thicket 09",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 10 - Sorcerer's Notes",
+      "address": 7434870,
+      "key": "Forest_10_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_013",
+      "room": "Witch's Thicket 10",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 11 - Floral Sorceress",
+      "address": 7434871,
+      "key": "Forest_11_GAMEPLAY.BP_e2132_Mandrake",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2132",
+      "room": "Witch's Thicket 11",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 11 - Amulet Fragment",
+      "address": 7434872,
+      "key": "Forest_11_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Witch's Thicket 11",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 11 - Chain of Sorcery",
+      "address": 7434873,
+      "key": "Forest_11_GAMEPLAY.BP_Interactable_Item_PassiveSlot_Drop",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Witch's Thicket 11",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 11 - Ruined Witch's Book",
+      "address": 7434874,
+      "key": "Forest_11_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_swim_fast",
+      "room": "Witch's Thicket 11",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 11 - Stagnant Blight x30",
+      "address": 7434875,
+      "key": "Forest_11_GAMEPLAY.BP_SCR_LV1M_2120_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Witch's Thicket 11",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 11 - Stagnant Blight x10",
+      "address": 7434876,
+      "key": "Forest_11_GAMEPLAY.BP_SCR_LV1S_2130_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Witch's Thicket 11",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 12 - Amulet Fragment",
+      "address": 7434877,
+      "key": "Forest_12_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Witch's Thicket 12",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 12 - Stagnant Blight x10",
+      "address": 7434878,
+      "key": "Forest_12_GAMEPLAY.BP_SCR_LV1M_2131_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Witch's Thicket 12",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 13 - Stagnant Blight x10",
+      "address": 7434879,
+      "key": "Forest_13_GAMEPLAY.BP_SCR_LV1S_2130_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Witch's Thicket 13",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 14 - The Parish Way 3",
+      "address": 7434880,
+      "key": "Forest_14_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_017",
+      "room": "Witch's Thicket 14",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 15 - Dark Witch Eleine",
+      "address": 7434881,
+      "key": "Forest_15_GAMEPLAY.BP_e5040_Witch",
+      "group": "Boss",
+      "vanilla_content": "Spirit.s5040",
+      "room": "Witch's Thicket 15",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 16 - Eleine's Diary 3",
+      "address": 7434882,
+      "key": "Forest_16_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_057",
+      "room": "Witch's Thicket 16",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 16 - Stone Tablet Fragment",
+      "address": 7434883,
+      "key": "Forest_16_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Tablet",
+      "vanilla_content": "Generic.i_FinalPassivePart_Up",
+      "room": "Witch's Thicket 16",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 16 - Stagnant Blight x800",
+      "address": 7434884,
+      "key": "Forest_16_GAMEPLAY.BP_SCR_LV1LL_0000_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_LL",
+      "room": "Witch's Thicket 16",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 17 - Amulet Gem",
+      "address": 7434885,
+      "key": "Forest_17_GAMEPLAY.BP_Interactable_Item_MaxHPUp_02_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_02",
+      "room": "Witch's Thicket 17",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 17 - Eleine's Diary 2",
+      "address": 7434886,
+      "key": "Forest_17_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_056",
+      "room": "Witch's Thicket 17",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 17 - Spellbound Anklet",
+      "address": 7434887,
+      "key": "Forest_17_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_move_speed_up",
+      "room": "Witch's Thicket 17",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Witch's Thicket 17 - Eleine's Diary 1",
+      "address": 7434888,
+      "key": "Forest_17_Map.BP_Interactable_Item_Tip5",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_055",
+      "room": "Witch's Thicket 17",
+      "area": "Witch's Thicket"
+    },
+    {
+      "name": "Twin Spires 01 - Fallen Sentinel",
+      "address": 7434889,
+      "key": "Fort_01_GAMEPLAY.BP_e2192_Gargoyle",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2192",
+      "room": "Twin Spires 01",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 01 - Furious Blight x30",
+      "address": 7434890,
+      "key": "Fort_01_GAMEPLAY.BP_SCR_LV1M_2190_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_M",
+      "room": "Twin Spires 01",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 02 - Stagnant Blight x10",
+      "address": 7434891,
+      "key": "Fort_02_GAMEPLAY.BP_SCR_LV1S_2021_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Twin Spires 02",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 02 - Furious Blight x10",
+      "address": 7434892,
+      "key": "Fort_02_GAMEPLAY.BP_SCR_LV2S_2021_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Twin Spires 02",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 03 - Bloodied Note 1",
+      "address": 7434893,
+      "key": "Fort_03_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_037",
+      "room": "Twin Spires 03",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 04 - Stagnant Blight x100",
+      "address": 7434894,
+      "key": "Fort_04_GAMEPLAY.BP_SCR_LV1L_2230_8",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_L",
+      "room": "Twin Spires 04",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 05 - Amulet Fragment",
+      "address": 7434895,
+      "key": "Fort_05_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Twin Spires 05",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 05 - Chain of Sorcery",
+      "address": 7434896,
+      "key": "Fort_05_GAMEPLAY.BP_Interactable_Item_PassiveSlot_Drop",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Twin Spires 05",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 05 - Stagnant Blight x10",
+      "address": 7434897,
+      "key": "Fort_05_GAMEPLAY.BP_SCR_LV1S_2020_6",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Twin Spires 05",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 06 - Stagnant Blight x30",
+      "address": 7434898,
+      "key": "Fort_06_GAMEPLAY.BP_SCR_LV1M_2190_4",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Twin Spires 06",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 07 - Stagnant Blight x10",
+      "address": 7434899,
+      "key": "Fort_07_GAMEPLAY.BP_SCR_LV1S_2021_1",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Twin Spires 07",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 08 - Hoenir's Diary 3",
+      "address": 7434900,
+      "key": "Fort_08_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_060",
+      "room": "Twin Spires 08",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 09 - Note on the Castle Wall",
+      "address": 7434901,
+      "key": "Fort_09_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_041",
+      "room": "Twin Spires 09",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 09 - Snowdrop Bracelet",
+      "address": 7434902,
+      "key": "Fort_09_GAMEPLAY.BP_Interactable_Passive_dmgcut_Lv3_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_dmgcut_LV3",
+      "room": "Twin Spires 09",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 09 - Stagnant Blight x10",
+      "address": 7434903,
+      "key": "Fort_09_GAMEPLAY.BP_SCR_LV1S_2020_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Twin Spires 09",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 09 - Furious Blight x30",
+      "address": 7434904,
+      "key": "Fort_09_GAMEPLAY.BP_SCR_LV2M_2190_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_M",
+      "room": "Twin Spires 09",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 10 - Amulet Fragment",
+      "address": 7434905,
+      "key": "Fort_10_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Twin Spires 10",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 10 - Bloodied Note 2",
+      "address": 7434906,
+      "key": "Fort_10_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_038",
+      "room": "Twin Spires 10",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 11 - Ricorus' Ring",
+      "address": 7434907,
+      "key": "Fort_11_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_maxmpup",
+      "room": "Twin Spires 11",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 11 - Stagnant Blight x30",
+      "address": 7434908,
+      "key": "Fort_11_GAMEPLAY.BP_SCR_LV1M_2190_4",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Twin Spires 11",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 12 - Forsaken Fellwyrm",
+      "address": 7434909,
+      "key": "Fort_12_GAMEPLAY.BP_e2232_Dragon",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2232",
+      "room": "Twin Spires 12",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 12 - Amulet Fragment",
+      "address": 7434910,
+      "key": "Fort_12_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_7",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Twin Spires 12",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 13 - Amulet Fragment",
+      "address": 7434911,
+      "key": "Fort_13_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Twin Spires 13",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 13 - Chain of Sorcery",
+      "address": 7434912,
+      "key": "Fort_13_GAMEPLAY.BP_Interactable_Item_PassiveSlot_Drop",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Twin Spires 13",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 14 - Writing on the Wall",
+      "address": 7434913,
+      "key": "Fort_14_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_061",
+      "room": "Twin Spires 14",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 14 - Stone Tablet Fragment",
+      "address": 7434914,
+      "key": "Fort_14_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Tablet",
+      "vanilla_content": "Generic.i_FinalPassivePart_Up",
+      "room": "Twin Spires 14",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 14 - Stagnant Blight x100",
+      "address": 7434915,
+      "key": "Fort_14_GAMEPLAY.BP_SCR_LV1L_2231_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_L",
+      "room": "Twin Spires 14",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 14 - Stagnant Blight x800",
+      "address": 7434916,
+      "key": "Fort_14_GAMEPLAY.BP_SCR_LV1LL_0000_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_LL",
+      "room": "Twin Spires 14",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 14 - Furious Blight x10",
+      "address": 7434917,
+      "key": "Fort_14_GAMEPLAY.BP_SCR_LV2S_2020_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Twin Spires 14",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 15 - Bloodied Note 3",
+      "address": 7434918,
+      "key": "Fort_15_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_039",
+      "room": "Twin Spires 15",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 15 - Immortal's Crest",
+      "address": 7434919,
+      "key": "Fort_15_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_regenHP_attack",
+      "room": "Twin Spires 15",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 15 - Stagnant Blight x30",
+      "address": 7434920,
+      "key": "Fort_15_GAMEPLAY.BP_SCR_LV1M_2190_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Twin Spires 15",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 15 - Stagnant Blight x10",
+      "address": 7434921,
+      "key": "Fort_15_GAMEPLAY.BP_SCR_LV1S_2021_1",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Twin Spires 15",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 16 - Monument Engraving",
+      "address": 7434922,
+      "key": "Fort_16_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_040",
+      "room": "Twin Spires 16",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 17 - Amulet Fragment",
+      "address": 7434923,
+      "key": "Fort_17_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Twin Spires 17",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 18 - Amulet Gem",
+      "address": 7434924,
+      "key": "Fort_18_GAMEPLAY.BP_Interactable_Item_MaxHPUp_02_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_02",
+      "room": "Twin Spires 18",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 18 - Chain of Sorcery",
+      "address": 7434925,
+      "key": "Fort_18_GAMEPLAY.BP_Interactable_Item_PassiveSlot_Drop",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Twin Spires 18",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 19 - Ancient Dragon Claw",
+      "address": 7434926,
+      "key": "Fort_19_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_dmgup_airborne",
+      "room": "Twin Spires 19",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 19 - Furious Blight x30",
+      "address": 7434927,
+      "key": "Fort_19_GAMEPLAY.BP_SCR_LV2M_2190_4",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_M",
+      "room": "Twin Spires 19",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 19 - Furious Blight x10",
+      "address": 7434928,
+      "key": "Fort_19_GAMEPLAY.BP_SCR_LV2S_2021_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Twin Spires 19",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 21 - Ulv, the Mad Knight",
+      "address": 7434929,
+      "key": "Fort_21_GAMEPLAY.BP_e5070_Killer",
+      "group": "Boss",
+      "vanilla_content": "Spirit.s5070",
+      "room": "Twin Spires 21",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 21 - Priestess' Wish",
+      "address": 7434930,
+      "key": "Fort_21_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_HealPower_Up",
+      "room": "Twin Spires 21",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Twin Spires 21 - White Priestess' Bastion Letter",
+      "address": 7434931,
+      "key": "Fort_21_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_036",
+      "room": "Twin Spires 21",
+      "area": "Twin Spires"
+    },
+    {
+      "name": "Stockade 01 - Amulet Fragment",
+      "address": 7434932,
+      "key": "Oubliette_01_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_5",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Stockade 01",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 01 - Stagnant Blight x10",
+      "address": 7434933,
+      "key": "Oubliette_01_GAMEPLAY.BP_SCR_LV1S_2010_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Stockade 01",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 02 - Executioner's Vow",
+      "address": 7434934,
+      "key": "Oubliette_02_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_032",
+      "room": "Stockade 02",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 03 - Right Stagnant Blight x10",
+      "address": 7434935,
+      "key": "Oubliette_03_GAMEPLAY.BP_SCR_LV1M_2050_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Stockade 03",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 03 - Left Stagnant Blight x10",
+      "address": 7434936,
+      "key": "Oubliette_03_GAMEPLAY.BP_SCR_LV1S_2081_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Stockade 03",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 03 - Stagnant Blight x800",
+      "address": 7434937,
+      "key": "Oubliette_03_GEO.BP_SCR_LV1LL_0000_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_LL",
+      "room": "Stockade 03",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 04 - Stagnant Blight x30",
+      "address": 7434938,
+      "key": "Oubliette_04_GAMEPLAY.BP_SCR_LV1S_2020_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Stockade 04",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 04 - Furious Blight x10",
+      "address": 7434939,
+      "key": "Oubliette_04_GAMEPLAY.BP_SCR_LV2S_2010_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Stockade 04",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 05_1 - Furious Blight x10",
+      "address": 7434940,
+      "key": "Oubliette_05_1_GAMEPLAY.BP_SCR_LV2S_2021_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Stockade 05_1",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 05_2 - Stagnant Blight x10",
+      "address": 7434941,
+      "key": "Oubliette_05_2_GAMEPLAY.BP_SCR_LV1S_2010_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Stockade 05_2",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 05_3 - Chain of Sorcery",
+      "address": 7434942,
+      "key": "Oubliette_05_3_GAMEPLAY.BP_Interactable_Item_PassiveSlot_Drop",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Stockade 05_3",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 05 - Amulet Gem",
+      "address": 7434943,
+      "key": "Oubliette_05_GAMEPLAY.BP_Interactable_Item_MaxHPUp_02_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_02",
+      "room": "Stockade 05",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 05 - Stagnant Blight x100",
+      "address": 7434944,
+      "key": "Oubliette_05_GAMEPLAY.BP_SCR_LV1L_2220_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_L",
+      "room": "Stockade 05",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 05 - Stagnant Blight x30",
+      "address": 7434945,
+      "key": "Oubliette_05_GAMEPLAY.BP_SCR_LV1S_2021_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Stockade 05",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 06_1 - Hoenir's Diary 1",
+      "address": 7434946,
+      "key": "Oubliette_06_1_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_058",
+      "room": "Stockade 06_1",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 06_2 - Executioner's Gloves",
+      "address": 7434947,
+      "key": "Oubliette_06_2_GAMEPLAY.BP_Interactable_Passive_dmgup_maxHP_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_dmgup_maxhp",
+      "room": "Stockade 06_2",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 06_3 - Chain of Sorcery",
+      "address": 7434948,
+      "key": "Oubliette_06_3_GAMEPLAY.BP_Interactable_Item_PassiveSlot_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Stockade 06_3",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 06_4 - Stone Tablet Fragment",
+      "address": 7434949,
+      "key": "Oubliette_06_4_GAMEPLAY.BP_Interactable_Item_FinalPassivePart_2",
+      "group": "Tablet",
+      "vanilla_content": "Generic.i_FinalPassivePart_Up",
+      "room": "Stockade 06_4",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 06 - Amulet Fragment",
+      "address": 7434950,
+      "key": "Oubliette_06_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Stockade 06",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 06 - Chain of Sorcery",
+      "address": 7434951,
+      "key": "Oubliette_06_GAMEPLAY.BP_Interactable_Item_PassiveSlot_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Stockade 06",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 06 - Stagnant Blight x10",
+      "address": 7434952,
+      "key": "Oubliette_06_GAMEPLAY.BP_SCR_LV1S_2021_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Stockade 06",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 07_1 - Forbidden Text Scrap",
+      "address": 7434953,
+      "key": "Oubliette_07_1_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_014",
+      "room": "Stockade 07_1",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 07_2 - Hidden Test Subject",
+      "address": 7434954,
+      "key": "Oubliette_07_2_GAMEPLAY.BP_e2072_Mimic",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2072",
+      "room": "Stockade 07_2",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 08 - Lower Furious Blight x30",
+      "address": 7434955,
+      "key": "Oubliette_08_GAMEPLAY.BP_SCR_LV2M_2050_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_M",
+      "room": "Stockade 08",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 08 - Upper Furious Blight x30",
+      "address": 7434956,
+      "key": "Oubliette_08_GAMEPLAY.BP_SCR_LV2S_2081_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_M",
+      "room": "Stockade 08",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 09 - Right Amulet Fragment",
+      "address": 7434957,
+      "key": "Oubliette_09_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Stockade 09",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 09 - Left Amulet Fragment",
+      "address": 7434958,
+      "key": "Oubliette_09_GAMEPLAY.BP_Interactable_Item_MaxHPUp_5",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Stockade 09",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 09 - Stagnant Blight x30",
+      "address": 7434959,
+      "key": "Oubliette_09_GAMEPLAY.BP_SCR_LV1M_2050_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Stockade 09",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 10 - Executioner's Missive",
+      "address": 7434960,
+      "key": "Oubliette_10_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_034",
+      "room": "Stockade 10",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 11 - Furious Blight x10",
+      "address": 7434961,
+      "key": "Oubliette_11_GAMEPLAY.BP_SCR_LV2S_2020_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Stockade 11",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 12 - Dark Executioner",
+      "address": 7434962,
+      "key": "Oubliette_12_GAMEPLAY.BP_e2182_Shadow",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2182",
+      "room": "Stockade 12",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 13_1 - Aura's Ring",
+      "address": 7434963,
+      "key": "Oubliette_13_1_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_spirit_maxcast_count_up_LV2",
+      "room": "Stockade 13_1",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 13_2 - Ancient Soul x1",
+      "address": 7434964,
+      "key": "Oubliette_13_2_GAMEPLAY.BP_SCR_LV3S_5000_1",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv3_1",
+      "room": "Stockade 13_2",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 13 - Chain of Sorcery",
+      "address": 7434965,
+      "key": "Oubliette_13_GAMEPLAY.BP_Interactable_Item_PassiveSlot_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Stockade 13",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 13 - Slip of Paper",
+      "address": 7434966,
+      "key": "Oubliette_13_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_033",
+      "room": "Stockade 13",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 13 - Stagnant Blight x30",
+      "address": 7434967,
+      "key": "Oubliette_13_GAMEPLAY.BP_SCR_LV1M_2001_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Stockade 13",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 13 - Stagnant Blight x100",
+      "address": 7434968,
+      "key": "Oubliette_13_GAMEPLAY.BP_SCR_LV1M_2180_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_L",
+      "room": "Stockade 13",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 14 - Hoenir's Diary 2",
+      "address": 7434969,
+      "key": "Oubliette_14_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_059",
+      "room": "Stockade 14",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 15 - Hoenir, Keeper of the Abyss",
+      "address": 7434970,
+      "key": "Oubliette_15_GAMEPLAY.BP_e5060_Assassin",
+      "group": "Boss",
+      "vanilla_content": "Spirit.s5060",
+      "room": "Stockade 15",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 16 - Priestess' Wish",
+      "address": 7434971,
+      "key": "Oubliette_16_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_HealPower_Up",
+      "room": "Stockade 16",
+      "area": "Stockade"
+    },
+    {
+      "name": "Stockade 16 - Stagnant Blight x10",
+      "address": 7434972,
+      "key": "Oubliette_16_GAMEPLAY.BP_SCR_LV1L_2180_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Stockade 16",
+      "area": "Stockade"
+    },
+    {
+      "name": "Hinterlands 03 - King of the First Age's Torn Note 1",
+      "address": 7434973,
+      "key": "Outside_03_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_045",
+      "room": "Hinterlands 03",
+      "area": "Hinterlands"
+    },
+    {
+      "name": "Hinterlands 03 - King of the First Age's Torn Note 2",
+      "address": 7434974,
+      "key": "Outside_03_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_046",
+      "room": "Hinterlands 03",
+      "area": "Hinterlands"
+    },
+    {
+      "name": "Hinterlands 03 - Nymphilia's Ring",
+      "address": 7434975,
+      "key": "Outside_03_GAMEPLAY.BP_Interactable_Passive_ShortHeal_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_shortheal",
+      "room": "Hinterlands 03",
+      "area": "Hinterlands"
+    },
+    {
+      "name": "Hinterlands 03 - Stagnant Blight x100",
+      "address": 7434976,
+      "key": "Outside_03_GAMEPLAY.BP_SCR_LV2L_2230_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_L",
+      "room": "Hinterlands 03",
+      "area": "Hinterlands"
+    },
+    {
+      "name": "Verboten Domain 01 - Faden's Archives 3",
+      "address": 7434991,
+      "key": "Swamp_1_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_051",
+      "room": "Verboten Domain 01",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 02 - Furious Blight x10",
+      "address": 7435010,
+      "key": "Swamp_2_GAMEPLAY.BP_SCR_LV2S_2010_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Verboten Domain 02",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 02 - Furious Blight x30",
+      "address": 7435011,
+      "key": "Swamp_2_GAMEPLAY.BP_SCR_LV2S_2121_1",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_M",
+      "room": "Verboten Domain 02",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 03 - Amulet Fragment",
+      "address": 7435012,
+      "key": "Swamp_3_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Verboten Domain 03",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 03 - Stagnant Blight x30",
+      "address": 7435013,
+      "key": "Swamp_3_GAMEPLAY.BP_SCR_LV1L_2170_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Verboten Domain 03",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 04 - Verboten Champion",
+      "address": 7434977,
+      "key": "Swamp_04_GAMEPLAY.BP_e2172_Inferior",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2172",
+      "room": "Verboten Domain 04",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 04 - Chain of Sorcery",
+      "address": 7434978,
+      "key": "Swamp_04_GAMEPLAY.BP_Interactable_Item_PassiveSlot_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Verboten Domain 04",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 05 - Furious Blight x100",
+      "address": 7434979,
+      "key": "Swamp_05_GAMEPLAY.BP_SCR_LV2M_2171_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_L",
+      "room": "Verboten Domain 05",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 05 - Stagnant Blight x30",
+      "address": 7434980,
+      "key": "Swamp_05_GEO.BP_SCR_LV1M_2051_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Verboten Domain 05",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 06 - Verboten Domain Notice",
+      "address": 7434981,
+      "key": "Swamp_06_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_048",
+      "room": "Verboten Domain 06",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 06 - Heretic's Mask",
+      "address": 7434982,
+      "key": "Swamp_06_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_ignore_damage_area",
+      "room": "Verboten Domain 06",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 06 - Stagnant Blight x30",
+      "address": 7434983,
+      "key": "Swamp_06_GAMEPLAY.BP_SCR_LV1L_2180_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Verboten Domain 06",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 07 - Amulet Fragment",
+      "address": 7434984,
+      "key": "Swamp_07_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Verboten Domain 07",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 07 - Calivia's Ring",
+      "address": 7434985,
+      "key": "Swamp_07_GAMEPLAY.BP_Interactable_Passive_RecastTimeCut_Lv2_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_recast_time_cut_LV2",
+      "room": "Verboten Domain 07",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 08 - Amulet Gem",
+      "address": 7434986,
+      "key": "Swamp_08_GAMEPLAY.BP_Interactable_Item_MaxHPUp_02_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_02",
+      "room": "Verboten Domain 08",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 08 - Stagnant Blight x100",
+      "address": 7434987,
+      "key": "Swamp_08_GAMEPLAY.BP_SCR_LV1M_2051_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_L",
+      "room": "Verboten Domain 08",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 08 - Furious Blight x100",
+      "address": 7434988,
+      "key": "Swamp_08_GAMEPLAY.BP_SCR_LV2M_2051_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_L",
+      "room": "Verboten Domain 08",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 09 - Weathered Necklace",
+      "address": 7434989,
+      "key": "Swamp_09_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_regenHP_kill",
+      "room": "Verboten Domain 09",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 09 - Stagnant Blight x30",
+      "address": 7434990,
+      "key": "Swamp_09_GAMEPLAY.BP_SCR_LV2M_2170_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Verboten Domain 09",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 10 - Faden's Archives 4",
+      "address": 7434992,
+      "key": "Swamp_10_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_052",
+      "room": "Verboten Domain 10",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 10 - Stagnant Blight x30",
+      "address": 7434993,
+      "key": "Swamp_10_GAMEPLAY.BP_SCR_LV1M_2051_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Verboten Domain 10",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 11 - Amulet Fragment",
+      "address": 7434994,
+      "key": "Swamp_11_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Verboten Domain 11",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 11 - Blighted Appendage",
+      "address": 7434995,
+      "key": "Swamp_11_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_dmgup",
+      "room": "Verboten Domain 11",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 12 - Priestess' Wish",
+      "address": 7434996,
+      "key": "Swamp_12_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_HealPower_Up",
+      "room": "Verboten Domain 12",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 12 - Faden's Archives 2",
+      "address": 7434997,
+      "key": "Swamp_12_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_050",
+      "room": "Verboten Domain 12",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 13 - Amulet Fragment",
+      "address": 7434998,
+      "key": "Swamp_13_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Verboten Domain 13",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 13 - Stagnant Blight x30",
+      "address": 7434999,
+      "key": "Swamp_13_GAMEPLAY.BP_SCR_LV1L_2170_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Verboten Domain 13",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 13 - Furious Blight x30",
+      "address": 7435000,
+      "key": "Swamp_13_GAMEPLAY.BP_SCR_LV2L_2170_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_M",
+      "room": "Verboten Domain 13",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 14 - Chain of Sorcery",
+      "address": 7435001,
+      "key": "Swamp_14_GAMEPLAY.BP_Interactable_Item_PassiveSlot_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Verboten Domain 14",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 14 - Stagnant Blight x100",
+      "address": 7435002,
+      "key": "Swamp_14_GAMEPLAY.BP_SCR_LV1L_2170_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_L",
+      "room": "Verboten Domain 14",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 15 - Incompetent Sinner",
+      "address": 7435003,
+      "key": "Swamp_15_GAMEPLAY.BP_e2052_Toad",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2052",
+      "room": "Verboten Domain 15",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 15 - Stagnant Blight x30",
+      "address": 7435004,
+      "key": "Swamp_15_GAMEPLAY.BP_SCR_LV1M_2171_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Verboten Domain 15",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 16 - Faden's Archives 1",
+      "address": 7435005,
+      "key": "Swamp_16_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_049",
+      "room": "Verboten Domain 16",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 18 - Miriel's Blighted Letter",
+      "address": 7435006,
+      "key": "Swamp_18_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_047",
+      "room": "Verboten Domain 18",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 18 - Faden's Archives 5",
+      "address": 7435007,
+      "key": "Swamp_18_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_053",
+      "room": "Verboten Domain 18",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 18 - Faden, the Heretic",
+      "address": 7435008,
+      "key": "Swamp_18_GAMEPLAY.BP_Interactable_Spirit_s5080_2",
+      "group": "Boss",
+      "vanilla_content": "Spirit.s5080",
+      "room": "Verboten Domain 18",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Verboten Domain 18 - Stagnant Blight x800",
+      "address": 7435009,
+      "key": "Swamp_18_GAMEPLAY.BP_SCR_LV1LL_miliel_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_LL",
+      "room": "Verboten Domain 18",
+      "area": "Verboten Domain"
+    },
+    {
+      "name": "Cliffside Hamlet 02 - Amulet Fragment",
+      "address": 7435014,
+      "key": "Village_02_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Cliffside Hamlet 02",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 02 - Left Stagnant Blight x10",
+      "address": 7435015,
+      "key": "Village_02_GAMEPLAY.BP_SCR_LV1S_2020_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Cliffside Hamlet 02",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 02 - Right Stagnant Blight x10",
+      "address": 7435016,
+      "key": "Village_02_GAMEPLAY.BP_SCR_LV1S_2100_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Cliffside Hamlet 02",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 03 - Amulet Fragment",
+      "address": 7435017,
+      "key": "Village_03_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Cliffside Hamlet 03",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 03 - Broken Music Box",
+      "address": 7435018,
+      "key": "Village_03_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_dmgcut_LV1",
+      "room": "Cliffside Hamlet 03",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 03 - Stagnant Blight x10",
+      "address": 7435019,
+      "key": "Village_03_GAMEPLAY.BP_SCR_LV1S_2021_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Cliffside Hamlet 03",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 03 - Furious Blight x10",
+      "address": 7435020,
+      "key": "Village_03_GAMEPLAY.BP_SCR_LV2S_2020_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Cliffside Hamlet 03",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 04_1 - Western Merchant",
+      "address": 7435021,
+      "key": "Village_04_1_GAMEPLAY.BP_e2102_Crow",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2102",
+      "room": "Cliffside Hamlet 04_1",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 04 - Amulet Fragment",
+      "address": 7435022,
+      "key": "Village_04_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Cliffside Hamlet 04",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 04 - Bloodstained Ribbon",
+      "address": 7435023,
+      "key": "Village_04_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_expup_1",
+      "room": "Cliffside Hamlet 04",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 04 - Stagnant Blight x10",
+      "address": 7435024,
+      "key": "Village_04_GAMEPLAY.BP_SCR_LV1S_2010_1",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Cliffside Hamlet 04",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 05 - True Believer's Note",
+      "address": 7435025,
+      "key": "Village_05_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_009",
+      "room": "Cliffside Hamlet 05",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 06 - Amulet Fragment",
+      "address": 7435026,
+      "key": "Village_06_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Cliffside Hamlet 06",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 06 - Upper Stagnant Blight x10",
+      "address": 7435027,
+      "key": "Village_06_GAMEPLAY.BP_SCR_LV1M_2000_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Cliffside Hamlet 06",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 06 - Left Stagnant Blight x10",
+      "address": 7435028,
+      "key": "Village_06_GAMEPLAY.BP_SCR_LV1S_2020_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Cliffside Hamlet 06",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 06 - Right Stagnant Blight x10",
+      "address": 7435029,
+      "key": "Village_06_GAMEPLAY.BP_SCR_LV1S_2021_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Cliffside Hamlet 06",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 06 - Upper Furious Blight x10",
+      "address": 7435030,
+      "key": "Village_06_GAMEPLAY.BP_SCR_LV2S_2010_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Cliffside Hamlet 06",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 06 - Lower Furious Blight x10",
+      "address": 7435031,
+      "key": "Village_06_GAMEPLAY.BP_SCR_LV2S_2021_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Cliffside Hamlet 06",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 07 - Chain of Sorcery",
+      "address": 7435032,
+      "key": "Village_07_GAMEPLAY.BP_Interactable_Item_PassiveSlot_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Cliffside Hamlet 07",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 07 - Stagnant Blight x10",
+      "address": 7435033,
+      "key": "Village_07_GAMEPLAY.BP_SCR_LV1S_2100_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Cliffside Hamlet 07",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 07 - Furious Blight x10",
+      "address": 7435034,
+      "key": "Village_07_GAMEPLAY.BP_SCR_LV2S_2080_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Cliffside Hamlet 07",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 08 - Headless Defender",
+      "address": 7435035,
+      "key": "Village_08_GAMEPLAY.BP_e2002_Knight",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2002",
+      "room": "Cliffside Hamlet 08",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 08 - Amulet Fragment",
+      "address": 7435036,
+      "key": "Village_08_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_01",
+      "room": "Cliffside Hamlet 08",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 08 - Stagnant Blight x10",
+      "address": 7435037,
+      "key": "Village_08_GAMEPLAY.BP_SCR_LV1S_2021_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Cliffside Hamlet 08",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 09 - Adherent's Letter",
+      "address": 7435038,
+      "key": "Village_09_GAMEPLAY.BP_Interactable_Item_Tip3",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_018",
+      "room": "Cliffside Hamlet 09",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 09 - Hamlet Request 1",
+      "address": 7435039,
+      "key": "Village_09_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_007",
+      "room": "Cliffside Hamlet 09",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 10 - Gerrod, the Elder Warrior",
+      "address": 7435040,
+      "key": "Village_10_GAMEPLAY.BP_e5050_Giant",
+      "group": "Boss",
+      "vanilla_content": "Spirit.s5050",
+      "room": "Cliffside Hamlet 10",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 11_1 - Priestess' Wish",
+      "address": 7435041,
+      "key": "Village_11_1_GAMEPLAY.BP_Interactable_Item_HealPower_Up_5",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_HealPower_Up",
+      "room": "Cliffside Hamlet 11_1",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 11 - Hamlet Scrawl",
+      "address": 7435042,
+      "key": "Village_11_GAMEPLAY.BP_Interactable_Item_Tip1",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_006",
+      "room": "Cliffside Hamlet 11",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 11 - Hamlet Request 2",
+      "address": 7435043,
+      "key": "Village_11_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_008",
+      "room": "Cliffside Hamlet 11",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 11 - Furious Blight x10",
+      "address": 7435044,
+      "key": "Village_11_GAMEPLAY.BP_SCR_LV2S_2020_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Cliffside Hamlet 11",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 12 - Stagnant Blight x10",
+      "address": 7435045,
+      "key": "Village_12_GAMEPLAY.BP_SCR_LV1S_2021_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Cliffside Hamlet 12",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 13 - Amulet Gem",
+      "address": 7435046,
+      "key": "Village_13_GAMEPLAY.BP_Interactable_Item_MaxHPUp_02_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Parameter.i_maxHPUp_02",
+      "room": "Cliffside Hamlet 13",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 13 - Chain of Sorcery",
+      "address": 7435047,
+      "key": "Village_13_GAMEPLAY.BP_Interactable_Item_PassiveSlot_Drop",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_PassiveSlot_Up",
+      "room": "Cliffside Hamlet 13",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 13 - Giant's Ring",
+      "address": 7435048,
+      "key": "Village_13_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Standard",
+      "vanilla_content": "Passive.i_passive_dmgup_grounded",
+      "room": "Cliffside Hamlet 13",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 13 - Stagnant Blight x10",
+      "address": 7435049,
+      "key": "Village_13_GAMEPLAY.BP_SCR_LV1S_2021_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
+      "room": "Cliffside Hamlet 13",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 14 - Cliffside Hamlet Elder",
+      "address": 7435050,
+      "key": "Village_14_GAMEPLAY.BP_e2112_Ork",
+      "group": "SubSpirit",
+      "vanilla_content": "Spirit.s2112",
+      "room": "Cliffside Hamlet 14",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 14 - Stagnant Blight x30",
+      "address": 7435051,
+      "key": "Village_14_GAMEPLAY.BP_SCR_LV1L_2111_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Cliffside Hamlet 14",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 14 - Furious Blight x30",
+      "address": 7435052,
+      "key": "Village_14_GAMEPLAY.BP_SCR_LV2L_2110_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_M",
+      "room": "Cliffside Hamlet 14",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 15 - Stagnant Blight x800",
+      "address": 7435053,
+      "key": "Village_15_GAMEPLAY.BP_SCR_LV1LL_0000_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_LL",
+      "room": "Cliffside Hamlet 15",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 15 - Stagnant Blight x30",
+      "address": 7435054,
+      "key": "Village_15_GAMEPLAY.BP_SCR_LV1M_2050_3",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
+      "room": "Cliffside Hamlet 15",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 15 - Furious Blight x10",
+      "address": 7435055,
+      "key": "Village_15_GAMEPLAY.BP_SCR_LV2M_2050_2",
+      "group": "Standard",
+      "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
+      "room": "Cliffside Hamlet 15",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 16 - Faden's Letter",
+      "address": 7435056,
+      "key": "Village_16_GAMEPLAY.BP_Interactable_Item_Tip4",
+      "group": "Finding",
+      "vanilla_content": "Tip.tip_054",
+      "room": "Cliffside Hamlet 16",
+      "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Cliffside Hamlet 16 - Stone Tablet Fragment",
+      "address": 7435057,
+      "key": "Village_16_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
+      "group": "Tablet",
+      "vanilla_content": "Generic.i_FinalPassivePart_Up",
+      "room": "Cliffside Hamlet 16",
+      "area": "Cliffside Hamlet"
+    }
+  ]
+}

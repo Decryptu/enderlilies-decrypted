@@ -1,0 +1,21 @@
+ITEM_MAPPING = {
+    [7434725] = { "dodge", "toggle" }, -- Guardian's Wings
+    [7434726] = { "hook", "toggle" }, -- Executioner's Hook
+    [7434727] = { "dash", "toggle" }, -- Dash
+    [7434728] = { "pierce", "toggle" }, -- Piercing Spectral Lance
+    [7434729] = { "swim", "toggle" }, -- Witch's Bubble
+    [7434730] = { "unlock", "toggle" }, -- Unlock
+    [7434731] = { "djump", "toggle" }, -- Guardian's Leap
+    [7434732] = { "slam", "toggle" }, -- Giant's Hammer
+    [7434733] = { "ults", "toggle" }, -- Last Rites
+    [7434734] = { "claw", "toggle" }, -- Bloody Knight's Claws
+    [7434735] = { "tablet", "consumable" }, -- Stone Tablet Fragment
+    [7434763] = { "heal1", "toggle" }, -- White Priestess Statue
+    [7434764] = { "heal2", "toggle" }, -- White Priestess' Earrings
+    [7434765] = { "heal3", "toggle" }, -- Priestess' Doll
+    [7434767] = { "mask", "toggle" }, -- Heretic's Mask
+    [7434795] = { "sinner", "toggle" }, -- Incompetent Sinner
+    [7434804] = { "champion", "toggle" }, -- Verboten Champion
+    [7434810] = { "silva", "toggle" }, -- Guardian Silva
+    [7434887] = { "progressive_dash", "progressive" }, -- Progressive Dash
+}

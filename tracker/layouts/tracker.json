@@ -1,0 +1,54 @@
+{
+  "item_grid": {
+    "type": "array",
+    "orientation": "vertical",
+    "margin": "4,4",
+    "content": [
+      {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "4,4",
+        "rows": [
+          [
+            "dodge",
+            "djump",
+            "dash",
+            "pierce",
+            "slam",
+            "swim"
+          ],
+          [
+            "claw",
+            "hook",
+            "unlock",
+            "ults",
+            "silva",
+            "champion"
+          ],
+          [
+            "sinner",
+            "mask",
+            "heal1",
+            "heal2",
+            "heal3",
+            "tablet"
+          ]
+        ]
+      }
+    ]
+  },
+  "tracker_default": {
+    "type": "container",
+    "background": "#10141E",
+    "content": {
+      "type": "dock",
+      "dropshadow": true,
+      "content": [
+        {
+          "type": "layout",
+          "key": "item_grid"
+        }
+      ]
+    }
+  }
+}

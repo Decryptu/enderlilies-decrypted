@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ender Lilies Decrypted — Archipelago Player Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">Archipelago 0.6.8+ • Standalone Native UE4 Mod</div>
+      <h1>Ender Lilies Decrypted</h1>
+      <p class="subtitle">
+        Modernized Archipelago world and drop-in Win64 <code>xinput1_3.dll</code> mod with built-in WebSocket client,
+        in-game overlay, Play Solo, DeathLink, and automatic save isolation — no LiveSplit required.
+      </p>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="setup">Setup Checklist</button>
+        <button class="tab" data-tab="yaml">YAML Generator</button>
+        <button class="tab" data-tab="map">Interactive Map &amp; Checks</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="panel-setup" class="panel active">
+      <div class="card">
+        <h2>Interactive Setup Checklist</h2>
+        <div class="mode-switch">
+          <button class="pill active" data-mode="multiworld">Join Multiworld</button>
+          <button class="pill" data-mode="host">Host Multiworld</button>
+          <button class="pill" data-mode="solo">Play Solo (Offline)</button>
+        </div>
+        <ol id="checklist" class="checklist"></ol>
+      </div>
+      <div class="card grid-2">
+        <div>
+          <h3>Key In-Game Controls</h3>
+          <ul>
+            <li><strong>F1 / Insert</strong> — Toggle Archipelago overlay</li>
+            <li><strong>Chat bar</strong> — Send room messages or <code>!hint &lt;item&gt;</code></li>
+            <li><strong>DL toggle</strong> — Enable or disable DeathLink live</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Save Safety</h3>
+          <p>
+            Connecting to an Archipelago slot automatically snapshots your vanilla saves into
+            <code>SaveGames/AP_Backups/</code> (10 rolling backups) and swaps in an isolated per-seed profile.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-yaml" class="panel">
+      <div class="yaml-layout">
+        <div class="card">
+          <h2>Player Options</h2>
+          <div class="field-row">
+            <label for="player-name">Player / Slot Name</label>
+            <input id="player-name" type="text" value="Lily" maxlength="16">
+          </div>
+          <div class="field-row">
+            <label for="yaml-desc">Description</label>
+            <input id="yaml-desc" type="text" value="Ender Lilies Decrypted YAML">
+          </div>
+          <div id="options-form" class="options-grid"></div>
+        </div>
+        <div class="card sticky">
+          <div class="card-header">
+            <h2>Generated YAML</h2>
+            <div class="actions">
+              <button id="btn-copy-yaml" class="btn">Copy</button>
+              <button id="btn-dl-yaml" class="btn primary">Download .yaml</button>
+            </div>
+          </div>
+          <pre id="yaml-preview" class="code-box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-map" class="panel">
+      <div class="card">
+        <h2>Land's End Interactive Region Map</h2>
+        <p class="muted">Click any region node to filter the check table below.</p>
+        <div class="map-wrap">
+          <svg id="region-svg" viewBox="0 0 920 420" role="img" aria-label="Land's End schematic region map"></svg>
+        </div>
+      </div>
+      <div class="card">
+        <div class="filter-bar">
+          <input id="check-search" type="search" placeholder="Search checks, rooms, or vanilla items...">
+          <select id="area-filter"><option value="ALL">All Areas</option></select>
+          <select id="group-filter">
+            <option value="ALL">All Types</option>
+            <option value="Boss">Bosses</option>
+            <option value="SubSpirit">Sub-Spirits</option>
+            <option value="Tablet">Stone Tablets</option>
+            <option value="Finding">Findings</option>
+            <option value="Standard">Standard</option>
+          </select>
+          <span id="check-count" class="badge">0 checks</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Check Name</th>
+                <th>Area</th>
+                <th>Type</th>
+                <th>AP ID</th>
+              </tr>
+            </thead>
+            <tbody id="checks-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    Ender Lilies Decrypted • Derived from Trexounay's EnderLilies.Archipelago &amp; EnderLilies.Randomizer (with tracker inspiration from Lurch9229).
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  apworld-and-tracker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pytest
+        run: python -m pip install --upgrade pytest
+      - name: Export world data and build artifacts
+        run: |
+          python tools/export_world_data.py
+          python tools/build_apworld.py --output dist/enderlilies.apworld
+          python tools/build_tracker_pack.py --output dist/enderlilies-poptracker.zip
+      - name: Run unit tests
+        run: python -m pytest -v tests/
+      - name: Upload apworld and tracker artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: enderlilies-apworld-tracker
+          path: |
+            dist/enderlilies.apworld
+            dist/enderlilies-poptracker.zip
+
+  mod-win64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure native C++ mod
+        run: cmake -S mod -B build/mod -A x64
+      - name: Build xinput1_3.dll (Release)
+        run: cmake --build build/mod --config Release
+      - name: Upload xinput1_3.dll
+        uses: actions/upload-artifact@v4
+        with:
+          name: enderlilies-mod-win64
+          path: build/mod/Release/xinput1_3.dll
