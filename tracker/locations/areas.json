@@ -1,385 +1,105 @@
 [
   {
-    "name": "Catacombs",
+    "name": "The Abyss 01",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1229,
+        "y": 1120
+      }
+    ],
     "sections": [
       {
-        "name": "Catacombs 01 - Fretia's Ring",
+        "name": "The Abyss 01 - Silva's Blight-Stained Note 1",
         "item_count": 1
       },
       {
-        "name": "Catacombs 01 - Furious Blight x800",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 02 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 02 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 03 - Defense of the Twin Spires 2",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 03 - Fretia's Memoirs 4",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 04 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 05 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 06 - Fretia's Memoirs 2",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 06 - Fretia's Memoirs 1",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 06 - Kilteus' Ring",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 07 - Elder Crypt Keeper",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 07 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 08 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 09 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 09 - Chain of Sorcery",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 10 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 10 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 11 - Silva's Note 2",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 11 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 11 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 12 - Stone Tablet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 13 - Silva's Note 1",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 13 - Furious Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 13 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 14 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 15 - Defense of the Twin Spires 1",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 15 - Right Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 15 - Left Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 16 - The Next White Priestess",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 16 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 17 - Ancient Soul x2",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 18 - Holy Spring Water",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 19 - Fallen Archer",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 19 - Priestess' Wish",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 19 - Chain of Sorcery",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 20 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 20 - The Heirloom of Land's End",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 20 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 21 - White Priestess Statue",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 22 - Fretia's Memoirs 3",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 23 - Guardian Silva",
-        "item_count": 1
-      },
-      {
-        "name": "Catacombs 23 - Unfinished Note",
+        "name": "The Abyss 01 - Furious Blight x100",
         "item_count": 1
       }
     ]
   },
   {
-    "name": "Cliffside Hamlet",
+    "name": "The Abyss 02",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1236,
+        "y": 1172
+      }
+    ],
     "sections": [
       {
-        "name": "Cliffside Hamlet 02 - Amulet Fragment",
+        "name": "The Abyss 02 - Amulet Fragment",
         "item_count": 1
       },
       {
-        "name": "Cliffside Hamlet 02 - Left Stagnant Blight x10",
+        "name": "The Abyss 02 - Silva's Blight-Stained Note 2",
         "item_count": 1
       },
       {
-        "name": "Cliffside Hamlet 02 - Right Stagnant Blight x10",
+        "name": "The Abyss 02 - Fretia's Memoirs 5",
         "item_count": 1
       },
       {
-        "name": "Cliffside Hamlet 03 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 03 - Broken Music Box",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 03 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 03 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 04_1 - Western Merchant",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 04 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 04 - Bloodstained Ribbon",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 04 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 05 - True Believer's Note",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 06 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 06 - Upper Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 06 - Left Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 06 - Right Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 06 - Upper Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 06 - Lower Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 07 - Chain of Sorcery",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 07 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 07 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 08 - Headless Defender",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 08 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 08 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 09 - Adherent's Letter",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 09 - Hamlet Request 1",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 10 - Gerrod, the Elder Warrior",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 11_1 - Priestess' Wish",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 11 - Hamlet Scrawl",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 11 - Hamlet Request 2",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 11 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 12 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 13 - Amulet Gem",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 13 - Chain of Sorcery",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 13 - Giant's Ring",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 13 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 14 - Cliffside Hamlet Elder",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 14 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 14 - Furious Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 15 - Stagnant Blight x800",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 15 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 15 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 16 - Faden's Letter",
-        "item_count": 1
-      },
-      {
-        "name": "Cliffside Hamlet 16 - Stone Tablet Fragment",
+        "name": "The Abyss 02 - White Priestess' Earrings",
         "item_count": 1
       }
     ]
   },
   {
-    "name": "Hinterlands",
+    "name": "The Abyss 04",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1459,
+        "y": 1104
+      }
+    ],
     "sections": [
       {
-        "name": "Hinterlands 03 - King of the First Age's Torn Note 1",
+        "name": "The Abyss 04 - Upper Stagnant Blight x100",
         "item_count": 1
       },
       {
-        "name": "Hinterlands 03 - King of the First Age's Torn Note 2",
-        "item_count": 1
-      },
-      {
-        "name": "Hinterlands 03 - Nymphilia's Ring",
-        "item_count": 1
-      },
-      {
-        "name": "Hinterlands 03 - Stagnant Blight x100",
+        "name": "The Abyss 04 - Lower Stagnant Blight x100",
         "item_count": 1
       }
     ]
   },
   {
-    "name": "Ruined Castle",
+    "name": "The Abyss 05",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1460,
+        "y": 1172
+      }
+    ],
+    "sections": [
+      {
+        "name": "The Abyss 05 - Stone Tablet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "The Abyss 05 - The Deathless Pact",
+        "item_count": 1
+      },
+      {
+        "name": "The Abyss 05 - Ancient Soul x2",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 01",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1372,
+        "y": 363
+      }
+    ],
     "sections": [
       {
         "name": "Ruined Castle 01 - Castle Town Maiden",
@@ -400,7 +120,19 @@
       {
         "name": "Ruined Castle 01 - Furious Blight x100",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 02",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1468,
+        "y": 363
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 02 - Amulet Fragment",
         "item_count": 1
@@ -408,7 +140,19 @@
       {
         "name": "Ruined Castle 02 - Stagnant Blight x30",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 03",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1500,
+        "y": 303
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 03 - Amulet Fragment",
         "item_count": 1
@@ -416,11 +160,35 @@
       {
         "name": "Ruined Castle 03 - Stagnant Blight x30",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 04",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1482,
+        "y": 386
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 04 - Report from a Verboten Mage",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 06",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1559,
+        "y": 331
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 06 - Royal Aegis Crest",
         "item_count": 1
@@ -428,11 +196,35 @@
       {
         "name": "Ruined Castle 06 - Stagnant Blight x30",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 07",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1603,
+        "y": 338
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 07 - Proof of Founding",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 08",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1430,
+        "y": 317
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 08 - Chain of Sorcery",
         "item_count": 1
@@ -452,11 +244,35 @@
       {
         "name": "Ruined Castle 08 - Lower Stagnant Blight x10",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 09",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1434,
+        "y": 273
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 09 - Furious Blight x30",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 10",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1385,
+        "y": 273
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 10 - Julius' Book",
         "item_count": 1
@@ -464,7 +280,19 @@
       {
         "name": "Ruined Castle 10 - Stagnant Blight x30",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 12",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1559,
+        "y": 284
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 12 - Chain of Sorcery",
         "item_count": 1
@@ -480,11 +308,35 @@
       {
         "name": "Ruined Castle 12 - Stagnant Blight x30",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 13",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1503,
+        "y": 240
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 13 - Amulet Gem",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 14",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1564,
+        "y": 228
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 14 - Amulet Fragment",
         "item_count": 1
@@ -496,7 +348,19 @@
       {
         "name": "Ruined Castle 14 - Furious Blight x800",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 15",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1548,
+        "y": 185
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 15 - Priestess' Wish",
         "item_count": 1
@@ -504,7 +368,19 @@
       {
         "name": "Ruined Castle 15 - Priestess' Castle Memo",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 16",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1474,
+        "y": 183
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 16 - One-Eyed Royal Aegis",
         "item_count": 1
@@ -548,11 +424,35 @@
       {
         "name": "Ruined Castle 16 - 10th Stagnant Blight x10",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 17",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1434,
+        "y": 240
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 17 - Stagnant Blight x30",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 18",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1434,
+        "y": 212
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 18 - Amulet Fragment",
         "item_count": 1
@@ -568,15 +468,51 @@
       {
         "name": "Ruined Castle 18 - Furious Blight x100",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 19",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1482,
+        "y": 208
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 19 - King's Note 1",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 20",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1522,
+        "y": 209
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 20 - Knight Captain Julius",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Ruined Castle 21",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1596,
+        "y": 291
+      }
+    ],
+    "sections": [
       {
         "name": "Ruined Castle 21 - King of the First Age's Diary 3",
         "item_count": 1
@@ -592,555 +528,462 @@
     ]
   },
   {
-    "name": "Stockade",
+    "name": "Catacombs 01",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1094,
+        "y": 452
+      }
+    ],
     "sections": [
       {
-        "name": "Stockade 01 - Amulet Fragment",
+        "name": "Catacombs 01 - Fretia's Ring",
         "item_count": 1
       },
       {
-        "name": "Stockade 01 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 02 - Executioner's Vow",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 03 - Right Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 03 - Left Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 03 - Stagnant Blight x800",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 04 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 04 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 05_1 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 05_2 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 05_3 - Chain of Sorcery",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 05 - Amulet Gem",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 05 - Stagnant Blight x100",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 05 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 06_1 - Hoenir's Diary 1",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 06_2 - Executioner's Gloves",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 06_3 - Chain of Sorcery",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 06_4 - Stone Tablet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 06 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 06 - Chain of Sorcery",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 06 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 07_1 - Forbidden Text Scrap",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 07_2 - Hidden Test Subject",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 08 - Lower Furious Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 08 - Upper Furious Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 09 - Right Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 09 - Left Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 09 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 10 - Executioner's Missive",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 11 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 12 - Dark Executioner",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 13_1 - Aura's Ring",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 13_2 - Ancient Soul x1",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 13 - Chain of Sorcery",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 13 - Slip of Paper",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 13 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 13 - Stagnant Blight x100",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 14 - Hoenir's Diary 2",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 15 - Hoenir, Keeper of the Abyss",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 16 - Priestess' Wish",
-        "item_count": 1
-      },
-      {
-        "name": "Stockade 16 - Stagnant Blight x10",
+        "name": "Catacombs 01 - Furious Blight x800",
         "item_count": 1
       }
     ]
   },
   {
-    "name": "The Abyss",
+    "name": "Catacombs 02",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1116,
+        "y": 477
+      }
+    ],
     "sections": [
       {
-        "name": "The Abyss 01 - Silva's Blight-Stained Note 1",
+        "name": "Catacombs 02 - Stagnant Blight x30",
         "item_count": 1
       },
       {
-        "name": "The Abyss 01 - Furious Blight x100",
-        "item_count": 1
-      },
-      {
-        "name": "The Abyss 02 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "The Abyss 02 - Silva's Blight-Stained Note 2",
-        "item_count": 1
-      },
-      {
-        "name": "The Abyss 02 - Fretia's Memoirs 5",
-        "item_count": 1
-      },
-      {
-        "name": "The Abyss 02 - White Priestess' Earrings",
-        "item_count": 1
-      },
-      {
-        "name": "The Abyss 04 - Upper Stagnant Blight x100",
-        "item_count": 1
-      },
-      {
-        "name": "The Abyss 04 - Lower Stagnant Blight x100",
-        "item_count": 1
-      },
-      {
-        "name": "The Abyss 05 - Stone Tablet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "The Abyss 05 - The Deathless Pact",
-        "item_count": 1
-      },
-      {
-        "name": "The Abyss 05 - Ancient Soul x2",
+        "name": "Catacombs 02 - Stagnant Blight x10",
         "item_count": 1
       }
     ]
   },
   {
-    "name": "Twin Spires",
+    "name": "Catacombs 03",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1208,
+        "y": 554
+      }
+    ],
     "sections": [
       {
-        "name": "Twin Spires 01 - Fallen Sentinel",
+        "name": "Catacombs 03 - Defense of the Twin Spires 2",
         "item_count": 1
       },
       {
-        "name": "Twin Spires 01 - Furious Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 02 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 02 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 03 - Bloodied Note 1",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 04 - Stagnant Blight x100",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 05 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 05 - Chain of Sorcery",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 05 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 06 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 07 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 08 - Hoenir's Diary 3",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 09 - Note on the Castle Wall",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 09 - Snowdrop Bracelet",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 09 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 09 - Furious Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 10 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 10 - Bloodied Note 2",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 11 - Ricorus' Ring",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 11 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 12 - Forsaken Fellwyrm",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 12 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 13 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 13 - Chain of Sorcery",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 14 - Writing on the Wall",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 14 - Stone Tablet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 14 - Stagnant Blight x100",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 14 - Stagnant Blight x800",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 14 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 15 - Bloodied Note 3",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 15 - Immortal's Crest",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 15 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 15 - Stagnant Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 16 - Monument Engraving",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 17 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 18 - Amulet Gem",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 18 - Chain of Sorcery",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 19 - Ancient Dragon Claw",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 19 - Furious Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 19 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 21 - Ulv, the Mad Knight",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 21 - Priestess' Wish",
-        "item_count": 1
-      },
-      {
-        "name": "Twin Spires 21 - White Priestess' Bastion Letter",
+        "name": "Catacombs 03 - Fretia's Memoirs 4",
         "item_count": 1
       }
     ]
   },
   {
-    "name": "Verboten Domain",
+    "name": "Catacombs 04",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1221,
+        "y": 448
+      }
+    ],
     "sections": [
       {
-        "name": "Verboten Domain 01 - Faden's Archives 3",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 02 - Furious Blight x10",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 02 - Furious Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 03 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 03 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 04 - Verboten Champion",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 04 - Chain of Sorcery",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 05 - Furious Blight x100",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 05 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 06 - Verboten Domain Notice",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 06 - Heretic's Mask",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 06 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 07 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 07 - Calivia's Ring",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 08 - Amulet Gem",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 08 - Stagnant Blight x100",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 08 - Furious Blight x100",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 09 - Weathered Necklace",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 09 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 10 - Faden's Archives 4",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 10 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 11 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 11 - Blighted Appendage",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 12 - Priestess' Wish",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 12 - Faden's Archives 2",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 13 - Amulet Fragment",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 13 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 13 - Furious Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 14 - Chain of Sorcery",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 14 - Stagnant Blight x100",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 15 - Incompetent Sinner",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 15 - Stagnant Blight x30",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 16 - Faden's Archives 1",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 18 - Miriel's Blighted Letter",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 18 - Faden's Archives 5",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 18 - Faden, the Heretic",
-        "item_count": 1
-      },
-      {
-        "name": "Verboten Domain 18 - Stagnant Blight x800",
+        "name": "Catacombs 04 - Amulet Fragment",
         "item_count": 1
       }
     ]
   },
   {
-    "name": "White Parish",
+    "name": "Catacombs 05",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1212,
+        "y": 477
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 05 - Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 06",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1210,
+        "y": 516
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 06 - Fretia's Memoirs 2",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 06 - Fretia's Memoirs 1",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 06 - Kilteus' Ring",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 07",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1116,
+        "y": 554
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 07 - Elder Crypt Keeper",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 07 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 08",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1289,
+        "y": 554
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 08 - Amulet Fragment",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 09",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1296,
+        "y": 514
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 09 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 09 - Chain of Sorcery",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 10",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1296,
+        "y": 477
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 10 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 10 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 11",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1428,
+        "y": 554
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 11 - Silva's Note 2",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 11 - Stagnant Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 11 - Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 12",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1162,
+        "y": 446
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 12 - Stone Tablet Fragment",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 13",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1444,
+        "y": 477
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 13 - Silva's Note 1",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 13 - Furious Blight x30",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 13 - Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 14",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1444,
+        "y": 440
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 14 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 15",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1365,
+        "y": 448
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 15 - Defense of the Twin Spires 1",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 15 - Right Stagnant Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 15 - Left Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 16",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1294,
+        "y": 448
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 16 - The Next White Priestess",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 16 - Stagnant Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 17",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1279,
+        "y": 576
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 17 - Ancient Soul x2",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 18",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1499,
+        "y": 552
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 18 - Holy Spring Water",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 19",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1495,
+        "y": 514
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 19 - Fallen Archer",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 19 - Priestess' Wish",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 19 - Chain of Sorcery",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 20",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1516,
+        "y": 468
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 20 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 20 - The Heirloom of Land's End",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 20 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 21",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1375,
+        "y": 514
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 21 - White Priestess Statue",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 22",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1531,
+        "y": 427
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 22 - Fretia's Memoirs 3",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Catacombs 23",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1367,
+        "y": 477
+      }
+    ],
+    "sections": [
+      {
+        "name": "Catacombs 23 - Guardian Silva",
+        "item_count": 1
+      },
+      {
+        "name": "Catacombs 23 - Unfinished Note",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "White Parish 02",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 238,
+        "y": 522
+      }
+    ],
     "sections": [
       {
         "name": "White Parish 02 - Amulet Fragment",
@@ -1149,19 +992,67 @@
       {
         "name": "White Parish 02 - Eleine's Letter",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "White Parish 03",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 413,
+        "y": 492
+      }
+    ],
+    "sections": [
       {
         "name": "White Parish 03 - Guardian Siegrid",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "White Parish 04",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 475,
+        "y": 493
+      }
+    ],
+    "sections": [
       {
         "name": "White Parish 04 - Groa's Letter",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "White Parish 05",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 351,
+        "y": 492
+      }
+    ],
+    "sections": [
       {
         "name": "White Parish 05 - Soiled Prayer Beads",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "White Parish 07",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 611,
+        "y": 493
+      }
+    ],
+    "sections": [
       {
         "name": "White Parish 07 - Cliffside Hamlet Youth",
         "item_count": 1
@@ -1169,7 +1060,19 @@
       {
         "name": "White Parish 07 - Chain of Sorcery",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "White Parish 08",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 675,
+        "y": 492
+      }
+    ],
+    "sections": [
       {
         "name": "White Parish 08 - Amulet Fragment",
         "item_count": 1
@@ -1177,7 +1080,19 @@
       {
         "name": "White Parish 08 - The Parish Way 2",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "White Parish 09",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 288,
+        "y": 458
+      }
+    ],
+    "sections": [
       {
         "name": "White Parish 09 - Chief Guardian",
         "item_count": 1
@@ -1189,7 +1104,19 @@
       {
         "name": "White Parish 09 - Furious Blight x30",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "White Parish 10",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 284,
+        "y": 523
+      }
+    ],
+    "sections": [
       {
         "name": "White Parish 10 - On the Blighted 1",
         "item_count": 1
@@ -1197,7 +1124,19 @@
       {
         "name": "White Parish 10 - On the Blighted 2",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "White Parish 11",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 337,
+        "y": 522
+      }
+    ],
+    "sections": [
       {
         "name": "White Parish 11 - Amulet Fragment",
         "item_count": 1
@@ -1205,15 +1144,51 @@
       {
         "name": "White Parish 11 - The Parish Way 1",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "White Parish 12",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 157,
+        "y": 506
+      }
+    ],
+    "sections": [
       {
         "name": "White Parish 12 - Statue Inscription",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "White Parish 13",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 158,
+        "y": 570
+      }
+    ],
+    "sections": [
       {
         "name": "White Parish 13 - Restoring the Aegis Curio",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "White Parish 14",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 288,
+        "y": 436
+      }
+    ],
+    "sections": [
       {
         "name": "White Parish 14 - Priestess' Wish",
         "item_count": 1
@@ -1225,12 +1200,31 @@
     ]
   },
   {
-    "name": "Witch's Thicket",
+    "name": "Witch's Thicket 02",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 784,
+        "y": 545
+      }
+    ],
     "sections": [
       {
         "name": "Witch's Thicket 02 - Stagnant Blight x10",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 03",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 865,
+        "y": 564
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 03 - Amulet Fragment",
         "item_count": 1
@@ -1238,7 +1232,19 @@
       {
         "name": "Witch's Thicket 03 - Chain of Sorcery",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 04",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 878,
+        "y": 538
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 04 - Amulet Fragment",
         "item_count": 1
@@ -1250,11 +1256,35 @@
       {
         "name": "Witch's Thicket 04 - Stagnant Blight x10",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 05",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 940,
+        "y": 574
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 05 - Coven Handbook",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 06",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 989,
+        "y": 541
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 06 - Fungal Sorcerer",
         "item_count": 1
@@ -1266,7 +1296,19 @@
       {
         "name": "Witch's Thicket 06 - Furious Blight x10",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 07",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1027,
+        "y": 592
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 07 - Amulet Fragment",
         "item_count": 1
@@ -1278,7 +1320,19 @@
       {
         "name": "Witch's Thicket 07 - Stagnant Blight x10",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 08",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1042,
+        "y": 641
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 08 - Manisa's Ring",
         "item_count": 1
@@ -1290,7 +1344,19 @@
       {
         "name": "Witch's Thicket 08 - Furious Blight x10",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 09",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1094,
+        "y": 704
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 09 - Priestess' Wish",
         "item_count": 1
@@ -1302,11 +1368,35 @@
       {
         "name": "Witch's Thicket 09 - Furious Blight x10",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 10",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1121,
+        "y": 642
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 10 - Sorcerer's Notes",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 11",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1143,
+        "y": 710
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 11 - Floral Sorceress",
         "item_count": 1
@@ -1330,7 +1420,19 @@
       {
         "name": "Witch's Thicket 11 - Stagnant Blight x10",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 12",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1205,
+        "y": 641
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 12 - Amulet Fragment",
         "item_count": 1
@@ -1338,19 +1440,67 @@
       {
         "name": "Witch's Thicket 12 - Stagnant Blight x10",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 13",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1206,
+        "y": 684
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 13 - Stagnant Blight x10",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 14",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1205,
+        "y": 723
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 14 - The Parish Way 3",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 15",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1201,
+        "y": 751
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 15 - Dark Witch Eleine",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 16",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1248,
+        "y": 683
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 16 - Eleine's Diary 3",
         "item_count": 1
@@ -1362,7 +1512,19 @@
       {
         "name": "Witch's Thicket 16 - Stagnant Blight x800",
         "item_count": 1
-      },
+      }
+    ]
+  },
+  {
+    "name": "Witch's Thicket 17",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1256,
+        "y": 639
+      }
+    ],
+    "sections": [
       {
         "name": "Witch's Thicket 17 - Amulet Gem",
         "item_count": 1
@@ -1377,6 +1539,1654 @@
       },
       {
         "name": "Witch's Thicket 17 - Eleine's Diary 1",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 01",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1655,
+        "y": 382
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 01 - Fallen Sentinel",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 01 - Furious Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 02",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1635,
+        "y": 420
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 02 - Stagnant Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 02 - Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 03",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1737,
+        "y": 409
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 03 - Bloodied Note 1",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 04",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1785,
+        "y": 400
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 04 - Stagnant Blight x100",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 05",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1777,
+        "y": 338
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 05 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 05 - Chain of Sorcery",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 05 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 06",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1838,
+        "y": 338
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 06 - Stagnant Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 07",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1898,
+        "y": 338
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 07 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 08",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1944,
+        "y": 338
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 08 - Hoenir's Diary 3",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 09",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1898,
+        "y": 394
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 09 - Note on the Castle Wall",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 09 - Snowdrop Bracelet",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 09 - Stagnant Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 09 - Furious Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 10",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1838,
+        "y": 408
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 10 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 10 - Bloodied Note 2",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 11",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1904,
+        "y": 293
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 11 - Ricorus' Ring",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 11 - Stagnant Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 12",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1844,
+        "y": 284
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 12 - Forsaken Fellwyrm",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 12 - Amulet Fragment",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 13",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1895,
+        "y": 240
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 13 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 13 - Chain of Sorcery",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 14",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1837,
+        "y": 248
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 14 - Writing on the Wall",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 14 - Stone Tablet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 14 - Stagnant Blight x100",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 14 - Stagnant Blight x800",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 14 - Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 15",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1768,
+        "y": 261
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 15 - Bloodied Note 3",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 15 - Immortal's Crest",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 15 - Stagnant Blight x30",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 15 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 16",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1803,
+        "y": 272
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 16 - Monument Engraving",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 17",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1773,
+        "y": 198
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 17 - Amulet Fragment",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 18",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1830,
+        "y": 185
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 18 - Amulet Gem",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 18 - Chain of Sorcery",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 19",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1894,
+        "y": 185
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 19 - Ancient Dragon Claw",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 19 - Furious Blight x30",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 19 - Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Twin Spires 21",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1881,
+        "y": 128
+      }
+    ],
+    "sections": [
+      {
+        "name": "Twin Spires 21 - Ulv, the Mad Knight",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 21 - Priestess' Wish",
+        "item_count": 1
+      },
+      {
+        "name": "Twin Spires 21 - White Priestess' Bastion Letter",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 01",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1251,
+        "y": 606
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 01 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 01 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 02",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1382,
+        "y": 616
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 02 - Executioner's Vow",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 03",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1511,
+        "y": 652
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 03 - Right Stagnant Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 03 - Left Stagnant Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 03 - Stagnant Blight x800",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 04",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1434,
+        "y": 644
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 04 - Stagnant Blight x30",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 04 - Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 05",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1492,
+        "y": 603
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 05 - Amulet Gem",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 05 - Stagnant Blight x100",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 05 - Stagnant Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 05_1",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1456,
+        "y": 583
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 05_1 - Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 05_2",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1482,
+        "y": 581
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 05_2 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 05_3",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1478,
+        "y": 621
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 05_3 - Chain of Sorcery",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 06",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1568,
+        "y": 611
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 06 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 06 - Chain of Sorcery",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 06 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 06_1",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1684,
+        "y": 590
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 06_1 - Hoenir's Diary 1",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 06_2",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1661,
+        "y": 632
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 06_2 - Executioner's Gloves",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 06_3",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1606,
+        "y": 577
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 06_3 - Chain of Sorcery",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 06_4",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1658,
+        "y": 560
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 06_4 - Stone Tablet Fragment",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 07_1",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1446,
+        "y": 621
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 07_1 - Forbidden Text Scrap",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 07_2",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1509,
+        "y": 581
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 07_2 - Hidden Test Subject",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 08",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1720,
+        "y": 655
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 08 - Lower Furious Blight x30",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 08 - Upper Furious Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 09",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1637,
+        "y": 666
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 09 - Right Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 09 - Left Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 09 - Stagnant Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 10",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1567,
+        "y": 666
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 10 - Executioner's Missive",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 11",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1802,
+        "y": 639
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 11 - Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 12",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1876,
+        "y": 622
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 12 - Dark Executioner",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 13",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1725,
+        "y": 617
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 13 - Chain of Sorcery",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 13 - Slip of Paper",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 13 - Stagnant Blight x30",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 13 - Stagnant Blight x100",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 13_1",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1793,
+        "y": 587
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 13_1 - Aura's Ring",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 13_2",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1807,
+        "y": 683
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 13_2 - Ancient Soul x1",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 14",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1854,
+        "y": 653
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 14 - Hoenir's Diary 2",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 15",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1914,
+        "y": 653
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 15 - Hoenir, Keeper of the Abyss",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Stockade 16",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1979,
+        "y": 639
+      }
+    ],
+    "sections": [
+      {
+        "name": "Stockade 16 - Priestess' Wish",
+        "item_count": 1
+      },
+      {
+        "name": "Stockade 16 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Hinterlands 03",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1979,
+        "y": 473
+      }
+    ],
+    "sections": [
+      {
+        "name": "Hinterlands 03 - King of the First Age's Torn Note 1",
+        "item_count": 1
+      },
+      {
+        "name": "Hinterlands 03 - King of the First Age's Torn Note 2",
+        "item_count": 1
+      },
+      {
+        "name": "Hinterlands 03 - Nymphilia's Ring",
+        "item_count": 1
+      },
+      {
+        "name": "Hinterlands 03 - Stagnant Blight x100",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 01",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1313,
+        "y": 783
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 01 - Faden's Archives 3",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 02",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1055,
+        "y": 766
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 02 - Furious Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 02 - Furious Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 03",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1336,
+        "y": 820
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 03 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 03 - Stagnant Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 04",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1396,
+        "y": 835
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 04 - Verboten Champion",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 04 - Chain of Sorcery",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 05",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1399,
+        "y": 900
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 05 - Furious Blight x100",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 05 - Stagnant Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 06",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1463,
+        "y": 884
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 06 - Verboten Domain Notice",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 06 - Heretic's Mask",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 06 - Stagnant Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 07",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1341,
+        "y": 930
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 07 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 07 - Calivia's Ring",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 08",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1281,
+        "y": 1021
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 08 - Amulet Gem",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 08 - Stagnant Blight x100",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 08 - Furious Blight x100",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 09",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1278,
+        "y": 853
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 09 - Weathered Necklace",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 09 - Stagnant Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 10",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1215,
+        "y": 908
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 10 - Faden's Archives 4",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 10 - Stagnant Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 11",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1395,
+        "y": 968
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 11 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 11 - Blighted Appendage",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 12",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1456,
+        "y": 1030
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 12 - Priestess' Wish",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 12 - Faden's Archives 2",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 13",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1271,
+        "y": 910
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 13 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 13 - Stagnant Blight x30",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 13 - Furious Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 14",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1280,
+        "y": 966
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 14 - Chain of Sorcery",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 14 - Stagnant Blight x100",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 15",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1395,
+        "y": 1030
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 15 - Incompetent Sinner",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 15 - Stagnant Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 16",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1342,
+        "y": 1070
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 16 - Faden's Archives 1",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Verboten Domain 18",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1229,
+        "y": 1073
+      }
+    ],
+    "sections": [
+      {
+        "name": "Verboten Domain 18 - Miriel's Blighted Letter",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 18 - Faden's Archives 5",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 18 - Faden, the Heretic",
+        "item_count": 1
+      },
+      {
+        "name": "Verboten Domain 18 - Stagnant Blight x800",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 02",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 784,
+        "y": 427
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 02 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 02 - Left Stagnant Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 02 - Right Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 03",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 854,
+        "y": 403
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 03 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 03 - Broken Music Box",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 03 - Stagnant Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 03 - Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 04",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 880,
+        "y": 370
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 04 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 04 - Bloodstained Ribbon",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 04 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 04_1",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 871,
+        "y": 347
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 04_1 - Western Merchant",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 05",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 924,
+        "y": 399
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 05 - True Believer's Note",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 06",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 984,
+        "y": 398
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 06 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 06 - Upper Stagnant Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 06 - Left Stagnant Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 06 - Right Stagnant Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 06 - Upper Furious Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 06 - Lower Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 07",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1085,
+        "y": 373
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 07 - Chain of Sorcery",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 07 - Stagnant Blight x10",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 07 - Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 08",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1085,
+        "y": 400
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 08 - Headless Defender",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 08 - Amulet Fragment",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 08 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 09",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1156,
+        "y": 378
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 09 - Adherent's Letter",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 09 - Hamlet Request 1",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 10",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1218,
+        "y": 374
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 10 - Gerrod, the Elder Warrior",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 11",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1293,
+        "y": 374
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 11 - Hamlet Scrawl",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 11 - Hamlet Request 2",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 11 - Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 11_1",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1284,
+        "y": 345
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 11_1 - Priestess' Wish",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 12",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 989,
+        "y": 445
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 12 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 13",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 854,
+        "y": 452
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 13 - Amulet Gem",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 13 - Chain of Sorcery",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 13 - Giant's Ring",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 13 - Stagnant Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 14",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1131,
+        "y": 343
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 14 - Cliffside Hamlet Elder",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 14 - Stagnant Blight x30",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 14 - Furious Blight x30",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 15",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 1396,
+        "y": 405
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 15 - Stagnant Blight x800",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 15 - Stagnant Blight x30",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 15 - Furious Blight x10",
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "name": "Cliffside Hamlet 16",
+    "map_locations": [
+      {
+        "map": "landsend",
+        "x": 933,
+        "y": 476
+      }
+    ],
+    "sections": [
+      {
+        "name": "Cliffside Hamlet 16 - Faden's Letter",
+        "item_count": 1
+      },
+      {
+        "name": "Cliffside Hamlet 16 - Stone Tablet Fragment",
         "item_count": 1
       }
     ]

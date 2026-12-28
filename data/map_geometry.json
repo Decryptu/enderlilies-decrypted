@@ -1,0 +1,5144 @@
+{
+  "game": "Ender Lilies",
+  "bounds": {
+    "width": 1200.0,
+    "height": 704.7
+  },
+  "summary": {
+    "rooms": 168,
+    "edges": 205,
+    "mapped_checks": 333,
+    "unmapped_checks": []
+  },
+  "areas": {
+    "catacombs": {
+      "id": "catacombs",
+      "name": "Catacombs",
+      "x": 587.4,
+      "y": 183.9,
+      "w": 295.6,
+      "h": 107.4,
+      "room_count": 23,
+      "check_count": 43
+    },
+    "cliffside_hamlet": {
+      "id": "cliffside_hamlet",
+      "name": "Cliffside Hamlet",
+      "x": 357.9,
+      "y": 130.3,
+      "w": 439.4,
+      "h": 97.3,
+      "room_count": 18,
+      "check_count": 44
+    },
+    "hinterlands": {
+      "id": "hinterlands",
+      "name": "Hinterlands",
+      "x": 1148.1,
+      "y": 212.1,
+      "w": 58.4,
+      "h": 65.1,
+      "room_count": 3,
+      "check_count": 4
+    },
+    "ruined_castle": {
+      "id": "ruined_castle",
+      "name": "Ruined Castle",
+      "x": 761.7,
+      "y": 27.6,
+      "w": 167.0,
+      "h": 143.0,
+      "room_count": 21,
+      "check_count": 52
+    },
+    "stockade": {
+      "id": "stockade",
+      "name": "Stockade",
+      "x": 686.8,
+      "y": 268.1,
+      "w": 481.3,
+      "h": 148.2,
+      "room_count": 28,
+      "check_count": 41
+    },
+    "the_abyss": {
+      "id": "the_abyss",
+      "name": "The Abyss",
+      "x": 673.1,
+      "y": 614.3,
+      "w": 164.6,
+      "h": 95.4,
+      "room_count": 5,
+      "check_count": 11
+    },
+    "twin_spires": {
+      "id": "twin_spires",
+      "name": "Twin Spires",
+      "x": 931.2,
+      "y": -8.0,
+      "w": 214.7,
+      "h": 200.0,
+      "room_count": 21,
+      "check_count": 43
+    },
+    "verboten_domain": {
+      "id": "verboten_domain",
+      "name": "Verboten Domain",
+      "x": 562.6,
+      "y": 399.6,
+      "w": 277.5,
+      "h": 209.7,
+      "room_count": 18,
+      "check_count": 37
+    },
+    "white_parish": {
+      "id": "white_parish",
+      "name": "White Parish",
+      "x": -9.0,
+      "y": 189.2,
+      "w": 347.6,
+      "h": 98.2,
+      "room_count": 14,
+      "check_count": 20
+    },
+    "witchs_thicket": {
+      "id": "witchs_thicket",
+      "name": "Witch's Thicket",
+      "x": 357.7,
+      "y": 243.6,
+      "w": 352.5,
+      "h": 160.7,
+      "room_count": 17,
+      "check_count": 38
+    }
+  },
+  "rooms": {
+    "Abyss_01": {
+      "id": "Abyss_01",
+      "label": "The Abyss 01",
+      "area": "the_abyss",
+      "area_name": "The Abyss",
+      "x": 682.1,
+      "y": 631.0,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7450.0,
+      "raw_y": 6760.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434725,
+        7434726
+      ],
+      "check_names": [
+        "The Abyss 01 - Silva's Blight-Stained Note 1",
+        "The Abyss 01 - Furious Blight x100"
+      ]
+    },
+    "Abyss_02": {
+      "id": "Abyss_02",
+      "label": "The Abyss 02",
+      "area": "the_abyss",
+      "area_name": "The Abyss",
+      "x": 686.5,
+      "y": 663.8,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 7495.0,
+      "raw_y": 7097.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434727,
+        7434728,
+        7434729,
+        7434730
+      ],
+      "check_names": [
+        "The Abyss 02 - Amulet Fragment",
+        "The Abyss 02 - Silva's Blight-Stained Note 2",
+        "The Abyss 02 - Fretia's Memoirs 5",
+        "The Abyss 02 - White Priestess' Earrings"
+      ]
+    },
+    "Abyss_03": {
+      "id": "Abyss_03",
+      "label": "The Abyss 03",
+      "area": "the_abyss",
+      "area_name": "The Abyss",
+      "x": 686.5,
+      "y": 704.7,
+      "w": 13.0,
+      "h": 10.0,
+      "raw_x": 7495.0,
+      "raw_y": 7517.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [],
+      "check_names": []
+    },
+    "Abyss_04": {
+      "id": "Abyss_04",
+      "label": "The Abyss 04",
+      "area": "the_abyss",
+      "area_name": "The Abyss",
+      "x": 828.2,
+      "y": 620.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8950.0,
+      "raw_y": 6655.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434731,
+        7434732
+      ],
+      "check_names": [
+        "The Abyss 04 - Upper Stagnant Blight x100",
+        "The Abyss 04 - Lower Stagnant Blight x100"
+      ]
+    },
+    "Abyss_05": {
+      "id": "Abyss_05",
+      "label": "The Abyss 05",
+      "area": "the_abyss",
+      "area_name": "The Abyss",
+      "x": 828.7,
+      "y": 663.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8955.0,
+      "raw_y": 7097.0,
+      "respite": false,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7434733,
+        7434734,
+        7434735
+      ],
+      "check_names": [
+        "The Abyss 05 - Stone Tablet Fragment",
+        "The Abyss 05 - The Deathless Pact",
+        "The Abyss 05 - Ancient Soul x2"
+      ]
+    },
+    "Castle_01": {
+      "id": "Castle_01",
+      "label": "Ruined Castle 01",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 772.7,
+      "y": 149.5,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 8380.0,
+      "raw_y": 1815.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434736,
+        7434737,
+        7434738,
+        7434739,
+        7434740
+      ],
+      "check_names": [
+        "Ruined Castle 01 - Castle Town Maiden",
+        "Ruined Castle 01 - Priestess' Doll",
+        "Ruined Castle 01 - Decayed Crown",
+        "Ruined Castle 01 - Stagnant Blight x100",
+        "Ruined Castle 01 - Furious Blight x100"
+      ]
+    },
+    "Castle_02": {
+      "id": "Castle_02",
+      "label": "Ruined Castle 02",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 834.1,
+      "y": 149.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9010.0,
+      "raw_y": 1815.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434741,
+        7434742
+      ],
+      "check_names": [
+        "Ruined Castle 02 - Amulet Fragment",
+        "Ruined Castle 02 - Stagnant Blight x30"
+      ]
+    },
+    "Castle_03": {
+      "id": "Castle_03",
+      "label": "Ruined Castle 03",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 854.5,
+      "y": 111.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9220.0,
+      "raw_y": 1425.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434743,
+        7434744
+      ],
+      "check_names": [
+        "Ruined Castle 03 - Amulet Fragment",
+        "Ruined Castle 03 - Stagnant Blight x30"
+      ]
+    },
+    "Castle_04": {
+      "id": "Castle_04",
+      "label": "Ruined Castle 04",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 843.3,
+      "y": 164.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9105.0,
+      "raw_y": 1965.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434745
+      ],
+      "check_names": [
+        "Ruined Castle 04 - Report from a Verboten Mage"
+      ]
+    },
+    "Castle_05": {
+      "id": "Castle_05",
+      "label": "Ruined Castle 05",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 847.6,
+      "y": 127.6,
+      "w": 13.0,
+      "h": 10.0,
+      "raw_x": 9148.8,
+      "raw_y": 1590.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [],
+      "check_names": []
+    },
+    "Castle_06": {
+      "id": "Castle_06",
+      "label": "Ruined Castle 06",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 892.0,
+      "y": 129.0,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9605.0,
+      "raw_y": 1605.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434746,
+        7434747
+      ],
+      "check_names": [
+        "Ruined Castle 06 - Royal Aegis Crest",
+        "Ruined Castle 06 - Stagnant Blight x30"
+      ]
+    },
+    "Castle_07": {
+      "id": "Castle_07",
+      "label": "Ruined Castle 07",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 919.7,
+      "y": 133.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9890.0,
+      "raw_y": 1650.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434748
+      ],
+      "check_names": [
+        "Ruined Castle 07 - Proof of Founding"
+      ]
+    },
+    "Castle_08": {
+      "id": "Castle_08",
+      "label": "Ruined Castle 08",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 809.7,
+      "y": 120.3,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 8760.0,
+      "raw_y": 1515.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434749,
+        7434750,
+        7434751,
+        7434752,
+        7434753
+      ],
+      "check_names": [
+        "Ruined Castle 08 - Chain of Sorcery",
+        "Ruined Castle 08 - Blightwreathed Blade",
+        "Ruined Castle 08 - Stagnant Blight x10",
+        "Ruined Castle 08 - Upper Stagnant Blight x10",
+        "Ruined Castle 08 - Lower Stagnant Blight x10"
+      ]
+    },
+    "Castle_09": {
+      "id": "Castle_09",
+      "label": "Ruined Castle 09",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 812.1,
+      "y": 92.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8785.0,
+      "raw_y": 1230.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434754
+      ],
+      "check_names": [
+        "Ruined Castle 09 - Furious Blight x30"
+      ]
+    },
+    "Castle_10": {
+      "id": "Castle_10",
+      "label": "Ruined Castle 10",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 781.5,
+      "y": 92.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8470.0,
+      "raw_y": 1230.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434755,
+        7434756
+      ],
+      "check_names": [
+        "Ruined Castle 10 - Julius' Book",
+        "Ruined Castle 10 - Stagnant Blight x30"
+      ]
+    },
+    "Castle_11": {
+      "id": "Castle_11",
+      "label": "Ruined Castle 11",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 853.8,
+      "y": 93.6,
+      "w": 13.0,
+      "h": 10.0,
+      "raw_x": 9212.5,
+      "raw_y": 1241.2,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [],
+      "check_names": []
+    },
+    "Castle_12": {
+      "id": "Castle_12",
+      "label": "Ruined Castle 12",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 892.0,
+      "y": 99.3,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 9605.0,
+      "raw_y": 1300.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434757,
+        7434758,
+        7434759,
+        7434760
+      ],
+      "check_names": [
+        "Ruined Castle 12 - Chain of Sorcery",
+        "Ruined Castle 12 - King of the First Age's Diary 1",
+        "Ruined Castle 12 - King of the First Age's Diary 2",
+        "Ruined Castle 12 - Stagnant Blight x30"
+      ]
+    },
+    "Castle_13": {
+      "id": "Castle_13",
+      "label": "Ruined Castle 13",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 856.4,
+      "y": 71.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9240.0,
+      "raw_y": 1010.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434761
+      ],
+      "check_names": [
+        "Ruined Castle 13 - Amulet Gem"
+      ]
+    },
+    "Castle_14": {
+      "id": "Castle_14",
+      "label": "Ruined Castle 14",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 895.1,
+      "y": 63.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9637.0,
+      "raw_y": 935.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434762,
+        7434763,
+        7434764
+      ],
+      "check_names": [
+        "Ruined Castle 14 - Amulet Fragment",
+        "Ruined Castle 14 - Stagnant Blight x100",
+        "Ruined Castle 14 - Furious Blight x800"
+      ]
+    },
+    "Castle_15": {
+      "id": "Castle_15",
+      "label": "Ruined Castle 15",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 885.2,
+      "y": 36.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9535.0,
+      "raw_y": 655.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434765,
+        7434766
+      ],
+      "check_names": [
+        "Ruined Castle 15 - Priestess' Wish",
+        "Ruined Castle 15 - Priestess' Castle Memo"
+      ]
+    },
+    "Castle_16": {
+      "id": "Castle_16",
+      "label": "Ruined Castle 16",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 837.9,
+      "y": 35.1,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 9050.0,
+      "raw_y": 640.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434767,
+        7434768,
+        7434769,
+        7434770,
+        7434771,
+        7434772,
+        7434773,
+        7434774,
+        7434775,
+        7434776,
+        7434777
+      ],
+      "check_names": [
+        "Ruined Castle 16 - One-Eyed Royal Aegis",
+        "Ruined Castle 16 - 2nd Stagnant Blight x10",
+        "Ruined Castle 16 - 5th Stagnant Blight x10",
+        "Ruined Castle 16 - 9th Stagnant Blight x10",
+        "Ruined Castle 16 - 1st Stagnant Blight x10",
+        "Ruined Castle 16 - 8th Stagnant Blight x10",
+        "Ruined Castle 16 - 3rd Stagnant Blight x10",
+        "Ruined Castle 16 - 7th Stagnant Blight x10",
+        "Ruined Castle 16 - 6th Stagnant Blight x10",
+        "Ruined Castle 16 - 4th Stagnant Blight x10",
+        "Ruined Castle 16 - 10th Stagnant Blight x10"
+      ]
+    },
+    "Castle_17": {
+      "id": "Castle_17",
+      "label": "Ruined Castle 17",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 812.1,
+      "y": 71.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8785.0,
+      "raw_y": 1010.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434778
+      ],
+      "check_names": [
+        "Ruined Castle 17 - Stagnant Blight x30"
+      ]
+    },
+    "Castle_18": {
+      "id": "Castle_18",
+      "label": "Ruined Castle 18",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 812.1,
+      "y": 53.6,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 8785.0,
+      "raw_y": 830.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434779,
+        7434780,
+        7434781,
+        7434782
+      ],
+      "check_names": [
+        "Ruined Castle 18 - Amulet Fragment",
+        "Ruined Castle 18 - King's Note 2",
+        "Ruined Castle 18 - Eldred's Ring",
+        "Ruined Castle 18 - Furious Blight x100"
+      ]
+    },
+    "Castle_19": {
+      "id": "Castle_19",
+      "label": "Ruined Castle 19",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 842.8,
+      "y": 50.6,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9100.0,
+      "raw_y": 800.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434783
+      ],
+      "check_names": [
+        "Ruined Castle 19 - King's Note 1"
+      ]
+    },
+    "Castle_20": {
+      "id": "Castle_20",
+      "label": "Ruined Castle 20",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 868.1,
+      "y": 51.6,
+      "w": 22.0,
+      "h": 16.0,
+      "raw_x": 9360.0,
+      "raw_y": 810.0,
+      "respite": false,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434784
+      ],
+      "check_names": [
+        "Ruined Castle 20 - Knight Captain Julius"
+      ]
+    },
+    "Castle_21": {
+      "id": "Castle_21",
+      "label": "Ruined Castle 21",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 915.8,
+      "y": 103.9,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9850.0,
+      "raw_y": 1347.0,
+      "respite": false,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7434785,
+        7434786,
+        7434787
+      ],
+      "check_names": [
+        "Ruined Castle 21 - King of the First Age's Diary 3",
+        "Ruined Castle 21 - Stone Tablet Fragment",
+        "Ruined Castle 21 - Stagnant Blight x100"
+      ]
+    },
+    "Cave_01": {
+      "id": "Cave_01",
+      "label": "Catacombs 01",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 596.4,
+      "y": 206.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 6570.0,
+      "raw_y": 2400.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434788,
+        7434789
+      ],
+      "check_names": [
+        "Catacombs 01 - Fretia's Ring",
+        "Catacombs 01 - Furious Blight x800"
+      ]
+    },
+    "Cave_02": {
+      "id": "Cave_02",
+      "label": "Catacombs 02",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 610.1,
+      "y": 221.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 6710.0,
+      "raw_y": 2558.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434790,
+        7434791
+      ],
+      "check_names": [
+        "Catacombs 02 - Stagnant Blight x30",
+        "Catacombs 02 - Stagnant Blight x10"
+      ]
+    },
+    "Cave_03": {
+      "id": "Cave_03",
+      "label": "Catacombs 03",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 668.5,
+      "y": 270.7,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7310.0,
+      "raw_y": 3060.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434792,
+        7434793
+      ],
+      "check_names": [
+        "Catacombs 03 - Defense of the Twin Spires 2",
+        "Catacombs 03 - Fretia's Memoirs 4"
+      ]
+    },
+    "Cave_04": {
+      "id": "Cave_04",
+      "label": "Catacombs 04",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 676.8,
+      "y": 203.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7395.0,
+      "raw_y": 2373.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434794
+      ],
+      "check_names": [
+        "Catacombs 04 - Amulet Fragment"
+      ]
+    },
+    "Cave_05": {
+      "id": "Cave_05",
+      "label": "Catacombs 05",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 670.9,
+      "y": 221.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7335.0,
+      "raw_y": 2558.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434795
+      ],
+      "check_names": [
+        "Catacombs 05 - Furious Blight x10"
+      ]
+    },
+    "Cave_06": {
+      "id": "Cave_06",
+      "label": "Catacombs 06",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 669.8,
+      "y": 246.9,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7323.0,
+      "raw_y": 2815.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434796,
+        7434797,
+        7434798
+      ],
+      "check_names": [
+        "Catacombs 06 - Fretia's Memoirs 2",
+        "Catacombs 06 - Fretia's Memoirs 1",
+        "Catacombs 06 - Kilteus' Ring"
+      ]
+    },
+    "Cave_07": {
+      "id": "Cave_07",
+      "label": "Catacombs 07",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 610.1,
+      "y": 270.7,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 6710.0,
+      "raw_y": 3060.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434799,
+        7434800
+      ],
+      "check_names": [
+        "Catacombs 07 - Elder Crypt Keeper",
+        "Catacombs 07 - Stagnant Blight x10"
+      ]
+    },
+    "Cave_08": {
+      "id": "Cave_08",
+      "label": "Catacombs 08",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 720.1,
+      "y": 270.7,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7840.0,
+      "raw_y": 3060.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434801
+      ],
+      "check_names": [
+        "Catacombs 08 - Amulet Fragment"
+      ]
+    },
+    "Cave_09": {
+      "id": "Cave_09",
+      "label": "Catacombs 09",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 725.0,
+      "y": 245.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7890.0,
+      "raw_y": 2800.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434802,
+        7434803
+      ],
+      "check_names": [
+        "Catacombs 09 - Amulet Fragment",
+        "Catacombs 09 - Chain of Sorcery"
+      ]
+    },
+    "Cave_10": {
+      "id": "Cave_10",
+      "label": "Catacombs 10",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 725.0,
+      "y": 221.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7890.0,
+      "raw_y": 2558.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434804,
+        7434805
+      ],
+      "check_names": [
+        "Catacombs 10 - Amulet Fragment",
+        "Catacombs 10 - Stagnant Blight x10"
+      ]
+    },
+    "Cave_11": {
+      "id": "Cave_11",
+      "label": "Catacombs 11",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 808.7,
+      "y": 270.7,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8750.0,
+      "raw_y": 3060.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434806,
+        7434807,
+        7434808
+      ],
+      "check_names": [
+        "Catacombs 11 - Silva's Note 2",
+        "Catacombs 11 - Stagnant Blight x10",
+        "Catacombs 11 - Furious Blight x10"
+      ]
+    },
+    "Cave_12": {
+      "id": "Cave_12",
+      "label": "Catacombs 12",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 639.3,
+      "y": 202.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7010.0,
+      "raw_y": 2360.0,
+      "respite": false,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7434809
+      ],
+      "check_names": [
+        "Catacombs 12 - Stone Tablet Fragment"
+      ]
+    },
+    "Cave_13": {
+      "id": "Cave_13",
+      "label": "Catacombs 13",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 818.5,
+      "y": 221.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8850.0,
+      "raw_y": 2558.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434810,
+        7434811,
+        7434812
+      ],
+      "check_names": [
+        "Catacombs 13 - Silva's Note 1",
+        "Catacombs 13 - Furious Blight x30",
+        "Catacombs 13 - Furious Blight x10"
+      ]
+    },
+    "Cave_14": {
+      "id": "Cave_14",
+      "label": "Catacombs 14",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 818.5,
+      "y": 198.7,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8850.0,
+      "raw_y": 2320.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434813
+      ],
+      "check_names": [
+        "Catacombs 14 - Stagnant Blight x10"
+      ]
+    },
+    "Cave_15": {
+      "id": "Cave_15",
+      "label": "Catacombs 15",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 768.3,
+      "y": 203.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8335.0,
+      "raw_y": 2370.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434814,
+        7434815,
+        7434816
+      ],
+      "check_names": [
+        "Catacombs 15 - Defense of the Twin Spires 1",
+        "Catacombs 15 - Right Stagnant Blight x10",
+        "Catacombs 15 - Left Stagnant Blight x10"
+      ]
+    },
+    "Cave_16": {
+      "id": "Cave_16",
+      "label": "Catacombs 16",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 723.7,
+      "y": 203.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7877.0,
+      "raw_y": 2373.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434817,
+        7434818
+      ],
+      "check_names": [
+        "Catacombs 16 - The Next White Priestess",
+        "Catacombs 16 - Stagnant Blight x30"
+      ]
+    },
+    "Cave_17": {
+      "id": "Cave_17",
+      "label": "Catacombs 17",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 713.8,
+      "y": 284.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7775.0,
+      "raw_y": 3205.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434819
+      ],
+      "check_names": [
+        "Catacombs 17 - Ancient Soul x2"
+      ]
+    },
+    "Cave_18": {
+      "id": "Cave_18",
+      "label": "Catacombs 18",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 854.0,
+      "y": 269.7,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9215.0,
+      "raw_y": 3050.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434820
+      ],
+      "check_names": [
+        "Catacombs 18 - Holy Spring Water"
+      ]
+    },
+    "Cave_19": {
+      "id": "Cave_19",
+      "label": "Catacombs 19",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 851.1,
+      "y": 245.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9185.0,
+      "raw_y": 2800.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434821,
+        7434822,
+        7434823
+      ],
+      "check_names": [
+        "Catacombs 19 - Fallen Archer",
+        "Catacombs 19 - Priestess' Wish",
+        "Catacombs 19 - Chain of Sorcery"
+      ]
+    },
+    "Cave_20": {
+      "id": "Cave_20",
+      "label": "Catacombs 20",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 864.7,
+      "y": 216.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9325.0,
+      "raw_y": 2500.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434824,
+        7434825,
+        7434826
+      ],
+      "check_names": [
+        "Catacombs 20 - Amulet Fragment",
+        "Catacombs 20 - The Heirloom of Land's End",
+        "Catacombs 20 - Stagnant Blight x10"
+      ]
+    },
+    "Cave_21": {
+      "id": "Cave_21",
+      "label": "Catacombs 21",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 775.1,
+      "y": 245.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8405.0,
+      "raw_y": 2800.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434827
+      ],
+      "check_names": [
+        "Catacombs 21 - White Priestess Statue"
+      ]
+    },
+    "Cave_22": {
+      "id": "Cave_22",
+      "label": "Catacombs 22",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 874.0,
+      "y": 190.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9420.0,
+      "raw_y": 2235.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434828
+      ],
+      "check_names": [
+        "Catacombs 22 - Fretia's Memoirs 3"
+      ]
+    },
+    "Cave_23": {
+      "id": "Cave_23",
+      "label": "Catacombs 23",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 769.8,
+      "y": 221.8,
+      "w": 22.0,
+      "h": 16.0,
+      "raw_x": 8350.0,
+      "raw_y": 2558.0,
+      "respite": false,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434829,
+        7434830
+      ],
+      "check_names": [
+        "Catacombs 23 - Guardian Silva",
+        "Catacombs 23 - Unfinished Note"
+      ]
+    },
+    "Church_01": {
+      "id": "Church_01",
+      "label": "White Parish 01",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 45.0,
+      "y": 233.5,
+      "w": 13.0,
+      "h": 10.0,
+      "raw_x": 906.7,
+      "raw_y": 2678.3,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [],
+      "check_names": []
+    },
+    "Church_02": {
+      "id": "Church_02",
+      "label": "White Parish 02",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 51.6,
+      "y": 250.3,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 975.0,
+      "raw_y": 2850.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434831,
+        7434832
+      ],
+      "check_names": [
+        "White Parish 02 - Amulet Fragment",
+        "White Parish 02 - Eleine's Letter"
+      ]
+    },
+    "Church_03": {
+      "id": "Church_03",
+      "label": "White Parish 03",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 163.1,
+      "y": 231.8,
+      "w": 22.0,
+      "h": 16.0,
+      "raw_x": 2120.0,
+      "raw_y": 2660.0,
+      "respite": true,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434833
+      ],
+      "check_names": [
+        "White Parish 03 - Guardian Siegrid"
+      ]
+    },
+    "Church_04": {
+      "id": "Church_04",
+      "label": "White Parish 04",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 202.5,
+      "y": 232.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 2525.0,
+      "raw_y": 2665.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434834
+      ],
+      "check_names": [
+        "White Parish 04 - Groa's Letter"
+      ]
+    },
+    "Church_05": {
+      "id": "Church_05",
+      "label": "White Parish 05",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 123.7,
+      "y": 231.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 1715.0,
+      "raw_y": 2660.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434835
+      ],
+      "check_names": [
+        "White Parish 05 - Soiled Prayer Beads"
+      ]
+    },
+    "Church_06": {
+      "id": "Church_06",
+      "label": "White Parish 06",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 245.9,
+      "y": 232.2,
+      "w": 13.0,
+      "h": 10.0,
+      "raw_x": 2970.0,
+      "raw_y": 2665.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [],
+      "check_names": []
+    },
+    "Church_07": {
+      "id": "Church_07",
+      "label": "White Parish 07",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 289.2,
+      "y": 232.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 3415.0,
+      "raw_y": 2665.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434836,
+        7434837
+      ],
+      "check_names": [
+        "White Parish 07 - Cliffside Hamlet Youth",
+        "White Parish 07 - Chain of Sorcery"
+      ]
+    },
+    "Church_08": {
+      "id": "Church_08",
+      "label": "White Parish 08",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 329.6,
+      "y": 231.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 3830.0,
+      "raw_y": 2660.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434838,
+        7434839
+      ],
+      "check_names": [
+        "White Parish 08 - Amulet Fragment",
+        "White Parish 08 - The Parish Way 2"
+      ]
+    },
+    "Church_09": {
+      "id": "Church_09",
+      "label": "White Parish 09",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 83.3,
+      "y": 209.9,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 1300.0,
+      "raw_y": 2435.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434840,
+        7434841,
+        7434842
+      ],
+      "check_names": [
+        "White Parish 09 - Chief Guardian",
+        "White Parish 09 - Vibrant Plume",
+        "White Parish 09 - Furious Blight x30"
+      ]
+    },
+    "Church_10": {
+      "id": "Church_10",
+      "label": "White Parish 10",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 81.3,
+      "y": 251.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 1280.0,
+      "raw_y": 2860.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434843,
+        7434844
+      ],
+      "check_names": [
+        "White Parish 10 - On the Blighted 1",
+        "White Parish 10 - On the Blighted 2"
+      ]
+    },
+    "Church_11": {
+      "id": "Church_11",
+      "label": "White Parish 11",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 114.9,
+      "y": 250.3,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 1625.0,
+      "raw_y": 2850.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434845,
+        7434846
+      ],
+      "check_names": [
+        "White Parish 11 - Amulet Fragment",
+        "White Parish 11 - The Parish Way 1"
+      ]
+    },
+    "Church_12": {
+      "id": "Church_12",
+      "label": "White Parish 12",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 0.0,
+      "y": 240.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 445.0,
+      "raw_y": 2750.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434847
+      ],
+      "check_names": [
+        "White Parish 12 - Statue Inscription"
+      ]
+    },
+    "Church_13": {
+      "id": "Church_13",
+      "label": "White Parish 13",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 1.0,
+      "y": 280.9,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 455.0,
+      "raw_y": 3165.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434848
+      ],
+      "check_names": [
+        "White Parish 13 - Restoring the Aegis Curio"
+      ]
+    },
+    "Church_14": {
+      "id": "Church_14",
+      "label": "White Parish 14",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 83.3,
+      "y": 195.7,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 1300.0,
+      "raw_y": 2290.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434849,
+        7434850
+      ],
+      "check_names": [
+        "White Parish 14 - Priestess' Wish",
+        "White Parish 14 - Lily's Note"
+      ]
+    },
+    "Forest_01": {
+      "id": "Forest_01",
+      "label": "Witch's Thicket 01",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 364.2,
+      "y": 248.6,
+      "w": 13.0,
+      "h": 10.0,
+      "raw_x": 4185.0,
+      "raw_y": 2832.5,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [],
+      "check_names": []
+    },
+    "Forest_02": {
+      "id": "Forest_02",
+      "label": "Witch's Thicket 02",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 398.8,
+      "y": 265.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 4540.0,
+      "raw_y": 3005.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434851
+      ],
+      "check_names": [
+        "Witch's Thicket 02 - Stagnant Blight x10"
+      ]
+    },
+    "Forest_03": {
+      "id": "Forest_03",
+      "label": "Witch's Thicket 03",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 450.4,
+      "y": 277.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 5070.0,
+      "raw_y": 3130.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434852,
+        7434853
+      ],
+      "check_names": [
+        "Witch's Thicket 03 - Amulet Fragment",
+        "Witch's Thicket 03 - Chain of Sorcery"
+      ]
+    },
+    "Forest_04": {
+      "id": "Forest_04",
+      "label": "Witch's Thicket 04",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 458.7,
+      "y": 260.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 5155.0,
+      "raw_y": 2955.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434854,
+        7434855,
+        7434856
+      ],
+      "check_names": [
+        "Witch's Thicket 04 - Amulet Fragment",
+        "Witch's Thicket 04 - Rusted Blue Ornament",
+        "Witch's Thicket 04 - Stagnant Blight x10"
+      ]
+    },
+    "Forest_05": {
+      "id": "Forest_05",
+      "label": "Witch's Thicket 05",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 498.1,
+      "y": 283.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 5560.0,
+      "raw_y": 3190.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434857
+      ],
+      "check_names": [
+        "Witch's Thicket 05 - Coven Handbook"
+      ]
+    },
+    "Forest_06": {
+      "id": "Forest_06",
+      "label": "Witch's Thicket 06",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 529.4,
+      "y": 262.9,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 5882.0,
+      "raw_y": 2980.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434858,
+        7434859,
+        7434860
+      ],
+      "check_names": [
+        "Witch's Thicket 06 - Fungal Sorcerer",
+        "Witch's Thicket 06 - Lover's Letter",
+        "Witch's Thicket 06 - Furious Blight x10"
+      ]
+    },
+    "Forest_07": {
+      "id": "Forest_07",
+      "label": "Witch's Thicket 07",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 553.6,
+      "y": 295.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 6130.0,
+      "raw_y": 3310.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434861,
+        7434862,
+        7434863
+      ],
+      "check_names": [
+        "Witch's Thicket 07 - Amulet Fragment",
+        "Witch's Thicket 07 - Stagnant Blight x30",
+        "Witch's Thicket 07 - Stagnant Blight x10"
+      ]
+    },
+    "Forest_08": {
+      "id": "Forest_08",
+      "label": "Witch's Thicket 08",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 562.8,
+      "y": 326.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 6225.0,
+      "raw_y": 3630.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434864,
+        7434865,
+        7434866
+      ],
+      "check_names": [
+        "Witch's Thicket 08 - Manisa's Ring",
+        "Witch's Thicket 08 - Cracked Familiar Stone",
+        "Witch's Thicket 08 - Furious Blight x10"
+      ]
+    },
+    "Forest_09": {
+      "id": "Forest_09",
+      "label": "Witch's Thicket 09",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 596.4,
+      "y": 366.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 6570.0,
+      "raw_y": 4040.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434867,
+        7434868,
+        7434869
+      ],
+      "check_names": [
+        "Witch's Thicket 09 - Priestess' Wish",
+        "Witch's Thicket 09 - Tarnished Picture",
+        "Witch's Thicket 09 - Furious Blight x10"
+      ]
+    },
+    "Forest_10": {
+      "id": "Forest_10",
+      "label": "Witch's Thicket 10",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 613.2,
+      "y": 327.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 6742.0,
+      "raw_y": 3640.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434870
+      ],
+      "check_names": [
+        "Witch's Thicket 10 - Sorcerer's Notes"
+      ]
+    },
+    "Forest_11": {
+      "id": "Forest_11",
+      "label": "Witch's Thicket 11",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 627.4,
+      "y": 370.0,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 6888.0,
+      "raw_y": 4080.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434871,
+        7434872,
+        7434873,
+        7434874,
+        7434875,
+        7434876
+      ],
+      "check_names": [
+        "Witch's Thicket 11 - Floral Sorceress",
+        "Witch's Thicket 11 - Amulet Fragment",
+        "Witch's Thicket 11 - Chain of Sorcery",
+        "Witch's Thicket 11 - Ruined Witch's Book",
+        "Witch's Thicket 11 - Stagnant Blight x30",
+        "Witch's Thicket 11 - Stagnant Blight x10"
+      ]
+    },
+    "Forest_12": {
+      "id": "Forest_12",
+      "label": "Witch's Thicket 12",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 667.0,
+      "y": 326.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7295.0,
+      "raw_y": 3630.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434877,
+        7434878
+      ],
+      "check_names": [
+        "Witch's Thicket 12 - Amulet Fragment",
+        "Witch's Thicket 12 - Stagnant Blight x10"
+      ]
+    },
+    "Forest_13": {
+      "id": "Forest_13",
+      "label": "Witch's Thicket 13",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 667.5,
+      "y": 353.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7300.0,
+      "raw_y": 3910.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434879
+      ],
+      "check_names": [
+        "Witch's Thicket 13 - Stagnant Blight x10"
+      ]
+    },
+    "Forest_14": {
+      "id": "Forest_14",
+      "label": "Witch's Thicket 14",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 666.8,
+      "y": 378.3,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7292.0,
+      "raw_y": 4165.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434880
+      ],
+      "check_names": [
+        "Witch's Thicket 14 - The Parish Way 3"
+      ]
+    },
+    "Forest_15": {
+      "id": "Forest_15",
+      "label": "Witch's Thicket 15",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 664.3,
+      "y": 396.3,
+      "w": 22.0,
+      "h": 16.0,
+      "raw_x": 7267.0,
+      "raw_y": 4350.0,
+      "respite": false,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434881
+      ],
+      "check_names": [
+        "Witch's Thicket 15 - Dark Witch Eleine"
+      ]
+    },
+    "Forest_16": {
+      "id": "Forest_16",
+      "label": "Witch's Thicket 16",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 693.8,
+      "y": 353.0,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7570.0,
+      "raw_y": 3905.0,
+      "respite": false,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7434882,
+        7434883,
+        7434884
+      ],
+      "check_names": [
+        "Witch's Thicket 16 - Eleine's Diary 3",
+        "Witch's Thicket 16 - Stone Tablet Fragment",
+        "Witch's Thicket 16 - Stagnant Blight x800"
+      ]
+    },
+    "Forest_17": {
+      "id": "Forest_17",
+      "label": "Witch's Thicket 17",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 699.2,
+      "y": 325.2,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 7625.0,
+      "raw_y": 3620.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434885,
+        7434886,
+        7434887,
+        7434888
+      ],
+      "check_names": [
+        "Witch's Thicket 17 - Amulet Gem",
+        "Witch's Thicket 17 - Eleine's Diary 2",
+        "Witch's Thicket 17 - Spellbound Anklet",
+        "Witch's Thicket 17 - Eleine's Diary 1"
+      ]
+    },
+    "Fort_01": {
+      "id": "Fort_01",
+      "label": "Twin Spires 01",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 952.9,
+      "y": 161.6,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 10230.0,
+      "raw_y": 1940.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434889,
+        7434890
+      ],
+      "check_names": [
+        "Twin Spires 01 - Fallen Sentinel",
+        "Twin Spires 01 - Furious Blight x30"
+      ]
+    },
+    "Fort_02": {
+      "id": "Fort_02",
+      "label": "Twin Spires 02",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 940.2,
+      "y": 185.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 10100.0,
+      "raw_y": 2185.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434891,
+        7434892
+      ],
+      "check_names": [
+        "Twin Spires 02 - Stagnant Blight x10",
+        "Twin Spires 02 - Furious Blight x10"
+      ]
+    },
+    "Fort_03": {
+      "id": "Fort_03",
+      "label": "Twin Spires 03",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1005.4,
+      "y": 178.7,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 10770.0,
+      "raw_y": 2115.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434893
+      ],
+      "check_names": [
+        "Twin Spires 03 - Bloodied Note 1"
+      ]
+    },
+    "Fort_04": {
+      "id": "Fort_04",
+      "label": "Twin Spires 04",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1035.6,
+      "y": 173.3,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11080.0,
+      "raw_y": 2060.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434894
+      ],
+      "check_names": [
+        "Twin Spires 04 - Stagnant Blight x100"
+      ]
+    },
+    "Fort_05": {
+      "id": "Fort_05",
+      "label": "Twin Spires 05",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1030.8,
+      "y": 133.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11030.0,
+      "raw_y": 1650.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434895,
+        7434896,
+        7434897
+      ],
+      "check_names": [
+        "Twin Spires 05 - Amulet Fragment",
+        "Twin Spires 05 - Chain of Sorcery",
+        "Twin Spires 05 - Stagnant Blight x10"
+      ]
+    },
+    "Fort_06": {
+      "id": "Fort_06",
+      "label": "Twin Spires 06",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1069.7,
+      "y": 133.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11430.0,
+      "raw_y": 1650.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434898
+      ],
+      "check_names": [
+        "Twin Spires 06 - Stagnant Blight x30"
+      ]
+    },
+    "Fort_07": {
+      "id": "Fort_07",
+      "label": "Twin Spires 07",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1107.7,
+      "y": 133.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11820.0,
+      "raw_y": 1650.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434899
+      ],
+      "check_names": [
+        "Twin Spires 07 - Stagnant Blight x10"
+      ]
+    },
+    "Fort_08": {
+      "id": "Fort_08",
+      "label": "Twin Spires 08",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1136.9,
+      "y": 133.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 12120.0,
+      "raw_y": 1650.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434900
+      ],
+      "check_names": [
+        "Twin Spires 08 - Hoenir's Diary 3"
+      ]
+    },
+    "Fort_09": {
+      "id": "Fort_09",
+      "label": "Twin Spires 09",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1107.7,
+      "y": 169.4,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 11820.0,
+      "raw_y": 2020.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434901,
+        7434902,
+        7434903,
+        7434904
+      ],
+      "check_names": [
+        "Twin Spires 09 - Note on the Castle Wall",
+        "Twin Spires 09 - Snowdrop Bracelet",
+        "Twin Spires 09 - Stagnant Blight x10",
+        "Twin Spires 09 - Furious Blight x30"
+      ]
+    },
+    "Fort_10": {
+      "id": "Fort_10",
+      "label": "Twin Spires 10",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1069.7,
+      "y": 178.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11430.0,
+      "raw_y": 2110.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434905,
+        7434906
+      ],
+      "check_names": [
+        "Twin Spires 10 - Amulet Fragment",
+        "Twin Spires 10 - Bloodied Note 2"
+      ]
+    },
+    "Fort_11": {
+      "id": "Fort_11",
+      "label": "Twin Spires 11",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1111.6,
+      "y": 105.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11860.0,
+      "raw_y": 1360.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434907,
+        7434908
+      ],
+      "check_names": [
+        "Twin Spires 11 - Ricorus' Ring",
+        "Twin Spires 11 - Stagnant Blight x30"
+      ]
+    },
+    "Fort_12": {
+      "id": "Fort_12",
+      "label": "Twin Spires 12",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1073.1,
+      "y": 99.3,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11465.0,
+      "raw_y": 1300.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434909,
+        7434910
+      ],
+      "check_names": [
+        "Twin Spires 12 - Forsaken Fellwyrm",
+        "Twin Spires 12 - Amulet Fragment"
+      ]
+    },
+    "Fort_13": {
+      "id": "Fort_13",
+      "label": "Twin Spires 13",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1105.7,
+      "y": 71.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11800.0,
+      "raw_y": 1010.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434911,
+        7434912
+      ],
+      "check_names": [
+        "Twin Spires 13 - Amulet Fragment",
+        "Twin Spires 13 - Chain of Sorcery"
+      ]
+    },
+    "Fort_14": {
+      "id": "Fort_14",
+      "label": "Twin Spires 14",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1068.7,
+      "y": 76.0,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 11420.0,
+      "raw_y": 1060.0,
+      "respite": true,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7434913,
+        7434914,
+        7434915,
+        7434916,
+        7434917
+      ],
+      "check_names": [
+        "Twin Spires 14 - Writing on the Wall",
+        "Twin Spires 14 - Stone Tablet Fragment",
+        "Twin Spires 14 - Stagnant Blight x100",
+        "Twin Spires 14 - Stagnant Blight x800",
+        "Twin Spires 14 - Furious Blight x10"
+      ]
+    },
+    "Fort_15": {
+      "id": "Fort_15",
+      "label": "Twin Spires 15",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1024.9,
+      "y": 84.7,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 10970.0,
+      "raw_y": 1150.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434918,
+        7434919,
+        7434920,
+        7434921
+      ],
+      "check_names": [
+        "Twin Spires 15 - Bloodied Note 3",
+        "Twin Spires 15 - Immortal's Crest",
+        "Twin Spires 15 - Stagnant Blight x30",
+        "Twin Spires 15 - Stagnant Blight x10"
+      ]
+    },
+    "Fort_16": {
+      "id": "Fort_16",
+      "label": "Twin Spires 16",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1047.3,
+      "y": 91.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11200.0,
+      "raw_y": 1220.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434922
+      ],
+      "check_names": [
+        "Twin Spires 16 - Monument Engraving"
+      ]
+    },
+    "Fort_17": {
+      "id": "Fort_17",
+      "label": "Twin Spires 17",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1027.8,
+      "y": 44.3,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11000.0,
+      "raw_y": 735.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434923
+      ],
+      "check_names": [
+        "Twin Spires 17 - Amulet Fragment"
+      ]
+    },
+    "Fort_18": {
+      "id": "Fort_18",
+      "label": "Twin Spires 18",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1064.4,
+      "y": 36.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11375.0,
+      "raw_y": 655.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434924,
+        7434925
+      ],
+      "check_names": [
+        "Twin Spires 18 - Amulet Gem",
+        "Twin Spires 18 - Chain of Sorcery"
+      ]
+    },
+    "Fort_19": {
+      "id": "Fort_19",
+      "label": "Twin Spires 19",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1104.8,
+      "y": 36.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11790.0,
+      "raw_y": 655.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434926,
+        7434927,
+        7434928
+      ],
+      "check_names": [
+        "Twin Spires 19 - Ancient Dragon Claw",
+        "Twin Spires 19 - Furious Blight x30",
+        "Twin Spires 19 - Furious Blight x10"
+      ]
+    },
+    "Fort_20": {
+      "id": "Fort_20",
+      "label": "Twin Spires 20",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1100.9,
+      "y": 18.3,
+      "w": 13.0,
+      "h": 10.0,
+      "raw_x": 11750.0,
+      "raw_y": 467.5,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [],
+      "check_names": []
+    },
+    "Fort_21": {
+      "id": "Fort_21",
+      "label": "Twin Spires 21",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1097.0,
+      "y": 0.0,
+      "w": 22.0,
+      "h": 16.0,
+      "raw_x": 11710.0,
+      "raw_y": 280.0,
+      "respite": false,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434929,
+        7434930,
+        7434931
+      ],
+      "check_names": [
+        "Twin Spires 21 - Ulv, the Mad Knight",
+        "Twin Spires 21 - Priestess' Wish",
+        "Twin Spires 21 - White Priestess' Bastion Letter"
+      ]
+    },
+    "Oubliette_01": {
+      "id": "Oubliette_01",
+      "label": "Stockade 01",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 695.8,
+      "y": 303.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7590.0,
+      "raw_y": 3400.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434932,
+        7434933
+      ],
+      "check_names": [
+        "Stockade 01 - Amulet Fragment",
+        "Stockade 01 - Stagnant Blight x10"
+      ]
+    },
+    "Oubliette_02": {
+      "id": "Oubliette_02",
+      "label": "Stockade 02",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 779.2,
+      "y": 310.6,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8447.0,
+      "raw_y": 3470.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434934
+      ],
+      "check_names": [
+        "Stockade 02 - Executioner's Vow"
+      ]
+    },
+    "Oubliette_03": {
+      "id": "Oubliette_03",
+      "label": "Stockade 03",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 861.3,
+      "y": 333.0,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9290.0,
+      "raw_y": 3700.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434935,
+        7434936,
+        7434937
+      ],
+      "check_names": [
+        "Stockade 03 - Right Stagnant Blight x10",
+        "Stockade 03 - Left Stagnant Blight x10",
+        "Stockade 03 - Stagnant Blight x800"
+      ]
+    },
+    "Oubliette_04": {
+      "id": "Oubliette_04",
+      "label": "Stockade 04",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 812.6,
+      "y": 328.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8790.0,
+      "raw_y": 3650.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434938,
+        7434939
+      ],
+      "check_names": [
+        "Stockade 04 - Stagnant Blight x30",
+        "Stockade 04 - Furious Blight x10"
+      ]
+    },
+    "Oubliette_05": {
+      "id": "Oubliette_05",
+      "label": "Stockade 05",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 849.1,
+      "y": 301.9,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9165.0,
+      "raw_y": 3380.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434943,
+        7434944,
+        7434945
+      ],
+      "check_names": [
+        "Stockade 05 - Amulet Gem",
+        "Stockade 05 - Stagnant Blight x100",
+        "Stockade 05 - Stagnant Blight x30"
+      ]
+    },
+    "Oubliette_05_1": {
+      "id": "Oubliette_05_1",
+      "label": "Stockade 05_1",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 826.3,
+      "y": 289.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8930.0,
+      "raw_y": 3250.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434940
+      ],
+      "check_names": [
+        "Stockade 05_1 - Furious Blight x10"
+      ]
+    },
+    "Oubliette_05_2": {
+      "id": "Oubliette_05_2",
+      "label": "Stockade 05_2",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 842.8,
+      "y": 288.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9100.0,
+      "raw_y": 3240.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434941
+      ],
+      "check_names": [
+        "Stockade 05_2 - Stagnant Blight x10"
+      ]
+    },
+    "Oubliette_05_3": {
+      "id": "Oubliette_05_3",
+      "label": "Stockade 05_3",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 840.4,
+      "y": 313.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9075.0,
+      "raw_y": 3498.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434942
+      ],
+      "check_names": [
+        "Stockade 05_3 - Chain of Sorcery"
+      ]
+    },
+    "Oubliette_06": {
+      "id": "Oubliette_06",
+      "label": "Stockade 06",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 897.8,
+      "y": 307.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9665.0,
+      "raw_y": 3435.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434950,
+        7434951,
+        7434952
+      ],
+      "check_names": [
+        "Stockade 06 - Amulet Fragment",
+        "Stockade 06 - Chain of Sorcery",
+        "Stockade 06 - Stagnant Blight x10"
+      ]
+    },
+    "Oubliette_06_1": {
+      "id": "Oubliette_06_1",
+      "label": "Stockade 06_1",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 971.4,
+      "y": 294.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 10420.0,
+      "raw_y": 3300.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434946
+      ],
+      "check_names": [
+        "Stockade 06_1 - Hoenir's Diary 1"
+      ]
+    },
+    "Oubliette_06_2": {
+      "id": "Oubliette_06_2",
+      "label": "Stockade 06_2",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 956.7,
+      "y": 320.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 10270.0,
+      "raw_y": 3570.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434947
+      ],
+      "check_names": [
+        "Stockade 06_2 - Executioner's Gloves"
+      ]
+    },
+    "Oubliette_06_3": {
+      "id": "Oubliette_06_3",
+      "label": "Stockade 06_3",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 921.7,
+      "y": 285.3,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9910.0,
+      "raw_y": 3210.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434948
+      ],
+      "check_names": [
+        "Stockade 06_3 - Chain of Sorcery"
+      ]
+    },
+    "Oubliette_06_4": {
+      "id": "Oubliette_06_4",
+      "label": "Stockade 06_4",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 954.8,
+      "y": 274.6,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 10250.0,
+      "raw_y": 3100.0,
+      "respite": false,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7434949
+      ],
+      "check_names": [
+        "Stockade 06_4 - Stone Tablet Fragment"
+      ]
+    },
+    "Oubliette_07": {
+      "id": "Oubliette_07",
+      "label": "Stockade 07",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 948.8,
+      "y": 304.9,
+      "w": 13.0,
+      "h": 10.0,
+      "raw_x": 10188.9,
+      "raw_y": 3411.3,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [],
+      "check_names": []
+    },
+    "Oubliette_07_1": {
+      "id": "Oubliette_07_1",
+      "label": "Stockade 07_1",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 819.9,
+      "y": 313.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8865.0,
+      "raw_y": 3498.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434953
+      ],
+      "check_names": [
+        "Stockade 07_1 - Forbidden Text Scrap"
+      ]
+    },
+    "Oubliette_07_2": {
+      "id": "Oubliette_07_2",
+      "label": "Stockade 07_2",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 860.3,
+      "y": 288.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9280.0,
+      "raw_y": 3240.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434954
+      ],
+      "check_names": [
+        "Stockade 07_2 - Hidden Test Subject"
+      ]
+    },
+    "Oubliette_08": {
+      "id": "Oubliette_08",
+      "label": "Stockade 08",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 994.2,
+      "y": 335.0,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 10655.0,
+      "raw_y": 3720.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434955,
+        7434956
+      ],
+      "check_names": [
+        "Stockade 08 - Lower Furious Blight x30",
+        "Stockade 08 - Upper Furious Blight x30"
+      ]
+    },
+    "Oubliette_09": {
+      "id": "Oubliette_09",
+      "label": "Stockade 09",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 941.8,
+      "y": 342.0,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 10117.0,
+      "raw_y": 3792.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434957,
+        7434958,
+        7434959
+      ],
+      "check_names": [
+        "Stockade 09 - Right Amulet Fragment",
+        "Stockade 09 - Left Amulet Fragment",
+        "Stockade 09 - Stagnant Blight x30"
+      ]
+    },
+    "Oubliette_10": {
+      "id": "Oubliette_10",
+      "label": "Stockade 10",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 897.3,
+      "y": 342.0,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 9660.0,
+      "raw_y": 3792.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434960
+      ],
+      "check_names": [
+        "Stockade 10 - Executioner's Missive"
+      ]
+    },
+    "Oubliette_11": {
+      "id": "Oubliette_11",
+      "label": "Stockade 11",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1046.3,
+      "y": 325.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11190.0,
+      "raw_y": 3620.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434961
+      ],
+      "check_names": [
+        "Stockade 11 - Furious Blight x10"
+      ]
+    },
+    "Oubliette_12": {
+      "id": "Oubliette_12",
+      "label": "Stockade 12",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1093.6,
+      "y": 314.5,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11675.0,
+      "raw_y": 3510.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434962
+      ],
+      "check_names": [
+        "Stockade 12 - Dark Executioner"
+      ]
+    },
+    "Oubliette_13": {
+      "id": "Oubliette_13",
+      "label": "Stockade 13",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 997.6,
+      "y": 310.8,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 10690.0,
+      "raw_y": 3472.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434965,
+        7434966,
+        7434967,
+        7434968
+      ],
+      "check_names": [
+        "Stockade 13 - Chain of Sorcery",
+        "Stockade 13 - Slip of Paper",
+        "Stockade 13 - Stagnant Blight x30",
+        "Stockade 13 - Stagnant Blight x100"
+      ]
+    },
+    "Oubliette_13_1": {
+      "id": "Oubliette_13_1",
+      "label": "Stockade 13_1",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1040.5,
+      "y": 292.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11130.0,
+      "raw_y": 3280.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434963
+      ],
+      "check_names": [
+        "Stockade 13_1 - Aura's Ring"
+      ]
+    },
+    "Oubliette_13_2": {
+      "id": "Oubliette_13_2",
+      "label": "Stockade 13_2",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1049.7,
+      "y": 353.0,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11225.0,
+      "raw_y": 3905.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434964
+      ],
+      "check_names": [
+        "Stockade 13_2 - Ancient Soul x1"
+      ]
+    },
+    "Oubliette_14": {
+      "id": "Oubliette_14",
+      "label": "Stockade 14",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1079.4,
+      "y": 334.0,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 11530.0,
+      "raw_y": 3710.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434969
+      ],
+      "check_names": [
+        "Stockade 14 - Hoenir's Diary 2"
+      ]
+    },
+    "Oubliette_15": {
+      "id": "Oubliette_15",
+      "label": "Stockade 15",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1117.4,
+      "y": 334.0,
+      "w": 22.0,
+      "h": 16.0,
+      "raw_x": 11920.0,
+      "raw_y": 3710.0,
+      "respite": true,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434970
+      ],
+      "check_names": [
+        "Stockade 15 - Hoenir, Keeper of the Abyss"
+      ]
+    },
+    "Oubliette_16": {
+      "id": "Oubliette_16",
+      "label": "Stockade 16",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1159.1,
+      "y": 324.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 12348.0,
+      "raw_y": 3615.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434971,
+        7434972
+      ],
+      "check_names": [
+        "Stockade 16 - Priestess' Wish",
+        "Stockade 16 - Stagnant Blight x10"
+      ]
+    },
+    "Oubliette_17": {
+      "id": "Oubliette_17",
+      "label": "Stockade 17",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 864.2,
+      "y": 411.3,
+      "w": 13.0,
+      "h": 10.0,
+      "raw_x": 9320.0,
+      "raw_y": 4503.5,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [],
+      "check_names": []
+    },
+    "Outside_01": {
+      "id": "Outside_01",
+      "label": "Hinterlands 01",
+      "area": "hinterlands",
+      "area_name": "Hinterlands",
+      "x": 1159.1,
+      "y": 272.2,
+      "w": 13.0,
+      "h": 10.0,
+      "raw_x": 12348.0,
+      "raw_y": 3075.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [],
+      "check_names": []
+    },
+    "Outside_02": {
+      "id": "Outside_02",
+      "label": "Hinterlands 02",
+      "area": "hinterlands",
+      "area_name": "Hinterlands",
+      "x": 1200.0,
+      "y": 272.2,
+      "w": 13.0,
+      "h": 10.0,
+      "raw_x": 12768.0,
+      "raw_y": 3075.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [],
+      "check_names": []
+    },
+    "Outside_03": {
+      "id": "Outside_03",
+      "label": "Hinterlands 03",
+      "area": "hinterlands",
+      "area_name": "Hinterlands",
+      "x": 1159.1,
+      "y": 219.6,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 12348.0,
+      "raw_y": 2535.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434973,
+        7434974,
+        7434975,
+        7434976
+      ],
+      "check_names": [
+        "Hinterlands 03 - King of the First Age's Torn Note 1",
+        "Hinterlands 03 - King of the First Age's Torn Note 2",
+        "Hinterlands 03 - Nymphilia's Ring",
+        "Hinterlands 03 - Stagnant Blight x100"
+      ]
+    },
+    "Swamp_01": {
+      "id": "Swamp_01",
+      "label": "Verboten Domain 01",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 735.7,
+      "y": 416.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8000.0,
+      "raw_y": 4560.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434991
+      ],
+      "check_names": [
+        "Verboten Domain 01 - Faden's Archives 3"
+      ]
+    },
+    "Swamp_02": {
+      "id": "Swamp_02",
+      "label": "Verboten Domain 02",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 571.6,
+      "y": 406.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 6315.0,
+      "raw_y": 4450.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435010,
+        7435011
+      ],
+      "check_names": [
+        "Verboten Domain 02 - Furious Blight x10",
+        "Verboten Domain 02 - Furious Blight x30"
+      ]
+    },
+    "Swamp_03": {
+      "id": "Swamp_03",
+      "label": "Verboten Domain 03",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 750.3,
+      "y": 440.2,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8150.0,
+      "raw_y": 4800.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435012,
+        7435013
+      ],
+      "check_names": [
+        "Verboten Domain 03 - Amulet Fragment",
+        "Verboten Domain 03 - Stagnant Blight x30"
+      ]
+    },
+    "Swamp_04": {
+      "id": "Swamp_04",
+      "label": "Verboten Domain 04",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 788.3,
+      "y": 449.9,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8540.0,
+      "raw_y": 4900.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434977,
+        7434978
+      ],
+      "check_names": [
+        "Verboten Domain 04 - Verboten Champion",
+        "Verboten Domain 04 - Chain of Sorcery"
+      ]
+    },
+    "Swamp_05": {
+      "id": "Swamp_05",
+      "label": "Verboten Domain 05",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 790.2,
+      "y": 490.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8560.0,
+      "raw_y": 5320.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434979,
+        7434980
+      ],
+      "check_names": [
+        "Verboten Domain 05 - Furious Blight x100",
+        "Verboten Domain 05 - Stagnant Blight x30"
+      ]
+    },
+    "Swamp_06": {
+      "id": "Swamp_06",
+      "label": "Verboten Domain 06",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 831.1,
+      "y": 480.6,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8980.0,
+      "raw_y": 5215.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434981,
+        7434982,
+        7434983
+      ],
+      "check_names": [
+        "Verboten Domain 06 - Verboten Domain Notice",
+        "Verboten Domain 06 - Heretic's Mask",
+        "Verboten Domain 06 - Stagnant Blight x30"
+      ]
+    },
+    "Swamp_07": {
+      "id": "Swamp_07",
+      "label": "Verboten Domain 07",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 753.2,
+      "y": 509.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8180.0,
+      "raw_y": 5515.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434984,
+        7434985
+      ],
+      "check_names": [
+        "Verboten Domain 07 - Amulet Fragment",
+        "Verboten Domain 07 - Calivia's Ring"
+      ]
+    },
+    "Swamp_08": {
+      "id": "Swamp_08",
+      "label": "Verboten Domain 08",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 715.2,
+      "y": 567.7,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7790.0,
+      "raw_y": 6110.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434986,
+        7434987,
+        7434988
+      ],
+      "check_names": [
+        "Verboten Domain 08 - Amulet Gem",
+        "Verboten Domain 08 - Stagnant Blight x100",
+        "Verboten Domain 08 - Furious Blight x100"
+      ]
+    },
+    "Swamp_09": {
+      "id": "Swamp_09",
+      "label": "Verboten Domain 09",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 713.3,
+      "y": 461.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7770.0,
+      "raw_y": 5015.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434989,
+        7434990
+      ],
+      "check_names": [
+        "Verboten Domain 09 - Weathered Necklace",
+        "Verboten Domain 09 - Stagnant Blight x30"
+      ]
+    },
+    "Swamp_10": {
+      "id": "Swamp_10",
+      "label": "Verboten Domain 10",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 672.9,
+      "y": 496.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7355.0,
+      "raw_y": 5375.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434992,
+        7434993
+      ],
+      "check_names": [
+        "Verboten Domain 10 - Faden's Archives 4",
+        "Verboten Domain 10 - Stagnant Blight x30"
+      ]
+    },
+    "Swamp_11": {
+      "id": "Swamp_11",
+      "label": "Verboten Domain 11",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 787.8,
+      "y": 534.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8535.0,
+      "raw_y": 5765.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434994,
+        7434995
+      ],
+      "check_names": [
+        "Verboten Domain 11 - Amulet Fragment",
+        "Verboten Domain 11 - Blighted Appendage"
+      ]
+    },
+    "Swamp_12": {
+      "id": "Swamp_12",
+      "label": "Verboten Domain 12",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 826.3,
+      "y": 574.0,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8930.0,
+      "raw_y": 6175.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434996,
+        7434997
+      ],
+      "check_names": [
+        "Verboten Domain 12 - Priestess' Wish",
+        "Verboten Domain 12 - Faden's Archives 2"
+      ]
+    },
+    "Swamp_13": {
+      "id": "Swamp_13",
+      "label": "Verboten Domain 13",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 708.9,
+      "y": 497.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7725.0,
+      "raw_y": 5385.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434998,
+        7434999,
+        7435000
+      ],
+      "check_names": [
+        "Verboten Domain 13 - Amulet Fragment",
+        "Verboten Domain 13 - Stagnant Blight x30",
+        "Verboten Domain 13 - Furious Blight x30"
+      ]
+    },
+    "Swamp_14": {
+      "id": "Swamp_14",
+      "label": "Verboten Domain 14",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 714.3,
+      "y": 532.7,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7780.0,
+      "raw_y": 5750.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435001,
+        7435002
+      ],
+      "check_names": [
+        "Verboten Domain 14 - Chain of Sorcery",
+        "Verboten Domain 14 - Stagnant Blight x100"
+      ]
+    },
+    "Swamp_15": {
+      "id": "Swamp_15",
+      "label": "Verboten Domain 15",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 787.8,
+      "y": 574.0,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8535.0,
+      "raw_y": 6175.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7435003,
+        7435004
+      ],
+      "check_names": [
+        "Verboten Domain 15 - Incompetent Sinner",
+        "Verboten Domain 15 - Stagnant Blight x30"
+      ]
+    },
+    "Swamp_16": {
+      "id": "Swamp_16",
+      "label": "Verboten Domain 16",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 753.7,
+      "y": 599.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8185.0,
+      "raw_y": 6435.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435005
+      ],
+      "check_names": [
+        "Verboten Domain 16 - Faden's Archives 1"
+      ]
+    },
+    "Swamp_17": {
+      "id": "Swamp_17",
+      "label": "Verboten Domain 17",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 717.9,
+      "y": 600.3,
+      "w": 13.0,
+      "h": 10.0,
+      "raw_x": 7817.5,
+      "raw_y": 6445.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [],
+      "check_names": []
+    },
+    "Swamp_18": {
+      "id": "Swamp_18",
+      "label": "Verboten Domain 18",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 682.1,
+      "y": 601.3,
+      "w": 22.0,
+      "h": 16.0,
+      "raw_x": 7450.0,
+      "raw_y": 6455.0,
+      "respite": false,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435006,
+        7435007,
+        7435008,
+        7435009
+      ],
+      "check_names": [
+        "Verboten Domain 18 - Miriel's Blighted Letter",
+        "Verboten Domain 18 - Faden's Archives 5",
+        "Verboten Domain 18 - Faden, the Heretic",
+        "Verboten Domain 18 - Stagnant Blight x800"
+      ]
+    },
+    "Village_01": {
+      "id": "Village_01",
+      "label": "Cliffside Hamlet 01",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 364.4,
+      "y": 210.8,
+      "w": 13.0,
+      "h": 10.0,
+      "raw_x": 4187.5,
+      "raw_y": 2445.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [],
+      "check_names": []
+    },
+    "Village_02": {
+      "id": "Village_02",
+      "label": "Cliffside Hamlet 02",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 399.3,
+      "y": 189.9,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 4545.0,
+      "raw_y": 2230.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435014,
+        7435015,
+        7435016
+      ],
+      "check_names": [
+        "Cliffside Hamlet 02 - Amulet Fragment",
+        "Cliffside Hamlet 02 - Left Stagnant Blight x10",
+        "Cliffside Hamlet 02 - Right Stagnant Blight x10"
+      ]
+    },
+    "Village_03": {
+      "id": "Village_03",
+      "label": "Cliffside Hamlet 03",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 443.6,
+      "y": 174.8,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 5000.0,
+      "raw_y": 2075.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435017,
+        7435018,
+        7435019,
+        7435020
+      ],
+      "check_names": [
+        "Cliffside Hamlet 03 - Amulet Fragment",
+        "Cliffside Hamlet 03 - Broken Music Box",
+        "Cliffside Hamlet 03 - Stagnant Blight x10",
+        "Cliffside Hamlet 03 - Furious Blight x10"
+      ]
+    },
+    "Village_04": {
+      "id": "Village_04",
+      "label": "Cliffside Hamlet 04",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 460.1,
+      "y": 153.9,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 5170.0,
+      "raw_y": 1860.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435022,
+        7435023,
+        7435024
+      ],
+      "check_names": [
+        "Cliffside Hamlet 04 - Amulet Fragment",
+        "Cliffside Hamlet 04 - Bloodstained Ribbon",
+        "Cliffside Hamlet 04 - Stagnant Blight x10"
+      ]
+    },
+    "Village_04_1": {
+      "id": "Village_04_1",
+      "label": "Cliffside Hamlet 04_1",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 454.3,
+      "y": 139.3,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 5110.0,
+      "raw_y": 1710.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7435021
+      ],
+      "check_names": [
+        "Cliffside Hamlet 04_1 - Western Merchant"
+      ]
+    },
+    "Village_05": {
+      "id": "Village_05",
+      "label": "Cliffside Hamlet 05",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 488.4,
+      "y": 172.4,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 5460.0,
+      "raw_y": 2050.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435025
+      ],
+      "check_names": [
+        "Cliffside Hamlet 05 - True Believer's Note"
+      ]
+    },
+    "Village_06": {
+      "id": "Village_06",
+      "label": "Cliffside Hamlet 06",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 526.3,
+      "y": 171.4,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 5850.0,
+      "raw_y": 2040.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435026,
+        7435027,
+        7435028,
+        7435029,
+        7435030,
+        7435031
+      ],
+      "check_names": [
+        "Cliffside Hamlet 06 - Amulet Fragment",
+        "Cliffside Hamlet 06 - Upper Stagnant Blight x10",
+        "Cliffside Hamlet 06 - Left Stagnant Blight x10",
+        "Cliffside Hamlet 06 - Right Stagnant Blight x10",
+        "Cliffside Hamlet 06 - Upper Furious Blight x10",
+        "Cliffside Hamlet 06 - Lower Furious Blight x10"
+      ]
+    },
+    "Village_07": {
+      "id": "Village_07",
+      "label": "Cliffside Hamlet 07",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 590.6,
+      "y": 155.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 6510.0,
+      "raw_y": 1880.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435032,
+        7435033,
+        7435034
+      ],
+      "check_names": [
+        "Cliffside Hamlet 07 - Chain of Sorcery",
+        "Cliffside Hamlet 07 - Stagnant Blight x10",
+        "Cliffside Hamlet 07 - Furious Blight x10"
+      ]
+    },
+    "Village_08": {
+      "id": "Village_08",
+      "label": "Cliffside Hamlet 08",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 590.6,
+      "y": 173.3,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 6510.0,
+      "raw_y": 2060.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7435035,
+        7435036,
+        7435037
+      ],
+      "check_names": [
+        "Cliffside Hamlet 08 - Headless Defender",
+        "Cliffside Hamlet 08 - Amulet Fragment",
+        "Cliffside Hamlet 08 - Stagnant Blight x10"
+      ]
+    },
+    "Village_09": {
+      "id": "Village_09",
+      "label": "Cliffside Hamlet 09",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 635.6,
+      "y": 158.7,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 6972.0,
+      "raw_y": 1910.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435038,
+        7435039
+      ],
+      "check_names": [
+        "Cliffside Hamlet 09 - Adherent's Letter",
+        "Cliffside Hamlet 09 - Hamlet Request 1"
+      ]
+    },
+    "Village_10": {
+      "id": "Village_10",
+      "label": "Cliffside Hamlet 10",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 675.3,
+      "y": 156.8,
+      "w": 22.0,
+      "h": 16.0,
+      "raw_x": 7380.0,
+      "raw_y": 1890.0,
+      "respite": false,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435040
+      ],
+      "check_names": [
+        "Cliffside Hamlet 10 - Gerrod, the Elder Warrior"
+      ]
+    },
+    "Village_11": {
+      "id": "Village_11",
+      "label": "Cliffside Hamlet 11",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 723.0,
+      "y": 156.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7870.0,
+      "raw_y": 1890.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435042,
+        7435043,
+        7435044
+      ],
+      "check_names": [
+        "Cliffside Hamlet 11 - Hamlet Scrawl",
+        "Cliffside Hamlet 11 - Hamlet Request 2",
+        "Cliffside Hamlet 11 - Furious Blight x10"
+      ]
+    },
+    "Village_11_1": {
+      "id": "Village_11_1",
+      "label": "Cliffside Hamlet 11_1",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 716.7,
+      "y": 138.3,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 7805.0,
+      "raw_y": 1700.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435041
+      ],
+      "check_names": [
+        "Cliffside Hamlet 11_1 - Priestess' Wish"
+      ]
+    },
+    "Village_12": {
+      "id": "Village_12",
+      "label": "Cliffside Hamlet 12",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 529.3,
+      "y": 201.6,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 5880.0,
+      "raw_y": 2350.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435045
+      ],
+      "check_names": [
+        "Cliffside Hamlet 12 - Stagnant Blight x10"
+      ]
+    },
+    "Village_13": {
+      "id": "Village_13",
+      "label": "Cliffside Hamlet 13",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 443.6,
+      "y": 206.4,
+      "w": 22.0,
+      "h": 15.0,
+      "raw_x": 5000.0,
+      "raw_y": 2400.0,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435046,
+        7435047,
+        7435048,
+        7435049
+      ],
+      "check_names": [
+        "Cliffside Hamlet 13 - Amulet Gem",
+        "Cliffside Hamlet 13 - Chain of Sorcery",
+        "Cliffside Hamlet 13 - Giant's Ring",
+        "Cliffside Hamlet 13 - Stagnant Blight x10"
+      ]
+    },
+    "Village_14": {
+      "id": "Village_14",
+      "label": "Cliffside Hamlet 14",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 619.6,
+      "y": 136.8,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 6808.0,
+      "raw_y": 1685.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7435050,
+        7435051,
+        7435052
+      ],
+      "check_names": [
+        "Cliffside Hamlet 14 - Cliffside Hamlet Elder",
+        "Cliffside Hamlet 14 - Stagnant Blight x30",
+        "Cliffside Hamlet 14 - Furious Blight x30"
+      ]
+    },
+    "Village_15": {
+      "id": "Village_15",
+      "label": "Cliffside Hamlet 15",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 788.3,
+      "y": 176.3,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 8540.0,
+      "raw_y": 2090.0,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435053,
+        7435054,
+        7435055
+      ],
+      "check_names": [
+        "Cliffside Hamlet 15 - Stagnant Blight x800",
+        "Cliffside Hamlet 15 - Stagnant Blight x30",
+        "Cliffside Hamlet 15 - Furious Blight x10"
+      ]
+    },
+    "Village_16": {
+      "id": "Village_16",
+      "label": "Cliffside Hamlet 16",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 493.7,
+      "y": 221.1,
+      "w": 18.0,
+      "h": 13.0,
+      "raw_x": 5515.0,
+      "raw_y": 2550.0,
+      "respite": false,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7435056,
+        7435057
+      ],
+      "check_names": [
+        "Cliffside Hamlet 16 - Faden's Letter",
+        "Cliffside Hamlet 16 - Stone Tablet Fragment"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "a": "Abyss_01",
+      "b": "Abyss_02",
+      "kind": "corridor"
+    },
+    {
+      "a": "Abyss_01",
+      "b": "Swamp_18",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Abyss_02",
+      "b": "Abyss_03",
+      "kind": "corridor"
+    },
+    {
+      "a": "Abyss_04",
+      "b": "Abyss_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Abyss_04",
+      "b": "Swamp_12",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Abyss_05",
+      "b": "Swamp_12",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Castle_01",
+      "b": "Castle_02",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_01",
+      "b": "Castle_10",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_01",
+      "b": "Village_11",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Castle_02",
+      "b": "Castle_04",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_02",
+      "b": "Castle_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_03",
+      "b": "Castle_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_03",
+      "b": "Castle_11",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_05",
+      "b": "Castle_06",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_05",
+      "b": "Castle_08",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_06",
+      "b": "Castle_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_06",
+      "b": "Castle_12",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_07",
+      "b": "Fort_01",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Castle_08",
+      "b": "Castle_09",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_09",
+      "b": "Castle_10",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_09",
+      "b": "Castle_11",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_11",
+      "b": "Castle_12",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_11",
+      "b": "Castle_13",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_12",
+      "b": "Castle_21",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_13",
+      "b": "Castle_14",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_13",
+      "b": "Castle_17",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_14",
+      "b": "Castle_15",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_15",
+      "b": "Castle_16",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_16",
+      "b": "Castle_18",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_17",
+      "b": "Castle_18",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_18",
+      "b": "Castle_19",
+      "kind": "corridor"
+    },
+    {
+      "a": "Castle_19",
+      "b": "Castle_20",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_01",
+      "b": "Cave_02",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_01",
+      "b": "Village_12",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Cave_02",
+      "b": "Cave_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_02",
+      "b": "Cave_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_03",
+      "b": "Cave_06",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_03",
+      "b": "Cave_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_03",
+      "b": "Cave_08",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_04",
+      "b": "Cave_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_04",
+      "b": "Cave_12",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_04",
+      "b": "Cave_16",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_05",
+      "b": "Cave_06",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_05",
+      "b": "Cave_10",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_08",
+      "b": "Cave_09",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_08",
+      "b": "Cave_11",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_08",
+      "b": "Cave_17",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_09",
+      "b": "Cave_10",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_09",
+      "b": "Cave_21",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_10",
+      "b": "Cave_16",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_10",
+      "b": "Cave_23",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_11",
+      "b": "Cave_13",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_11",
+      "b": "Cave_18",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_13",
+      "b": "Cave_14",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_13",
+      "b": "Cave_20",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_13",
+      "b": "Cave_23",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_14",
+      "b": "Cave_15",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_14",
+      "b": "Cave_22",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_15",
+      "b": "Cave_16",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_19",
+      "b": "Cave_20",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_19",
+      "b": "Cave_21",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_20",
+      "b": "Cave_22",
+      "kind": "corridor"
+    },
+    {
+      "a": "Cave_22",
+      "b": "Fort_02",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Church_01",
+      "b": "Church_02",
+      "kind": "corridor"
+    },
+    {
+      "a": "Church_01",
+      "b": "Church_09",
+      "kind": "corridor"
+    },
+    {
+      "a": "Church_01",
+      "b": "Church_12",
+      "kind": "corridor"
+    },
+    {
+      "a": "Church_02",
+      "b": "Church_10",
+      "kind": "corridor"
+    },
+    {
+      "a": "Church_03",
+      "b": "Church_04",
+      "kind": "corridor"
+    },
+    {
+      "a": "Church_03",
+      "b": "Church_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Church_04",
+      "b": "Church_06",
+      "kind": "corridor"
+    },
+    {
+      "a": "Church_05",
+      "b": "Church_09",
+      "kind": "corridor"
+    },
+    {
+      "a": "Church_05",
+      "b": "Church_11",
+      "kind": "corridor"
+    },
+    {
+      "a": "Church_06",
+      "b": "Church_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Church_07",
+      "b": "Church_08",
+      "kind": "corridor"
+    },
+    {
+      "a": "Church_08",
+      "b": "Forest_01",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Church_08",
+      "b": "Village_01",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Church_09",
+      "b": "Church_14",
+      "kind": "corridor"
+    },
+    {
+      "a": "Church_10",
+      "b": "Church_11",
+      "kind": "corridor"
+    },
+    {
+      "a": "Church_12",
+      "b": "Church_13",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_01",
+      "b": "Forest_02",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_02",
+      "b": "Forest_03",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_02",
+      "b": "Forest_04",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_03",
+      "b": "Forest_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_04",
+      "b": "Forest_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_05",
+      "b": "Forest_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_06",
+      "b": "Forest_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_07",
+      "b": "Forest_08",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_07",
+      "b": "Oubliette_01",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Forest_08",
+      "b": "Forest_10",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_09",
+      "b": "Forest_10",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_09",
+      "b": "Swamp_02",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Forest_10",
+      "b": "Forest_11",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_10",
+      "b": "Forest_12",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_11",
+      "b": "Forest_14",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_12",
+      "b": "Forest_13",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_12",
+      "b": "Forest_17",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_13",
+      "b": "Forest_14",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_13",
+      "b": "Forest_16",
+      "kind": "corridor"
+    },
+    {
+      "a": "Forest_14",
+      "b": "Forest_15",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_01",
+      "b": "Fort_03",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_01",
+      "b": "Village_15",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Fort_02",
+      "b": "Fort_03",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_03",
+      "b": "Fort_04",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_03",
+      "b": "Fort_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_04",
+      "b": "Fort_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_05",
+      "b": "Fort_06",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_05",
+      "b": "Fort_15",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_06",
+      "b": "Fort_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_06",
+      "b": "Fort_10",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_07",
+      "b": "Fort_08",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_07",
+      "b": "Fort_09",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_07",
+      "b": "Fort_11",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_09",
+      "b": "Fort_10",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_09",
+      "b": "Outside_03",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Fort_11",
+      "b": "Fort_12",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_11",
+      "b": "Fort_13",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_12",
+      "b": "Fort_14",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_12",
+      "b": "Fort_16",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_13",
+      "b": "Fort_14",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_13",
+      "b": "Fort_19",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_14",
+      "b": "Fort_15",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_15",
+      "b": "Fort_16",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_15",
+      "b": "Fort_17",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_16",
+      "b": "Fort_18",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_17",
+      "b": "Fort_18",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_18",
+      "b": "Fort_19",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_19",
+      "b": "Fort_20",
+      "kind": "corridor"
+    },
+    {
+      "a": "Fort_20",
+      "b": "Fort_21",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_01",
+      "b": "Oubliette_02",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_02",
+      "b": "Oubliette_04",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_02",
+      "b": "Oubliette_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_03",
+      "b": "Oubliette_04",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_03",
+      "b": "Oubliette_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_03",
+      "b": "Oubliette_10",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_05",
+      "b": "Oubliette_05_1",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_05",
+      "b": "Oubliette_05_2",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_05",
+      "b": "Oubliette_05_3",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_05",
+      "b": "Oubliette_06",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_05",
+      "b": "Oubliette_07_1",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_05",
+      "b": "Oubliette_07_2",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_06",
+      "b": "Oubliette_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_06",
+      "b": "Oubliette_10",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_06_1",
+      "b": "Oubliette_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_06_2",
+      "b": "Oubliette_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_06_3",
+      "b": "Oubliette_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_06_4",
+      "b": "Oubliette_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_07",
+      "b": "Oubliette_09",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_07",
+      "b": "Oubliette_13",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_08",
+      "b": "Oubliette_09",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_08",
+      "b": "Oubliette_11",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_08",
+      "b": "Oubliette_13",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_09",
+      "b": "Oubliette_10",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_10",
+      "b": "Oubliette_17",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_11",
+      "b": "Oubliette_12",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_11",
+      "b": "Oubliette_13",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_11",
+      "b": "Oubliette_13_1",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_11",
+      "b": "Oubliette_13_2",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_11",
+      "b": "Oubliette_14",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_14",
+      "b": "Oubliette_15",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_15",
+      "b": "Oubliette_16",
+      "kind": "corridor"
+    },
+    {
+      "a": "Oubliette_16",
+      "b": "Outside_01",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Oubliette_17",
+      "b": "Swamp_06",
+      "kind": "area_transition"
+    },
+    {
+      "a": "Outside_01",
+      "b": "Outside_02",
+      "kind": "corridor"
+    },
+    {
+      "a": "Outside_01",
+      "b": "Outside_03",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_01",
+      "b": "Swamp_02",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_01",
+      "b": "Swamp_03",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_03",
+      "b": "Swamp_04",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_03",
+      "b": "Swamp_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_03",
+      "b": "Swamp_09",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_04",
+      "b": "Swamp_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_05",
+      "b": "Swamp_06",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_05",
+      "b": "Swamp_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_05",
+      "b": "Swamp_09",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_07",
+      "b": "Swamp_08",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_07",
+      "b": "Swamp_16",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_08",
+      "b": "Swamp_14",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_08",
+      "b": "Swamp_15",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_09",
+      "b": "Swamp_13",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_10",
+      "b": "Swamp_13",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_11",
+      "b": "Swamp_14",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_11",
+      "b": "Swamp_15",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_12",
+      "b": "Swamp_15",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_13",
+      "b": "Swamp_14",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_16",
+      "b": "Swamp_17",
+      "kind": "corridor"
+    },
+    {
+      "a": "Swamp_17",
+      "b": "Swamp_18",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_01",
+      "b": "Village_02",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_02",
+      "b": "Village_03",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_02",
+      "b": "Village_13",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_03",
+      "b": "Village_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_03",
+      "b": "Village_13",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_04",
+      "b": "Village_04_1",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_04",
+      "b": "Village_05",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_05",
+      "b": "Village_06",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_06",
+      "b": "Village_07",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_06",
+      "b": "Village_08",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_06",
+      "b": "Village_12",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_07",
+      "b": "Village_09",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_07",
+      "b": "Village_14",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_08",
+      "b": "Village_09",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_09",
+      "b": "Village_10",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_09",
+      "b": "Village_15",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_10",
+      "b": "Village_11",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_11",
+      "b": "Village_11_1",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_12",
+      "b": "Village_13",
+      "kind": "corridor"
+    },
+    {
+      "a": "Village_12",
+      "b": "Village_16",
+      "kind": "corridor"
+    }
+  ]
+}

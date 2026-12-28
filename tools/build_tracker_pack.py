@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import struct
 import zlib
 from pathlib import Path
@@ -11,6 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "world_data.json"
+MAPS_DIR = ROOT / "site" / "assets" / "maps"
 TRACKER_DIR = ROOT / "tracker"
 DEFAULT_OUTPUT = ROOT / "dist" / "enderlilies-poptracker.zip"
 
@@ -72,8 +74,25 @@ ITEM_NAME_TO_CODE = {name: code for code, name, *_ in TRACKED_ITEMS}
 
 def generate_tracker_sources(world_data: dict) -> None:
     TRACKER_DIR.mkdir(parents=True, exist_ok=True)
-    for sub in ("images/items", "items", "layouts", "locations", "scripts/autotracking"):
+    for sub in ("images/items", "images/maps", "items", "layouts", "locations", "maps", "scripts/autotracking"):
         (TRACKER_DIR / sub).mkdir(parents=True, exist_ok=True)
+
+    # Copy procedural atlas if generated
+    map_png = MAPS_DIR / "landsend.png"
+    map_meta_path = MAPS_DIR / "maps_meta.json"
+    has_map = map_png.is_file() and map_meta_path.is_file()
+    map_meta = json.loads(map_meta_path.read_text(encoding="utf-8")) if has_map else None
+    if has_map:
+        shutil.copy2(map_png, TRACKER_DIR / "images" / "maps" / "landsend.png")
+        maps_json = [
+            {
+                "name": "landsend",
+                "location_size": 16,
+                "location_border_thickness": 2,
+                "img": "images/maps/landsend.png",
+            }
+        ]
+        (TRACKER_DIR / "maps" / "maps.json").write_text(json.dumps(maps_json, indent=2) + "\n", encoding="utf-8")
 
     # 1. Manifest
     manifest = {
@@ -135,30 +154,67 @@ def generate_tracker_sources(world_data: dict) -> None:
             "content": {
                 "type": "dock",
                 "dropshadow": True,
-                "content": [
-                    {"type": "layout", "key": "item_grid"}
-                ],
+                "content": (
+                    [
+                        {"type": "layout", "dock": "left", "key": "item_grid"},
+                        {"type": "map", "maps": ["landsend"]},
+                    ]
+                    if has_map
+                    else [{"type": "layout", "key": "item_grid"}]
+                ),
             },
         },
     }
     (TRACKER_DIR / "layouts" / "tracker.json").write_text(json.dumps(layouts, indent=2) + "\n", encoding="utf-8")
 
-    # 4. Locations grouped by area
-    by_area: dict[str, list[dict]] = {}
-    for loc in world_data["locations"]:
-        by_area.setdefault(loc["area"], []).append(loc)
+    # 4. Locations grouped by room (with exact atlas coordinates when available) or area
+    loc_by_addr = {loc["address"]: loc for loc in world_data["locations"]}
+    if has_map and map_meta:
+        room_nodes = []
+        loc_lines = ["LOCATION_MAPPING = {"]
+        for room_id, room in sorted(map_meta["rooms"].items()):
+            addrs = [a for a in room.get("checks", []) if a in loc_by_addr]
+            if not addrs:
+                continue
+            label = room["label"]
+            room_nodes.append(
+                {
+                    "name": label,
+                    "map_locations": [{"map": "landsend", "x": round(room["x"]), "y": round(room["y"])}],
+                    "sections": [{"name": loc_by_addr[a]["name"], "item_count": 1} for a in addrs],
+                }
+            )
+            esc_room = label.replace('"', '\\"')
+            for a in addrs:
+                esc_name = loc_by_addr[a]["name"].replace('"', '\\"')
+                loc_lines.append(f'    [{a}] = "@{esc_room}/{esc_name}",')
+        loc_lines.append("}\n")
+        (TRACKER_DIR / "locations" / "areas.json").write_text(json.dumps(room_nodes, indent=2) + "\n", encoding="utf-8")
+        (TRACKER_DIR / "scripts" / "autotracking" / "location_mapping.lua").write_text("\n".join(loc_lines), encoding="utf-8")
+    else:
+        by_area: dict[str, list[dict]] = {}
+        for loc in world_data["locations"]:
+            by_area.setdefault(loc["area"], []).append(loc)
 
-    area_nodes = []
-    for area, locs in sorted(by_area.items()):
-        area_nodes.append(
-            {
-                "name": area,
-                "sections": [{"name": loc["name"], "item_count": 1} for loc in locs],
-            }
-        )
-    (TRACKER_DIR / "locations" / "areas.json").write_text(json.dumps(area_nodes, indent=2) + "\n", encoding="utf-8")
+        area_nodes = []
+        for area, locs in sorted(by_area.items()):
+            area_nodes.append(
+                {
+                    "name": area,
+                    "sections": [{"name": loc["name"], "item_count": 1} for loc in locs],
+                }
+            )
+        (TRACKER_DIR / "locations" / "areas.json").write_text(json.dumps(area_nodes, indent=2) + "\n", encoding="utf-8")
 
-    # 5. Lua mappings & AP autotracker
+        loc_lines = ["LOCATION_MAPPING = {"]
+        for loc in world_data["locations"]:
+            escaped_area = loc["area"].replace('"', '\\"')
+            escaped_name = loc["name"].replace('"', '\\"')
+            loc_lines.append(f'    [{loc["address"]}] = "@{escaped_area}/{escaped_name}",')
+        loc_lines.append("}\n")
+        (TRACKER_DIR / "scripts" / "autotracking" / "location_mapping.lua").write_text("\n".join(loc_lines), encoding="utf-8")
+
+    # 5. Lua item mappings & AP autotracker
     item_lines = ["ITEM_MAPPING = {"]
     for item in world_data["items"]:
         code_name = ITEM_NAME_TO_CODE.get(item["name"])
@@ -169,14 +225,6 @@ def generate_tracker_sources(world_data: dict) -> None:
             item_lines.append(f'    [{item["code"]}] = {{ "{code_name}", "{itype}" }}, -- {item["name"]}')
     item_lines.append("}\n")
     (TRACKER_DIR / "scripts" / "autotracking" / "item_mapping.lua").write_text("\n".join(item_lines), encoding="utf-8")
-
-    loc_lines = ["LOCATION_MAPPING = {"]
-    for loc in world_data["locations"]:
-        escaped_area = loc["area"].replace('"', '\\"')
-        escaped_name = loc["name"].replace('"', '\\"')
-        loc_lines.append(f'    [{loc["address"]}] = "@{escaped_area}/{escaped_name}",')
-    loc_lines.append("}\n")
-    (TRACKER_DIR / "scripts" / "autotracking" / "location_mapping.lua").write_text("\n".join(loc_lines), encoding="utf-8")
 
     ap_lua = """ScriptHost:LoadScript("scripts/autotracking/item_mapping.lua")
 ScriptHost:LoadScript("scripts/autotracking/location_mapping.lua")
@@ -256,14 +304,15 @@ Archipelago:AddLocationHandler("location handler", onLocation)
 """
     (TRACKER_DIR / "scripts" / "autotracking" / "archipelago.lua").write_text(ap_lua, encoding="utf-8")
 
-    init_lua = """Tracker:AddItems("items/items.json")
-Tracker:AddLayouts("layouts/tracker.json")
-Tracker:AddLocations("locations/areas.json")
-
-if PopVersion and PopVersion >= "0.18.0" then
-    ScriptHost:LoadScript("scripts/autotracking/archipelago.lua")
-end
-"""
+    init_lua = (
+        'Tracker:AddItems("items/items.json")\n'
+        + ('Tracker:AddMaps("maps/maps.json")\n' if has_map else "")
+        + 'Tracker:AddLayouts("layouts/tracker.json")\n'
+        + 'Tracker:AddLocations("locations/areas.json")\n\n'
+        + 'if PopVersion and PopVersion >= "0.18.0" then\n'
+        + '    ScriptHost:LoadScript("scripts/autotracking/archipelago.lua")\n'
+        + 'end\n'
+    )
     (TRACKER_DIR / "scripts" / "init.lua").write_text(init_lua, encoding="utf-8")
 
 

@@ -17,6 +17,24 @@ struct ApFeedMessage
     uint32_t rgba = 0xFFFFFFFF; // RRGGBBAA
 };
 
+struct ApToast
+{
+    std::string title;
+    std::string detail;
+    uint32_t accentRgba = 0x7AA6FFFF; // RRGGBBAA
+    double createdSec = 0.0;
+    double durationSec = 5.0;
+};
+
+struct ApReceivedItem
+{
+    std::string itemKey;
+    std::string itemName;
+    int senderSlot = 0;
+    std::string senderName;
+    int flags = 0;
+};
+
 struct ApSlotConfig
 {
     std::string seedStr;
@@ -84,10 +102,15 @@ public:
     void SetDeathLinkEnabled(bool enabled);
 
     // Incoming AP -> game queues
-    std::vector<std::string> PollReceivedItems(uint32_t& outSavedCount);
+    std::vector<ApReceivedItem> PollReceivedItems(uint32_t& outSavedCount, bool& outSyncReady);
     bool ConsumePendingDeathLink(std::string& outSource, std::string& outCause);
     std::vector<ApFeedMessage> GetRecentMessages(size_t maxCount = 18) const;
+    std::vector<ApToast> GetActiveToasts(size_t maxCount = 5) const;
     void PushFeedMessage(const std::string& text, uint32_t rgba = 0xE6ECF5FF);
+    void PushToast(const std::string& title, const std::string& detail, uint32_t accentRgba = 0x7AA6FFFF);
+
+    // Monotonic revision counter so Overlay only repaints when state changes
+    uint64_t GetUiRevision() const { return uiRevision_.load(); }
 
     // Stats for HUD
     size_t GetChecksSentCount() const;
@@ -100,17 +123,25 @@ private:
     void QueueSend(const std::string& packetJson);
     void FlushSendQueue(void* wsHandle);
 
+    // Helpers (must be called with mutex_ held)
+    std::string ResolvePlayerNameLocked(int slot) const;
+    std::string ResolveItemNameLocked(int playerSlot, int64_t itemId) const;
+    std::string ResolveLocationNameLocked(int playerSlot, int64_t locId) const;
+
     std::string modDir_;
     std::atomic<State> state_{ State::Disconnected };
     std::atomic<bool> stopRequested_{ false };
+    std::atomic<uint64_t> uiRevision_{ 1 };
     std::thread netThread_;
 
     mutable std::mutex mutex_;
     std::string statusText_ = "Disconnected";
     bool hasSlotData_ = false;
+    bool itemSavedCountReady_ = false;
+    bool initialItemsSynced_ = false;
     ApSlotConfig slotConfig_;
     std::unordered_set<int64_t> sentLocationIds_;
-    std::vector<std::string> receivedItems_;
+    std::vector<ApReceivedItem> receivedItems_;
     uint32_t itemSavedCount_ = 0;
     bool goalSent_ = false;
 
@@ -121,7 +152,11 @@ private:
 
     std::deque<std::string> sendQueue_;
     std::deque<ApFeedMessage> feed_;
+    std::deque<ApToast> toasts_;
     std::unordered_map<int, std::string> playerNames_;
+    std::unordered_map<int, std::string> slotGames_;
+    std::unordered_map<std::string, std::unordered_map<int64_t, std::string>> itemNamesByGame_;
+    std::unordered_map<std::string, std::unordered_map<int64_t, std::string>> locationNamesByGame_;
     int mySlot_ = 0;
     int myTeam_ = 0;
 };

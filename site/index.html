@@ -13,12 +13,12 @@
       <h1>Ender Lilies Decrypted</h1>
       <p class="subtitle">
         Modernized Archipelago world and drop-in Win64 <code>xinput1_3.dll</code> mod with built-in WebSocket client,
-        in-game overlay, Play Solo, DeathLink, and automatic save isolation — no LiveSplit required.
+        in-game toast notifications &amp; overlay, Play Solo, DeathLink, automatic save isolation, and live web room tracker.
       </p>
       <nav class="tabs" role="tablist">
         <button class="tab active" data-tab="setup">Setup Checklist</button>
         <button class="tab" data-tab="yaml">YAML Generator</button>
-        <button class="tab" data-tab="map">Interactive Map &amp; Checks</button>
+        <button class="tab" data-tab="map">Interactive Map &amp; Live Tracker</button>
       </nav>
     </div>
   </header>
@@ -39,7 +39,8 @@
           <h3>Key In-Game Controls</h3>
           <ul>
             <li><strong>F1 / Insert</strong> — Toggle Archipelago overlay</li>
-            <li><strong>Chat bar</strong> — Send room messages or <code>!hint &lt;item&gt;</code></li>
+            <li><strong>Always-on Toasts</strong> — Live item receive/send &amp; hint notifications with player names</li>
+            <li><strong>Chat bar</strong> — Send room messages or <code>!hint &lt;item&gt;</code> (<code>Ctrl+V</code> paste supported)</li>
             <li><strong>DL toggle</strong> — Enable or disable DeathLink live</li>
           </ul>
         </div>
@@ -81,16 +82,62 @@
     </section>
 
     <section id="panel-map" class="panel">
-      <div class="card">
-        <h2>Land's End Interactive Region Map</h2>
-        <p class="muted">Click any region node to filter the check table below.</p>
-        <div class="map-wrap">
-          <svg id="region-svg" viewBox="0 0 920 420" role="img" aria-label="Land's End schematic region map"></svg>
+      <div class="card tracker-card">
+        <div class="card-header">
+          <div>
+            <h2>Live Archipelago Session &amp; Spoiler Tracker</h2>
+            <p class="muted" style="margin:0;">Connect read-only to your Archipelago room to track checks live on the map, or load a <code>Spoiler.txt</code> log.</p>
+          </div>
+          <span id="tracker-status" class="status-pill">Not connected</span>
+        </div>
+
+        <form id="tracker-form" class="tracker-bar">
+          <input id="ap-server" type="text" placeholder="archipelago.gg:38281" autocomplete="off">
+          <input id="ap-slot" type="text" placeholder="Slot Name" autocomplete="off">
+          <input id="ap-pass" type="password" placeholder="Password (optional)" autocomplete="off">
+          <button id="btn-ap-connect" type="submit" class="btn primary">Connect Live</button>
+          <button id="btn-ap-disconnect" type="button" class="btn" hidden>Disconnect</button>
+          <label class="btn file-btn" title="Load an Archipelago Spoiler.txt">
+            Load Spoiler.txt
+            <input id="spoiler-file" type="file" accept=".txt,text/plain" hidden>
+          </label>
+        </form>
+
+        <div id="spoiler-controls" class="spoiler-bar" hidden>
+          <span id="spoiler-summary" class="muted"></span>
+          <select id="spoiler-player" hidden></select>
+          <label class="inline-check">
+            <input id="spoiler-reveal" type="checkbox">
+            <span>Reveal unfound items</span>
+          </label>
+          <button id="btn-spoiler-clear" type="button" class="btn small">Close Spoiler</button>
+        </div>
+
+        <div id="tracker-progress-wrap" class="progress-wrap" hidden>
+          <div class="progress-bar"><div id="tracker-progress-fill" class="progress-fill"></div></div>
+          <span id="tracker-progress-text" class="muted">0 / 0 checks</span>
         </div>
       </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Land's End Interactive Room Atlas</h2>
+            <p class="muted" style="margin:0;">Scroll or pinch to zoom, drag to pan, and click any room pin to filter checks.</p>
+          </div>
+          <div class="atlas-legend">
+            <span class="leg"><i class="dot uncleared"></i>Remaining</span>
+            <span class="leg"><i class="dot partial"></i>Partial</span>
+            <span class="leg"><i class="dot cleared"></i>Cleared</span>
+            <span class="leg"><i class="dot boss"></i>Boss Room</span>
+          </div>
+        </div>
+        <div id="atlas-container" class="atlas-stage"></div>
+      </div>
+
       <div class="card">
         <div class="filter-bar">
-          <input id="check-search" type="search" placeholder="Search checks, rooms, or vanilla items...">
+          <input id="check-search" type="search" placeholder="Search checks, rooms, vanilla or found items...">
           <select id="area-filter"><option value="ALL">All Areas</option></select>
           <select id="group-filter">
             <option value="ALL">All Types</option>
@@ -100,15 +147,23 @@
             <option value="Finding">Findings</option>
             <option value="Standard">Standard</option>
           </select>
+          <select id="status-filter" hidden>
+            <option value="ALL">All Statuses</option>
+            <option value="REMAINING">Remaining Only</option>
+            <option value="FOUND">Found Only</option>
+          </select>
+          <button id="room-pill" type="button" class="btn small" hidden></button>
           <span id="check-count" class="badge">0 checks</span>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
+                <th id="th-status" hidden>Status</th>
                 <th>Check Name</th>
                 <th>Area</th>
                 <th>Type</th>
+                <th id="th-item" hidden>Item</th>
                 <th>AP ID</th>
               </tr>
             </thead>
@@ -123,6 +178,6 @@
     Ender Lilies Decrypted • Derived from Trexounay's EnderLilies.Archipelago &amp; EnderLilies.Randomizer (with tracker inspiration from Lurch9229).
   </footer>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

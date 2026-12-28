@@ -12,6 +12,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <cstring>
 #include <deque>
 #include <mutex>
@@ -26,10 +27,17 @@ namespace Overlay
 {
     namespace
     {
-        constexpr int kPanelW = 540;
-        constexpr int kPanelH = 460;
+        constexpr int kPanelW = 560;
+        constexpr int kPanelH = 470;
         constexpr int kPanelX = 24;
         constexpr int kPanelY = 24;
+
+        constexpr int kToastW = 400;
+        constexpr int kToastH = 320;
+        constexpr int kToastMarginRight = 24;
+        constexpr int kToastMarginTop = 24;
+        constexpr int kToastCardH = 54;
+        constexpr int kToastGap = 8;
 
         enum class FocusField
         {
@@ -40,16 +48,13 @@ namespace Overlay
             Chat
         };
 
-        struct ButtonRect
-        {
-            RECT rc;
-            const char* id;
-        };
-
         ApClient* g_client = nullptr;
         SaveManager* g_saveMgr = nullptr;
         std::atomic<bool> g_visible{ false };
         std::atomic<bool> g_initialized{ false };
+        std::atomic<bool> g_panelDirty{ true };
+        uint64_t g_lastClientRev = 0;
+        double g_lastToastPaintSec = 0.0;
         std::mutex g_uiMutex;
 
         FocusField g_focus = FocusField::None;
@@ -71,13 +76,14 @@ namespace Overlay
 
         ID3D11Device* g_device = nullptr;
         ID3D11DeviceContext* g_context = nullptr;
-        ID3D11RenderTargetView* g_rtv = nullptr;
         ID3D11VertexShader* g_vs = nullptr;
         ID3D11PixelShader* g_ps = nullptr;
         ID3D11InputLayout* g_layout = nullptr;
         ID3D11Buffer* g_vb = nullptr;
         ID3D11Texture2D* g_tex = nullptr;
         ID3D11ShaderResourceView* g_srv = nullptr;
+        ID3D11Texture2D* g_toastTex = nullptr;
+        ID3D11ShaderResourceView* g_toastSrv = nullptr;
         ID3D11SamplerState* g_sampler = nullptr;
         ID3D11BlendState* g_blend = nullptr;
         ID3D11RasterizerState* g_raster = nullptr;
@@ -86,18 +92,24 @@ namespace Overlay
         HDC g_memDC = nullptr;
         HBITMAP g_dib = nullptr;
         uint32_t* g_dibPixels = nullptr;
+
+        HDC g_toastDC = nullptr;
+        HBITMAP g_toastDib = nullptr;
+        uint32_t* g_toastPixels = nullptr;
+
         HFONT g_fontTitle = nullptr;
         HFONT g_fontBody = nullptr;
         HFONT g_fontSmall = nullptr;
+        HFONT g_fontToastTitle = nullptr;
 
-        RECT g_rcServer{ 18, 52, 340, 76 };
-        RECT g_rcSlot{ 18, 86, 220, 110 };
-        RECT g_rcPass{ 230, 86, 340, 110 };
-        RECT g_rcBtnConnect{ 352, 52, 522, 76 };
-        RECT g_rcBtnSolo{ 352, 86, 442, 110 };
-        RECT g_rcBtnDL{ 448, 86, 522, 110 };
-        RECT g_rcChat{ 18, 418, 434, 444 };
-        RECT g_rcBtnSend{ 442, 418, 522, 444 };
+        RECT g_rcServer{ 18, 52, 360, 76 };
+        RECT g_rcSlot{ 18, 86, 232, 110 };
+        RECT g_rcPass{ 242, 86, 360, 110 };
+        RECT g_rcBtnConnect{ 372, 52, 542, 76 };
+        RECT g_rcBtnSolo{ 372, 86, 462, 110 };
+        RECT g_rcBtnDL{ 468, 86, 542, 110 };
+        RECT g_rcChat{ 18, 426, 454, 452 };
+        RECT g_rcBtnSend{ 462, 426, 542, 452 };
 
         struct QuadVertex
         {
@@ -120,6 +132,12 @@ namespace Overlay
             }
         )";
 
+        double SteadyNowSeconds()
+        {
+            return std::chrono::duration<double>(
+                std::chrono::steady_clock::now().time_since_epoch()).count();
+        }
+
         bool PtInRectLocal(const RECT& r, int x, int y)
         {
             return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
@@ -137,6 +155,30 @@ namespace Overlay
             HBRUSH br = CreateSolidBrush(color);
             FrameRect(dc, &r, br);
             DeleteObject(br);
+        }
+
+        std::string ReadClipboardAscii(size_t maxLen = 120)
+        {
+            std::string result;
+            if (!OpenClipboard(nullptr))
+                return result;
+            HANDLE hData = GetClipboardData(CF_TEXT);
+            if (hData)
+            {
+                const char* text = static_cast<const char*>(GlobalLock(hData));
+                if (text)
+                {
+                    for (size_t i = 0; text[i] != '\0' && result.size() < maxLen; ++i)
+                    {
+                        unsigned char ch = static_cast<unsigned char>(text[i]);
+                        if (ch >= 32 && ch < 127)
+                            result.push_back(static_cast<char>(ch));
+                    }
+                    GlobalUnlock(hData);
+                }
+            }
+            CloseClipboard();
+            return result;
         }
 
         void DrawTextBox(HDC dc, const RECT& r, const char* placeholder, const std::string& val, bool focused, bool mask)
@@ -169,25 +211,31 @@ namespace Overlay
             DrawTextA(dc, label, -1, &inner, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
         }
 
-        void EnsureGdiSurface()
+        void EnsureGdiSurfaces()
         {
             if (g_memDC)
                 return;
             HDC screen = GetDC(nullptr);
             g_memDC = CreateCompatibleDC(screen);
+            g_toastDC = CreateCompatibleDC(screen);
             ReleaseDC(nullptr, screen);
 
-            BITMAPINFO bmi{};
-            bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-            bmi.bmiHeader.biWidth = kPanelW;
-            bmi.bmiHeader.biHeight = -kPanelH; // top-down
-            bmi.bmiHeader.biPlanes = 1;
-            bmi.bmiHeader.biBitCount = 32;
-            bmi.bmiHeader.biCompression = BI_RGB;
+            auto createTopDownDib = [](HDC dc, int w, int h, uint32_t** outPixels) -> HBITMAP {
+                BITMAPINFO bmi{};
+                bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+                bmi.bmiHeader.biWidth = w;
+                bmi.bmiHeader.biHeight = -h; // top-down
+                bmi.bmiHeader.biPlanes = 1;
+                bmi.bmiHeader.biBitCount = 32;
+                bmi.bmiHeader.biCompression = BI_RGB;
+                HBITMAP bmp = CreateDIBSection(dc, &bmi, DIB_RGB_COLORS, reinterpret_cast<void**>(outPixels), nullptr, 0);
+                SelectObject(dc, bmp);
+                SetBkMode(dc, TRANSPARENT);
+                return bmp;
+            };
 
-            g_dib = CreateDIBSection(g_memDC, &bmi, DIB_RGB_COLORS, reinterpret_cast<void**>(&g_dibPixels), nullptr, 0);
-            SelectObject(g_memDC, g_dib);
-            SetBkMode(g_memDC, TRANSPARENT);
+            g_dib = createTopDownDib(g_memDC, kPanelW, kPanelH, &g_dibPixels);
+            g_toastDib = createTopDownDib(g_toastDC, kToastW, kToastH, &g_toastPixels);
 
             g_fontTitle = CreateFontA(18, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
                 DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, DEFAULT_PITCH, "Segoe UI");
@@ -195,11 +243,13 @@ namespace Overlay
                 DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, DEFAULT_PITCH, "Segoe UI");
             g_fontSmall = CreateFontA(13, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
                 DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, FIXED_PITCH, "Consolas");
+            g_fontToastTitle = CreateFontA(14, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
+                DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, DEFAULT_PITCH, "Segoe UI");
         }
 
         void RenderOverlayToDib()
         {
-            EnsureGdiSurface();
+            EnsureGdiSurfaces();
             if (!g_dibPixels || !g_client)
                 return;
 
@@ -212,7 +262,7 @@ namespace Overlay
             FillRectSolid(g_memDC, hdr, RGB(24, 30, 44));
             SelectObject(g_memDC, g_fontTitle);
             SetTextColor(g_memDC, RGB(220, 232, 255));
-            RECT titleRc{ 14, 6, 310, 34 };
+            RECT titleRc{ 14, 6, 320, 34 };
             DrawTextA(g_memDC, "Ender Lilies Decrypted (F1)", -1, &titleRc, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
             // Status pill
@@ -227,7 +277,7 @@ namespace Overlay
             else if (st == ApClient::State::Error)
                 stColor = RGB(240, 110, 110);
             SetTextColor(g_memDC, stColor);
-            RECT stRc{ 312, 6, kPanelW - 12, 34 };
+            RECT stRc{ 322, 6, kPanelW - 12, 34 };
             DrawTextA(g_memDC, status.c_str(), -1, &stRc, DT_RIGHT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
 
             SelectObject(g_memDC, g_fontBody);
@@ -248,7 +298,7 @@ namespace Overlay
                 trans.assign(g_transitions.begin(), g_transitions.end());
             }
 
-            DrawTextBox(g_memDC, g_rcServer, "server:port (e.g. archipelago.gg:38281)", srv, focus == FocusField::Server, false);
+            DrawTextBox(g_memDC, g_rcServer, "server:port or archipelago://...", srv, focus == FocusField::Server, false);
             DrawTextBox(g_memDC, g_rcSlot, "Slot Name", slt, focus == FocusField::Slot, false);
             DrawTextBox(g_memDC, g_rcPass, "Password", pwd, focus == FocusField::Password, true);
 
@@ -275,7 +325,7 @@ namespace Overlay
             DrawTextA(g_memDC, statsText.c_str(), -1, &statsInner, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
 
             // Feed box
-            RECT feedRc{ 18, 148, kPanelW - 18, 358 };
+            RECT feedRc{ 18, 148, kPanelW - 18, 364 };
             FillRectSolid(g_memDC, feedRc, RGB(10, 12, 18));
             FrameRectSolid(g_memDC, feedRc, RGB(52, 62, 84));
             auto msgs = g_client->GetRecentMessages(12);
@@ -292,7 +342,7 @@ namespace Overlay
             }
 
             // Recent transitions / ER log
-            RECT erRc{ 18, 364, kPanelW - 18, 410 };
+            RECT erRc{ 18, 370, kPanelW - 18, 416 };
             FillRectSolid(g_memDC, erRc, RGB(16, 20, 30));
             FrameRectSolid(g_memDC, erRc, RGB(46, 56, 76));
             SetTextColor(g_memDC, RGB(150, 175, 210));
@@ -312,11 +362,9 @@ namespace Overlay
 
             // Chat / !hint bar
             SelectObject(g_memDC, g_fontBody);
-            DrawTextBox(g_memDC, g_rcChat, "Chat or !hint <item> (Enter to send)", cht, focus == FocusField::Chat, false);
+            DrawTextBox(g_memDC, g_rcChat, "Chat or !hint <item> (Enter to send, Ctrl+V paste)", cht, focus == FocusField::Chat, false);
             DrawButton(g_memDC, g_rcBtnSend, "Send", RGB(52, 86, 138));
 
-            // Set alpha channel to 235 (opaque enough to read cleanly, subtle translucency)
-            // Note: GDI writes BGRA with A=0; convert BGRA -> RGBA and set A=235.
             const size_t total = static_cast<size_t>(kPanelW) * kPanelH;
             for (size_t i = 0; i < total; ++i)
             {
@@ -326,6 +374,98 @@ namespace Overlay
                 uint32_t r = ((bgra >> 16) & 0xFF);
                 g_dibPixels[i] = (235u << 24) | (b << 16) | (g << 8) | r;
             }
+        }
+
+        // Renders always-visible floating Archipelago toast notifications (top-right)
+        void RenderToastsToDib(const std::vector<ApToast>& toasts)
+        {
+            EnsureGdiSurfaces();
+            if (!g_toastPixels)
+                return;
+
+            // Clear to transparent sentinel (RGB 1,1,1 will become alpha 0)
+            std::memset(g_toastPixels, 0, static_cast<size_t>(kToastW) * kToastH * sizeof(uint32_t));
+            double now = SteadyNowSeconds();
+
+            int y = 0;
+            for (const auto& t : toasts)
+            {
+                if (y + kToastCardH > kToastH)
+                    break;
+
+                double age = now - t.createdSec;
+                double remaining = t.durationSec - age;
+                if (remaining <= 0.0)
+                    continue;
+
+                float alphaFrac = 1.0f;
+                if (age < 0.18)
+                    alphaFrac = static_cast<float>(age / 0.18);
+                else if (remaining < 0.8)
+                    alphaFrac = static_cast<float>(remaining / 0.8);
+                alphaFrac = std::clamp(alphaFrac, 0.0f, 1.0f);
+                uint32_t cardAlpha = static_cast<uint32_t>(alphaFrac * 228.0f);
+
+                uint8_t ar = static_cast<uint8_t>((t.accentRgba >> 24) & 0xFF);
+                uint8_t ag = static_cast<uint8_t>((t.accentRgba >> 16) & 0xFF);
+                uint8_t ab = static_cast<uint8_t>((t.accentRgba >> 8) & 0xFF);
+
+                RECT card{ 0, y, kToastW, y + kToastCardH };
+                FillRectSolid(g_toastDC, card, RGB(14, 18, 28));
+                FrameRectSolid(g_toastDC, card, RGB(58, 74, 108));
+
+                RECT bar{ 0, y, 5, y + kToastCardH };
+                FillRectSolid(g_toastDC, bar, RGB(ar, ag, ab));
+
+                SelectObject(g_toastDC, g_fontToastTitle);
+                SetTextColor(g_toastDC, RGB(ar, ag, ab));
+                RECT titleRc{ 14, y + 6, kToastW - 10, y + 24 };
+                DrawTextA(g_toastDC, t.title.c_str(), -1, &titleRc, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+
+                SelectObject(g_toastDC, g_fontBody);
+                SetTextColor(g_toastDC, RGB(238, 244, 255));
+                RECT detailRc{ 14, y + 25, kToastW - 10, y + 48 };
+                DrawTextA(g_toastDC, t.detail.c_str(), -1, &detailRc, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+
+                // Convert this card's rows from GDI BGRA -> RGBA with smooth fade alpha
+                for (int row = y; row < y + kToastCardH; ++row)
+                {
+                    uint32_t* line = g_toastPixels + static_cast<size_t>(row) * kToastW;
+                    for (int col = 0; col < kToastW; ++col)
+                    {
+                        uint32_t bgra = line[col];
+                        uint32_t b = (bgra & 0xFF);
+                        uint32_t g = ((bgra >> 8) & 0xFF);
+                        uint32_t r = ((bgra >> 16) & 0xFF);
+                        line[col] = (cardAlpha << 24) | (b << 16) | (g << 8) | r;
+                    }
+                }
+
+                y += kToastCardH + kToastGap;
+            }
+        }
+
+        void TriggerConnectOrDisconnect()
+        {
+            if (!g_client)
+                return;
+            auto st = g_client->GetState();
+            if (st == ApClient::State::Connected || st == ApClient::State::Connecting)
+            {
+                g_client->Disconnect();
+            }
+            else
+            {
+                std::string s, sl, p;
+                {
+                    std::lock_guard<std::mutex> lock(g_uiMutex);
+                    s = g_editServer;
+                    sl = g_editSlot;
+                    p = g_editPassword;
+                }
+                g_client->Connect(s, sl, p, g_client->deathLinkEnabled);
+            }
+            g_panelDirty.store(true);
         }
 
         void SendCurrentChat()
@@ -338,6 +478,7 @@ namespace Overlay
             }
             if (!msg.empty() && g_client)
                 g_client->SendChat(msg);
+            g_panelDirty.store(true);
         }
 
         LRESULT CALLBACK HookedWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
@@ -346,6 +487,7 @@ namespace Overlay
             {
                 bool next = !g_visible.load();
                 g_visible.store(next);
+                g_panelDirty.store(true);
                 if (!next)
                 {
                     std::lock_guard<std::mutex> lock(g_uiMutex);
@@ -382,22 +524,9 @@ namespace Overlay
                             std::lock_guard<std::mutex> lock(g_uiMutex);
                             g_focus = FocusField::Chat;
                         }
-                        else if (PtInRectLocal(g_rcBtnConnect, mx, my) && g_client)
+                        else if (PtInRectLocal(g_rcBtnConnect, mx, my))
                         {
-                            auto st = g_client->GetState();
-                            if (st == ApClient::State::Connected || st == ApClient::State::Connecting)
-                                g_client->Disconnect();
-                            else
-                            {
-                                std::string s, sl, p;
-                                {
-                                    std::lock_guard<std::mutex> lock(g_uiMutex);
-                                    s = g_editServer;
-                                    sl = g_editSlot;
-                                    p = g_editPassword;
-                                }
-                                g_client->Connect(s, sl, p, g_client->deathLinkEnabled);
-                            }
+                            TriggerConnectOrDisconnect();
                         }
                         else if (PtInRectLocal(g_rcBtnSolo, mx, my) && g_client)
                         {
@@ -411,6 +540,72 @@ namespace Overlay
                         {
                             SendCurrentChat();
                         }
+                        else
+                        {
+                            std::lock_guard<std::mutex> lock(g_uiMutex);
+                            g_focus = FocusField::None;
+                        }
+                        g_panelDirty.store(true);
+                        return 0;
+                    }
+                }
+                else if (msg == WM_KEYDOWN || msg == WM_KEYUP)
+                {
+                    FocusField f;
+                    {
+                        std::lock_guard<std::mutex> lock(g_uiMutex);
+                        f = g_focus;
+                    }
+                    if (msg == WM_KEYDOWN && wParam == VK_ESCAPE)
+                    {
+                        if (f != FocusField::None)
+                        {
+                            std::lock_guard<std::mutex> lock(g_uiMutex);
+                            g_focus = FocusField::None;
+                        }
+                        else
+                        {
+                            g_visible.store(false);
+                        }
+                        g_panelDirty.store(true);
+                        return 0;
+                    }
+                    if (msg == WM_KEYDOWN && wParam == VK_TAB)
+                    {
+                        std::lock_guard<std::mutex> lock(g_uiMutex);
+                        switch (g_focus)
+                        {
+                        case FocusField::Server:   g_focus = FocusField::Slot; break;
+                        case FocusField::Slot:     g_focus = FocusField::Password; break;
+                        case FocusField::Password: g_focus = FocusField::Chat; break;
+                        default:                   g_focus = FocusField::Server; break;
+                        }
+                        g_panelDirty.store(true);
+                        return 0;
+                    }
+                    if (f != FocusField::None)
+                    {
+                        if (msg == WM_KEYDOWN && wParam == 'V' && (GetKeyState(VK_CONTROL) & 0x8000))
+                        {
+                            std::string pasted = ReadClipboardAscii(120);
+                            if (!pasted.empty())
+                            {
+                                std::lock_guard<std::mutex> lock(g_uiMutex);
+                                std::string* target = nullptr;
+                                if (g_focus == FocusField::Server) target = &g_editServer;
+                                else if (g_focus == FocusField::Slot) target = &g_editSlot;
+                                else if (g_focus == FocusField::Password) target = &g_editPassword;
+                                else if (g_focus == FocusField::Chat) target = &g_editChat;
+                                if (target)
+                                {
+                                    size_t space = target->size() < 120 ? (120 - target->size()) : 0;
+                                    target->append(pasted.substr(0, space));
+                                    g_panelDirty.store(true);
+                                }
+                            }
+                            return 0;
+                        }
+                        // Swallow key events while typing so Lily doesn't move or pause
                         return 0;
                     }
                 }
@@ -428,8 +623,12 @@ namespace Overlay
                         {
                             if (f == FocusField::Chat)
                                 SendCurrentChat();
+                            else
+                                TriggerConnectOrDisconnect();
                             return 0;
                         }
+                        if (ch == '\t' || ch == 27 || ch == 22) // Tab, Esc, Ctrl+V handled in WM_KEYDOWN
+                            return 0;
                         std::lock_guard<std::mutex> lock(g_uiMutex);
                         std::string* target = nullptr;
                         if (f == FocusField::Server) target = &g_editServer;
@@ -446,6 +645,7 @@ namespace Overlay
                             {
                                 target->push_back(ch);
                             }
+                            g_panelDirty.store(true);
                         }
                         return 0;
                     }
@@ -453,6 +653,51 @@ namespace Overlay
             }
 
             return CallWindowProcA(g_origWndProc, hwnd, msg, wParam, lParam);
+        }
+
+        void DrawTexturedQuad(ID3D11ShaderResourceView* srv, float px, float py, float pw, float ph, float screenW, float screenH)
+        {
+            float x0 = (px / screenW) * 2.0f - 1.0f;
+            float y0 = 1.0f - (py / screenH) * 2.0f;
+            float x1 = ((px + pw) / screenW) * 2.0f - 1.0f;
+            float y1 = 1.0f - ((py + ph) / screenH) * 2.0f;
+
+            QuadVertex verts[6] = {
+                { x0, y0, 0.0f, 0.0f }, { x1, y0, 1.0f, 0.0f }, { x0, y1, 0.0f, 1.0f },
+                { x1, y0, 1.0f, 0.0f }, { x1, y1, 1.0f, 1.0f }, { x0, y1, 0.0f, 1.0f },
+            };
+            D3D11_MAPPED_SUBRESOURCE mapped{};
+            if (SUCCEEDED(g_context->Map(g_vb, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+            {
+                std::memcpy(mapped.pData, verts, sizeof(verts));
+                g_context->Unmap(g_vb, 0);
+            }
+
+            UINT stride = sizeof(QuadVertex), offset = 0;
+            g_context->IASetInputLayout(g_layout);
+            g_context->IASetVertexBuffers(0, 1, &g_vb, &stride, &offset);
+            g_context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+            g_context->VSSetShader(g_vs, nullptr, 0);
+            g_context->PSSetShader(g_ps, nullptr, 0);
+            g_context->PSSetShaderResources(0, 1, &srv);
+            g_context->PSSetSamplers(0, 1, &g_sampler);
+            g_context->Draw(6, 0);
+        }
+
+        void UploadPixels(ID3D11Texture2D* tex, const uint32_t* pixels, int w, int h)
+        {
+            D3D11_MAPPED_SUBRESOURCE mapped{};
+            if (SUCCEEDED(g_context->Map(tex, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+            {
+                for (int row = 0; row < h; ++row)
+                {
+                    std::memcpy(
+                        static_cast<uint8_t*>(mapped.pData) + row * mapped.RowPitch,
+                        pixels + static_cast<size_t>(row) * w,
+                        static_cast<size_t>(w) * sizeof(uint32_t));
+                }
+                g_context->Unmap(tex, 0);
+            }
         }
 
         bool InitD3DResources(IDXGISwapChain* swapChain)
@@ -501,19 +746,24 @@ namespace Overlay
             bd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
             g_device->CreateBuffer(&bd, nullptr, &g_vb);
 
-            D3D11_TEXTURE2D_DESC td{};
-            td.Width = kPanelW;
-            td.Height = kPanelH;
-            td.MipLevels = 1;
-            td.ArraySize = 1;
-            td.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-            td.SampleDesc.Count = 1;
-            td.Usage = D3D11_USAGE_DYNAMIC;
-            td.BindFlags = D3D11_BIND_SHADER_RESOURCE;
-            td.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
-            g_device->CreateTexture2D(&td, nullptr, &g_tex);
-            if (g_tex)
-                g_device->CreateShaderResourceView(g_tex, nullptr, &g_srv);
+            auto createDynamicTex = [](int w, int h, ID3D11Texture2D** outTex, ID3D11ShaderResourceView** outSrv) {
+                D3D11_TEXTURE2D_DESC td{};
+                td.Width = w;
+                td.Height = h;
+                td.MipLevels = 1;
+                td.ArraySize = 1;
+                td.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+                td.SampleDesc.Count = 1;
+                td.Usage = D3D11_USAGE_DYNAMIC;
+                td.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+                td.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+                g_device->CreateTexture2D(&td, nullptr, outTex);
+                if (*outTex)
+                    g_device->CreateShaderResourceView(*outTex, nullptr, outSrv);
+            };
+
+            createDynamicTex(kPanelW, kPanelH, &g_tex, &g_srv);
+            createDynamicTex(kToastW, kToastH, &g_toastTex, &g_toastSrv);
 
             D3D11_SAMPLER_DESC sd{};
             sd.Filter = D3D11_FILTER_MIN_MAG_MIP_POINT;
@@ -540,74 +790,70 @@ namespace Overlay
             dsd.DepthEnable = FALSE;
             g_device->CreateDepthStencilState(&dsd, &g_depth);
 
+            g_panelDirty.store(true);
             return true;
         }
 
         HRESULT STDMETHODCALLTYPE HookedPresent(IDXGISwapChain* swapChain, UINT syncInterval, UINT flags)
         {
-            if (InitD3DResources(swapChain) && g_visible.load() && g_tex && g_vb && g_vs && g_ps)
+            if (InitD3DResources(swapChain) && g_client && g_vb && g_vs && g_ps)
             {
-                ID3D11Texture2D* backBuf = nullptr;
-                if (SUCCEEDED(swapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), reinterpret_cast<void**>(&backBuf))) && backBuf)
+                bool showPanel = g_visible.load();
+                auto activeToasts = g_client->GetActiveToasts(5);
+                bool showToasts = !activeToasts.empty();
+
+                if (showPanel || showToasts)
                 {
-                    D3D11_TEXTURE2D_DESC bbDesc{};
-                    backBuf->GetDesc(&bbDesc);
-                    ID3D11RenderTargetView* rtv = nullptr;
-                    if (SUCCEEDED(g_device->CreateRenderTargetView(backBuf, nullptr, &rtv)) && rtv)
+                    ID3D11Texture2D* backBuf = nullptr;
+                    if (SUCCEEDED(swapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), reinterpret_cast<void**>(&backBuf))) && backBuf)
                     {
-                        RenderOverlayToDib();
-
-                        D3D11_MAPPED_SUBRESOURCE mapped{};
-                        if (SUCCEEDED(g_context->Map(g_tex, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
+                        D3D11_TEXTURE2D_DESC bbDesc{};
+                        backBuf->GetDesc(&bbDesc);
+                        ID3D11RenderTargetView* rtv = nullptr;
+                        if (SUCCEEDED(g_device->CreateRenderTargetView(backBuf, nullptr, &rtv)) && rtv)
                         {
-                            for (int row = 0; row < kPanelH; ++row)
+                            float W = static_cast<float>(bbDesc.Width);
+                            float H = static_cast<float>(bbDesc.Height);
+
+                            D3D11_VIEWPORT vp{ 0.0f, 0.0f, W, H, 0.0f, 1.0f };
+                            g_context->RSSetViewports(1, &vp);
+                            g_context->OMSetRenderTargets(1, &rtv, nullptr);
+                            float blendFactor[4] = { 0, 0, 0, 0 };
+                            g_context->OMSetBlendState(g_blend, blendFactor, 0xFFFFFFFF);
+                            g_context->OMSetDepthStencilState(g_depth, 0);
+                            g_context->RSSetState(g_raster);
+
+                            if (showPanel && g_tex && g_srv)
                             {
-                                std::memcpy(
-                                    static_cast<uint8_t*>(mapped.pData) + row * mapped.RowPitch,
-                                    g_dibPixels + row * kPanelW,
-                                    kPanelW * sizeof(uint32_t));
+                                uint64_t rev = g_client->GetUiRevision();
+                                if (g_panelDirty.exchange(false) || rev != g_lastClientRev)
+                                {
+                                    g_lastClientRev = rev;
+                                    RenderOverlayToDib();
+                                    UploadPixels(g_tex, g_dibPixels, kPanelW, kPanelH);
+                                }
+                                DrawTexturedQuad(g_srv, static_cast<float>(kPanelX), static_cast<float>(kPanelY),
+                                    static_cast<float>(kPanelW), static_cast<float>(kPanelH), W, H);
                             }
-                            g_context->Unmap(g_tex, 0);
+
+                            if (showToasts && g_toastTex && g_toastSrv)
+                            {
+                                double now = SteadyNowSeconds();
+                                if (now - g_lastToastPaintSec >= 0.05) // ~20 Hz smooth fade without 144 Hz CPU overhead
+                                {
+                                    g_lastToastPaintSec = now;
+                                    RenderToastsToDib(activeToasts);
+                                    UploadPixels(g_toastTex, g_toastPixels, kToastW, kToastH);
+                                }
+                                float tx = std::max<float>(12.0f, W - static_cast<float>(kToastW + kToastMarginRight));
+                                float ty = static_cast<float>(kToastMarginTop);
+                                DrawTexturedQuad(g_toastSrv, tx, ty, static_cast<float>(kToastW), static_cast<float>(kToastH), W, H);
+                            }
+
+                            rtv->Release();
                         }
-
-                        float W = static_cast<float>(bbDesc.Width);
-                        float H = static_cast<float>(bbDesc.Height);
-                        float x0 = (kPanelX / W) * 2.0f - 1.0f;
-                        float y0 = 1.0f - (kPanelY / H) * 2.0f;
-                        float x1 = ((kPanelX + kPanelW) / W) * 2.0f - 1.0f;
-                        float y1 = 1.0f - ((kPanelY + kPanelH) / H) * 2.0f;
-
-                        QuadVertex verts[6] = {
-                            { x0, y0, 0.0f, 0.0f }, { x1, y0, 1.0f, 0.0f }, { x0, y1, 0.0f, 1.0f },
-                            { x1, y0, 1.0f, 0.0f }, { x1, y1, 1.0f, 1.0f }, { x0, y1, 0.0f, 1.0f },
-                        };
-                        if (SUCCEEDED(g_context->Map(g_vb, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
-                        {
-                            std::memcpy(mapped.pData, verts, sizeof(verts));
-                            g_context->Unmap(g_vb, 0);
-                        }
-
-                        D3D11_VIEWPORT vp{ 0.0f, 0.0f, W, H, 0.0f, 1.0f };
-                        g_context->RSSetViewports(1, &vp);
-                        g_context->OMSetRenderTargets(1, &rtv, nullptr);
-                        float blendFactor[4] = { 0, 0, 0, 0 };
-                        g_context->OMSetBlendState(g_blend, blendFactor, 0xFFFFFFFF);
-                        g_context->OMSetDepthStencilState(g_depth, 0);
-                        g_context->RSSetState(g_raster);
-
-                        UINT stride = sizeof(QuadVertex), offset = 0;
-                        g_context->IASetInputLayout(g_layout);
-                        g_context->IASetVertexBuffers(0, 1, &g_vb, &stride, &offset);
-                        g_context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-                        g_context->VSSetShader(g_vs, nullptr, 0);
-                        g_context->PSSetShader(g_ps, nullptr, 0);
-                        g_context->PSSetShaderResources(0, 1, &g_srv);
-                        g_context->PSSetSamplers(0, 1, &g_sampler);
-                        g_context->Draw(6, 0);
-
-                        rtv->Release();
+                        backBuf->Release();
                     }
-                    backBuf->Release();
                 }
             }
             return g_origPresent(swapChain, syncInterval, flags);
@@ -676,6 +922,7 @@ namespace Overlay
             g_editSlot = g_client->slotName;
             g_editPassword = g_client->password;
         }
+        g_panelDirty.store(true);
         HookDX11Present();
     }
 
@@ -697,10 +944,41 @@ namespace Overlay
             DetourTransactionCommit();
             g_origPresent = nullptr;
         }
+
+        auto safeRelease = [](auto*& ptr) {
+            if (ptr) { ptr->Release(); ptr = nullptr; }
+        };
+        safeRelease(g_toastSrv);
+        safeRelease(g_toastTex);
+        safeRelease(g_srv);
+        safeRelease(g_tex);
+        safeRelease(g_vb);
+        safeRelease(g_layout);
+        safeRelease(g_ps);
+        safeRelease(g_vs);
+        safeRelease(g_sampler);
+        safeRelease(g_blend);
+        safeRelease(g_raster);
+        safeRelease(g_depth);
+        safeRelease(g_context);
+        safeRelease(g_device);
+
+        if (g_dib) { DeleteObject(g_dib); g_dib = nullptr; }
+        if (g_memDC) { DeleteDC(g_memDC); g_memDC = nullptr; }
+        if (g_toastDib) { DeleteObject(g_toastDib); g_toastDib = nullptr; }
+        if (g_toastDC) { DeleteDC(g_toastDC); g_toastDC = nullptr; }
+        if (g_fontTitle) { DeleteObject(g_fontTitle); g_fontTitle = nullptr; }
+        if (g_fontBody) { DeleteObject(g_fontBody); g_fontBody = nullptr; }
+        if (g_fontSmall) { DeleteObject(g_fontSmall); g_fontSmall = nullptr; }
+        if (g_fontToastTitle) { DeleteObject(g_fontToastTitle); g_fontToastTitle = nullptr; }
     }
 
     bool IsVisible() { return g_visible.load(); }
-    void SetVisible(bool visible) { g_visible.store(visible); }
+    void SetVisible(bool visible)
+    {
+        g_visible.store(visible);
+        g_panelDirty.store(true);
+    }
 
     void RecordTransition(const std::string& fromRoom, const std::string& toRoom)
     {
@@ -708,13 +986,18 @@ namespace Overlay
         g_transitions.push_back(fromRoom + " -> " + toRoom);
         while (g_transitions.size() > 16)
             g_transitions.pop_front();
+        g_panelDirty.store(true);
     }
 
     void UpdateRoomProgress(const std::string& roomName, size_t clearedInRoom, size_t totalInRoom)
     {
         std::lock_guard<std::mutex> lock(g_uiMutex);
-        g_currentRoom = roomName;
-        g_roomCleared = clearedInRoom;
-        g_roomTotal = totalInRoom;
+        if (g_currentRoom != roomName || g_roomCleared != clearedInRoom || g_roomTotal != totalInRoom)
+        {
+            g_currentRoom = roomName;
+            g_roomCleared = clearedInRoom;
+            g_roomTotal = totalInRoom;
+            g_panelDirty.store(true);
+        }
     }
 }

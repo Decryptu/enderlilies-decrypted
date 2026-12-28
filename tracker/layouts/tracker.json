@@ -46,7 +46,14 @@
       "content": [
         {
           "type": "layout",
+          "dock": "left",
           "key": "item_grid"
+        },
+        {
+          "type": "map",
+          "maps": [
+            "landsend"
+          ]
         }
       ]
     }

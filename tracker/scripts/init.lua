@@ -1,4 +1,5 @@
 Tracker:AddItems("items/items.json")
+Tracker:AddMaps("maps/maps.json")
 Tracker:AddLayouts("layouts/tracker.json")
 Tracker:AddLocations("locations/areas.json")
 

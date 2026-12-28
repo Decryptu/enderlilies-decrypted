@@ -1,0 +1,3140 @@
+{
+  "game": "Ender Lilies",
+  "projection": {
+    "width": 2200,
+    "height": 1320,
+    "scale": 1.5723
+  },
+  "areas": {
+    "catacombs": {
+      "id": "catacombs",
+      "name": "Catacombs",
+      "x": 1080.2,
+      "y": 417.1,
+      "w": 464.8,
+      "h": 168.9,
+      "cx": 1312.6,
+      "cy": 501.6,
+      "room_count": 23,
+      "check_count": 43
+    },
+    "cliffside_hamlet": {
+      "id": "cliffside_hamlet",
+      "name": "Cliffside Hamlet",
+      "x": 719.3,
+      "y": 332.9,
+      "w": 690.9,
+      "h": 153.0,
+      "cx": 1064.8,
+      "cy": 409.4,
+      "room_count": 18,
+      "check_count": 44
+    },
+    "hinterlands": {
+      "id": "hinterlands",
+      "name": "Hinterlands",
+      "x": 1961.8,
+      "y": 461.5,
+      "w": 91.8,
+      "h": 102.4,
+      "cx": 2007.7,
+      "cy": 512.7,
+      "room_count": 3,
+      "check_count": 4
+    },
+    "ruined_castle": {
+      "id": "ruined_castle",
+      "name": "Ruined Castle",
+      "x": 1354.2,
+      "y": 171.4,
+      "w": 262.6,
+      "h": 224.8,
+      "cx": 1485.5,
+      "cy": 283.8,
+      "room_count": 21,
+      "check_count": 52
+    },
+    "stockade": {
+      "id": "stockade",
+      "name": "Stockade",
+      "x": 1236.5,
+      "y": 549.5,
+      "w": 756.7,
+      "h": 233.0,
+      "cx": 1614.8,
+      "cy": 666.0,
+      "room_count": 28,
+      "check_count": 41
+    },
+    "the_abyss": {
+      "id": "the_abyss",
+      "name": "The Abyss",
+      "x": 1214.9,
+      "y": 1093.9,
+      "w": 258.8,
+      "h": 150.0,
+      "cx": 1344.3,
+      "cy": 1168.9,
+      "room_count": 5,
+      "check_count": 11
+    },
+    "twin_spires": {
+      "id": "twin_spires",
+      "name": "Twin Spires",
+      "x": 1620.7,
+      "y": 115.4,
+      "w": 337.6,
+      "h": 314.5,
+      "cx": 1789.5,
+      "cy": 272.6,
+      "room_count": 21,
+      "check_count": 43
+    },
+    "verboten_domain": {
+      "id": "verboten_domain",
+      "name": "Verboten Domain",
+      "x": 1041.2,
+      "y": 756.3,
+      "w": 436.3,
+      "h": 329.7,
+      "cx": 1259.4,
+      "cy": 921.1,
+      "room_count": 18,
+      "check_count": 37
+    },
+    "white_parish": {
+      "id": "white_parish",
+      "name": "White Parish",
+      "x": 142.5,
+      "y": 425.5,
+      "w": 546.5,
+      "h": 154.4,
+      "cx": 415.8,
+      "cy": 502.7,
+      "room_count": 14,
+      "check_count": 20
+    },
+    "witchs_thicket": {
+      "id": "witchs_thicket",
+      "name": "Witch's Thicket",
+      "x": 719.0,
+      "y": 511.0,
+      "w": 554.2,
+      "h": 252.7,
+      "cx": 996.1,
+      "cy": 637.4,
+      "room_count": 17,
+      "check_count": 38
+    }
+  },
+  "rooms": {
+    "Abyss_01": {
+      "id": "Abyss_01",
+      "label": "The Abyss 01",
+      "area": "the_abyss",
+      "area_name": "The Abyss",
+      "x": 1229.1,
+      "y": 1120.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434725,
+        7434726
+      ]
+    },
+    "Abyss_02": {
+      "id": "Abyss_02",
+      "label": "The Abyss 02",
+      "area": "the_abyss",
+      "area_name": "The Abyss",
+      "x": 1236.0,
+      "y": 1171.7,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434727,
+        7434728,
+        7434729,
+        7434730
+      ]
+    },
+    "Abyss_03": {
+      "id": "Abyss_03",
+      "label": "The Abyss 03",
+      "area": "the_abyss",
+      "area_name": "The Abyss",
+      "x": 1236.0,
+      "y": 1236.0,
+      "w": 20.4,
+      "h": 15.7,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": []
+    },
+    "Abyss_04": {
+      "id": "Abyss_04",
+      "label": "The Abyss 04",
+      "area": "the_abyss",
+      "area_name": "The Abyss",
+      "x": 1458.8,
+      "y": 1104.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434731,
+        7434732
+      ]
+    },
+    "Abyss_05": {
+      "id": "Abyss_05",
+      "label": "The Abyss 05",
+      "area": "the_abyss",
+      "area_name": "The Abyss",
+      "x": 1459.6,
+      "y": 1171.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7434733,
+        7434734,
+        7434735
+      ]
+    },
+    "Castle_01": {
+      "id": "Castle_01",
+      "label": "Ruined Castle 01",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1371.5,
+      "y": 363.1,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434736,
+        7434737,
+        7434738,
+        7434739,
+        7434740
+      ]
+    },
+    "Castle_02": {
+      "id": "Castle_02",
+      "label": "Ruined Castle 02",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1468.1,
+      "y": 363.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434741,
+        7434742
+      ]
+    },
+    "Castle_03": {
+      "id": "Castle_03",
+      "label": "Ruined Castle 03",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1500.2,
+      "y": 303.3,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434743,
+        7434744
+      ]
+    },
+    "Castle_04": {
+      "id": "Castle_04",
+      "label": "Ruined Castle 04",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1482.5,
+      "y": 386.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434745
+      ]
+    },
+    "Castle_05": {
+      "id": "Castle_05",
+      "label": "Ruined Castle 05",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1489.3,
+      "y": 328.6,
+      "w": 20.4,
+      "h": 15.7,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": []
+    },
+    "Castle_06": {
+      "id": "Castle_06",
+      "label": "Ruined Castle 06",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1559.1,
+      "y": 330.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434746,
+        7434747
+      ]
+    },
+    "Castle_07": {
+      "id": "Castle_07",
+      "label": "Ruined Castle 07",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1602.7,
+      "y": 337.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434748
+      ]
+    },
+    "Castle_08": {
+      "id": "Castle_08",
+      "label": "Ruined Castle 08",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1429.7,
+      "y": 317.1,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434749,
+        7434750,
+        7434751,
+        7434752,
+        7434753
+      ]
+    },
+    "Castle_09": {
+      "id": "Castle_09",
+      "label": "Ruined Castle 09",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1433.5,
+      "y": 273.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434754
+      ]
+    },
+    "Castle_10": {
+      "id": "Castle_10",
+      "label": "Ruined Castle 10",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1385.4,
+      "y": 273.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434755,
+        7434756
+      ]
+    },
+    "Castle_11": {
+      "id": "Castle_11",
+      "label": "Ruined Castle 11",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1499.0,
+      "y": 275.2,
+      "w": 20.4,
+      "h": 15.7,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": []
+    },
+    "Castle_12": {
+      "id": "Castle_12",
+      "label": "Ruined Castle 12",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1559.1,
+      "y": 284.1,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434757,
+        7434758,
+        7434759,
+        7434760
+      ]
+    },
+    "Castle_13": {
+      "id": "Castle_13",
+      "label": "Ruined Castle 13",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1503.1,
+      "y": 239.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434761
+      ]
+    },
+    "Castle_14": {
+      "id": "Castle_14",
+      "label": "Ruined Castle 14",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1564.0,
+      "y": 228.3,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434762,
+        7434763,
+        7434764
+      ]
+    },
+    "Castle_15": {
+      "id": "Castle_15",
+      "label": "Ruined Castle 15",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1548.4,
+      "y": 185.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434765,
+        7434766
+      ]
+    },
+    "Castle_16": {
+      "id": "Castle_16",
+      "label": "Ruined Castle 16",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1474.1,
+      "y": 183.2,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434767,
+        7434768,
+        7434769,
+        7434770,
+        7434771,
+        7434772,
+        7434773,
+        7434774,
+        7434775,
+        7434776,
+        7434777
+      ]
+    },
+    "Castle_17": {
+      "id": "Castle_17",
+      "label": "Ruined Castle 17",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1433.5,
+      "y": 239.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434778
+      ]
+    },
+    "Castle_18": {
+      "id": "Castle_18",
+      "label": "Ruined Castle 18",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1433.5,
+      "y": 212.3,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434779,
+        7434780,
+        7434781,
+        7434782
+      ]
+    },
+    "Castle_19": {
+      "id": "Castle_19",
+      "label": "Ruined Castle 19",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1481.8,
+      "y": 207.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434783
+      ]
+    },
+    "Castle_20": {
+      "id": "Castle_20",
+      "label": "Ruined Castle 20",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1521.5,
+      "y": 209.1,
+      "w": 34.6,
+      "h": 25.2,
+      "respite": false,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434784
+      ]
+    },
+    "Castle_21": {
+      "id": "Castle_21",
+      "label": "Ruined Castle 21",
+      "area": "ruined_castle",
+      "area_name": "Ruined Castle",
+      "x": 1596.5,
+      "y": 291.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7434785,
+        7434786,
+        7434787
+      ]
+    },
+    "Cave_01": {
+      "id": "Cave_01",
+      "label": "Catacombs 01",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1094.3,
+      "y": 452.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434788,
+        7434789
+      ]
+    },
+    "Cave_02": {
+      "id": "Cave_02",
+      "label": "Catacombs 02",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1115.9,
+      "y": 476.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434790,
+        7434791
+      ]
+    },
+    "Cave_03": {
+      "id": "Cave_03",
+      "label": "Catacombs 03",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1207.7,
+      "y": 553.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434792,
+        7434793
+      ]
+    },
+    "Cave_04": {
+      "id": "Cave_04",
+      "label": "Catacombs 04",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1220.8,
+      "y": 448.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434794
+      ]
+    },
+    "Cave_05": {
+      "id": "Cave_05",
+      "label": "Catacombs 05",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1211.5,
+      "y": 476.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434795
+      ]
+    },
+    "Cave_06": {
+      "id": "Cave_06",
+      "label": "Catacombs 06",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1209.7,
+      "y": 516.2,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434796,
+        7434797,
+        7434798
+      ]
+    },
+    "Cave_07": {
+      "id": "Cave_07",
+      "label": "Catacombs 07",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1115.9,
+      "y": 553.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434799,
+        7434800
+      ]
+    },
+    "Cave_08": {
+      "id": "Cave_08",
+      "label": "Catacombs 08",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1288.8,
+      "y": 553.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434801
+      ]
+    },
+    "Cave_09": {
+      "id": "Cave_09",
+      "label": "Catacombs 09",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1296.5,
+      "y": 513.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434802,
+        7434803
+      ]
+    },
+    "Cave_10": {
+      "id": "Cave_10",
+      "label": "Catacombs 10",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1296.5,
+      "y": 476.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434804,
+        7434805
+      ]
+    },
+    "Cave_11": {
+      "id": "Cave_11",
+      "label": "Catacombs 11",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1428.1,
+      "y": 553.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434806,
+        7434807,
+        7434808
+      ]
+    },
+    "Cave_12": {
+      "id": "Cave_12",
+      "label": "Catacombs 12",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1161.8,
+      "y": 446.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7434809
+      ]
+    },
+    "Cave_13": {
+      "id": "Cave_13",
+      "label": "Catacombs 13",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1443.5,
+      "y": 476.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434810,
+        7434811,
+        7434812
+      ]
+    },
+    "Cave_14": {
+      "id": "Cave_14",
+      "label": "Catacombs 14",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1443.5,
+      "y": 440.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434813
+      ]
+    },
+    "Cave_15": {
+      "id": "Cave_15",
+      "label": "Catacombs 15",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1364.6,
+      "y": 448.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434814,
+        7434815,
+        7434816
+      ]
+    },
+    "Cave_16": {
+      "id": "Cave_16",
+      "label": "Catacombs 16",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1294.5,
+      "y": 448.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434817,
+        7434818
+      ]
+    },
+    "Cave_17": {
+      "id": "Cave_17",
+      "label": "Catacombs 17",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1278.9,
+      "y": 575.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434819
+      ]
+    },
+    "Cave_18": {
+      "id": "Cave_18",
+      "label": "Catacombs 18",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1499.4,
+      "y": 552.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434820
+      ]
+    },
+    "Cave_19": {
+      "id": "Cave_19",
+      "label": "Catacombs 19",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1494.8,
+      "y": 513.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434821,
+        7434822,
+        7434823
+      ]
+    },
+    "Cave_20": {
+      "id": "Cave_20",
+      "label": "Catacombs 20",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1516.2,
+      "y": 467.9,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434824,
+        7434825,
+        7434826
+      ]
+    },
+    "Cave_21": {
+      "id": "Cave_21",
+      "label": "Catacombs 21",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1375.3,
+      "y": 513.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434827
+      ]
+    },
+    "Cave_22": {
+      "id": "Cave_22",
+      "label": "Catacombs 22",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1530.8,
+      "y": 427.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434828
+      ]
+    },
+    "Cave_23": {
+      "id": "Cave_23",
+      "label": "Catacombs 23",
+      "area": "catacombs",
+      "area_name": "Catacombs",
+      "x": 1367.0,
+      "y": 476.7,
+      "w": 34.6,
+      "h": 25.2,
+      "respite": false,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434829,
+        7434830
+      ]
+    },
+    "Church_01": {
+      "id": "Church_01",
+      "label": "White Parish 01",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 227.4,
+      "y": 495.1,
+      "w": 20.4,
+      "h": 15.7,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": []
+    },
+    "Church_02": {
+      "id": "Church_02",
+      "label": "White Parish 02",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 237.8,
+      "y": 521.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434831,
+        7434832
+      ]
+    },
+    "Church_03": {
+      "id": "Church_03",
+      "label": "White Parish 03",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 413.1,
+      "y": 492.5,
+      "w": 34.6,
+      "h": 25.2,
+      "respite": true,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434833
+      ]
+    },
+    "Church_04": {
+      "id": "Church_04",
+      "label": "White Parish 04",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 475.0,
+      "y": 493.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434834
+      ]
+    },
+    "Church_05": {
+      "id": "Church_05",
+      "label": "White Parish 05",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 351.1,
+      "y": 492.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434835
+      ]
+    },
+    "Church_06": {
+      "id": "Church_06",
+      "label": "White Parish 06",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 543.2,
+      "y": 493.1,
+      "w": 20.4,
+      "h": 15.7,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": []
+    },
+    "Church_07": {
+      "id": "Church_07",
+      "label": "White Parish 07",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 611.3,
+      "y": 493.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434836,
+        7434837
+      ]
+    },
+    "Church_08": {
+      "id": "Church_08",
+      "label": "White Parish 08",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 674.9,
+      "y": 492.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434838,
+        7434839
+      ]
+    },
+    "Church_09": {
+      "id": "Church_09",
+      "label": "White Parish 09",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 287.6,
+      "y": 458.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434840,
+        7434841,
+        7434842
+      ]
+    },
+    "Church_10": {
+      "id": "Church_10",
+      "label": "White Parish 10",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 284.4,
+      "y": 523.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434843,
+        7434844
+      ]
+    },
+    "Church_11": {
+      "id": "Church_11",
+      "label": "White Parish 11",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 337.3,
+      "y": 521.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434845,
+        7434846
+      ]
+    },
+    "Church_12": {
+      "id": "Church_12",
+      "label": "White Parish 12",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 156.6,
+      "y": 506.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434847
+      ]
+    },
+    "Church_13": {
+      "id": "Church_13",
+      "label": "White Parish 13",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 158.2,
+      "y": 569.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434848
+      ]
+    },
+    "Church_14": {
+      "id": "Church_14",
+      "label": "White Parish 14",
+      "area": "white_parish",
+      "area_name": "White Parish",
+      "x": 287.6,
+      "y": 435.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434849,
+        7434850
+      ]
+    },
+    "Forest_01": {
+      "id": "Forest_01",
+      "label": "Witch's Thicket 01",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 729.3,
+      "y": 518.9,
+      "w": 20.4,
+      "h": 15.7,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": []
+    },
+    "Forest_02": {
+      "id": "Forest_02",
+      "label": "Witch's Thicket 02",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 783.7,
+      "y": 545.3,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434851
+      ]
+    },
+    "Forest_03": {
+      "id": "Forest_03",
+      "label": "Witch's Thicket 03",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 864.8,
+      "y": 564.3,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434852,
+        7434853
+      ]
+    },
+    "Forest_04": {
+      "id": "Forest_04",
+      "label": "Witch's Thicket 04",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 877.8,
+      "y": 537.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434854,
+        7434855,
+        7434856
+      ]
+    },
+    "Forest_05": {
+      "id": "Forest_05",
+      "label": "Witch's Thicket 05",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 939.8,
+      "y": 573.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434857
+      ]
+    },
+    "Forest_06": {
+      "id": "Forest_06",
+      "label": "Witch's Thicket 06",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 989.0,
+      "y": 541.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434858,
+        7434859,
+        7434860
+      ]
+    },
+    "Forest_07": {
+      "id": "Forest_07",
+      "label": "Witch's Thicket 07",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 1027.0,
+      "y": 592.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434861,
+        7434862,
+        7434863
+      ]
+    },
+    "Forest_08": {
+      "id": "Forest_08",
+      "label": "Witch's Thicket 08",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 1041.5,
+      "y": 640.9,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434864,
+        7434865,
+        7434866
+      ]
+    },
+    "Forest_09": {
+      "id": "Forest_09",
+      "label": "Witch's Thicket 09",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 1094.3,
+      "y": 703.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434867,
+        7434868,
+        7434869
+      ]
+    },
+    "Forest_10": {
+      "id": "Forest_10",
+      "label": "Witch's Thicket 10",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 1120.8,
+      "y": 642.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434870
+      ]
+    },
+    "Forest_11": {
+      "id": "Forest_11",
+      "label": "Witch's Thicket 11",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 1143.1,
+      "y": 709.8,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434871,
+        7434872,
+        7434873,
+        7434874,
+        7434875,
+        7434876
+      ]
+    },
+    "Forest_12": {
+      "id": "Forest_12",
+      "label": "Witch's Thicket 12",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 1205.3,
+      "y": 640.9,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434877,
+        7434878
+      ]
+    },
+    "Forest_13": {
+      "id": "Forest_13",
+      "label": "Witch's Thicket 13",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 1206.1,
+      "y": 683.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434879
+      ]
+    },
+    "Forest_14": {
+      "id": "Forest_14",
+      "label": "Witch's Thicket 14",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 1205.0,
+      "y": 722.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434880
+      ]
+    },
+    "Forest_15": {
+      "id": "Forest_15",
+      "label": "Witch's Thicket 15",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 1201.1,
+      "y": 751.1,
+      "w": 34.6,
+      "h": 25.2,
+      "respite": false,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434881
+      ]
+    },
+    "Forest_16": {
+      "id": "Forest_16",
+      "label": "Witch's Thicket 16",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 1247.5,
+      "y": 683.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7434882,
+        7434883,
+        7434884
+      ]
+    },
+    "Forest_17": {
+      "id": "Forest_17",
+      "label": "Witch's Thicket 17",
+      "area": "witchs_thicket",
+      "area_name": "Witch's Thicket",
+      "x": 1256.0,
+      "y": 639.3,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434885,
+        7434886,
+        7434887,
+        7434888
+      ]
+    },
+    "Fort_01": {
+      "id": "Fort_01",
+      "label": "Twin Spires 01",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1654.9,
+      "y": 382.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434889,
+        7434890
+      ]
+    },
+    "Fort_02": {
+      "id": "Fort_02",
+      "label": "Twin Spires 02",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1634.9,
+      "y": 419.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434891,
+        7434892
+      ]
+    },
+    "Fort_03": {
+      "id": "Fort_03",
+      "label": "Twin Spires 03",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1737.4,
+      "y": 409.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434893
+      ]
+    },
+    "Fort_04": {
+      "id": "Fort_04",
+      "label": "Twin Spires 04",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1784.9,
+      "y": 400.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434894
+      ]
+    },
+    "Fort_05": {
+      "id": "Fort_05",
+      "label": "Twin Spires 05",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1777.3,
+      "y": 337.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434895,
+        7434896,
+        7434897
+      ]
+    },
+    "Fort_06": {
+      "id": "Fort_06",
+      "label": "Twin Spires 06",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1838.5,
+      "y": 337.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434898
+      ]
+    },
+    "Fort_07": {
+      "id": "Fort_07",
+      "label": "Twin Spires 07",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1898.3,
+      "y": 337.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434899
+      ]
+    },
+    "Fort_08": {
+      "id": "Fort_08",
+      "label": "Twin Spires 08",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1944.2,
+      "y": 337.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434900
+      ]
+    },
+    "Fort_09": {
+      "id": "Fort_09",
+      "label": "Twin Spires 09",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1898.3,
+      "y": 394.3,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434901,
+        7434902,
+        7434903,
+        7434904
+      ]
+    },
+    "Fort_10": {
+      "id": "Fort_10",
+      "label": "Twin Spires 10",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1838.5,
+      "y": 408.2,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434905,
+        7434906
+      ]
+    },
+    "Fort_11": {
+      "id": "Fort_11",
+      "label": "Twin Spires 11",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1904.4,
+      "y": 293.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434907,
+        7434908
+      ]
+    },
+    "Fort_12": {
+      "id": "Fort_12",
+      "label": "Twin Spires 12",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1843.9,
+      "y": 284.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434909,
+        7434910
+      ]
+    },
+    "Fort_13": {
+      "id": "Fort_13",
+      "label": "Twin Spires 13",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1895.1,
+      "y": 239.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434911,
+        7434912
+      ]
+    },
+    "Fort_14": {
+      "id": "Fort_14",
+      "label": "Twin Spires 14",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1836.9,
+      "y": 247.5,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": true,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7434913,
+        7434914,
+        7434915,
+        7434916,
+        7434917
+      ]
+    },
+    "Fort_15": {
+      "id": "Fort_15",
+      "label": "Twin Spires 15",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1768.1,
+      "y": 261.2,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434918,
+        7434919,
+        7434920,
+        7434921
+      ]
+    },
+    "Fort_16": {
+      "id": "Fort_16",
+      "label": "Twin Spires 16",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1803.3,
+      "y": 271.9,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434922
+      ]
+    },
+    "Fort_17": {
+      "id": "Fort_17",
+      "label": "Twin Spires 17",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1772.6,
+      "y": 197.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434923
+      ]
+    },
+    "Fort_18": {
+      "id": "Fort_18",
+      "label": "Twin Spires 18",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1830.2,
+      "y": 185.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434924,
+        7434925
+      ]
+    },
+    "Fort_19": {
+      "id": "Fort_19",
+      "label": "Twin Spires 19",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1893.7,
+      "y": 185.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434926,
+        7434927,
+        7434928
+      ]
+    },
+    "Fort_20": {
+      "id": "Fort_20",
+      "label": "Twin Spires 20",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1887.6,
+      "y": 156.8,
+      "w": 20.4,
+      "h": 15.7,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": []
+    },
+    "Fort_21": {
+      "id": "Fort_21",
+      "label": "Twin Spires 21",
+      "area": "twin_spires",
+      "area_name": "Twin Spires",
+      "x": 1881.4,
+      "y": 128.0,
+      "w": 34.6,
+      "h": 25.2,
+      "respite": false,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434929,
+        7434930,
+        7434931
+      ]
+    },
+    "Oubliette_01": {
+      "id": "Oubliette_01",
+      "label": "Stockade 01",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1250.6,
+      "y": 605.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434932,
+        7434933
+      ]
+    },
+    "Oubliette_02": {
+      "id": "Oubliette_02",
+      "label": "Stockade 02",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1381.8,
+      "y": 616.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434934
+      ]
+    },
+    "Oubliette_03": {
+      "id": "Oubliette_03",
+      "label": "Stockade 03",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1510.8,
+      "y": 651.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434935,
+        7434936,
+        7434937
+      ]
+    },
+    "Oubliette_04": {
+      "id": "Oubliette_04",
+      "label": "Stockade 04",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1434.3,
+      "y": 644.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434938,
+        7434939
+      ]
+    },
+    "Oubliette_05": {
+      "id": "Oubliette_05",
+      "label": "Stockade 05",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1491.7,
+      "y": 602.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434943,
+        7434944,
+        7434945
+      ]
+    },
+    "Oubliette_05_1": {
+      "id": "Oubliette_05_1",
+      "label": "Stockade 05_1",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1455.8,
+      "y": 582.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434940
+      ]
+    },
+    "Oubliette_05_2": {
+      "id": "Oubliette_05_2",
+      "label": "Stockade 05_2",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1481.8,
+      "y": 581.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434941
+      ]
+    },
+    "Oubliette_05_3": {
+      "id": "Oubliette_05_3",
+      "label": "Stockade 05_3",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1478.0,
+      "y": 620.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434942
+      ]
+    },
+    "Oubliette_06": {
+      "id": "Oubliette_06",
+      "label": "Stockade 06",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1568.2,
+      "y": 611.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434950,
+        7434951,
+        7434952
+      ]
+    },
+    "Oubliette_06_1": {
+      "id": "Oubliette_06_1",
+      "label": "Stockade 06_1",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1684.0,
+      "y": 590.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434946
+      ]
+    },
+    "Oubliette_06_2": {
+      "id": "Oubliette_06_2",
+      "label": "Stockade 06_2",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1660.8,
+      "y": 631.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434947
+      ]
+    },
+    "Oubliette_06_3": {
+      "id": "Oubliette_06_3",
+      "label": "Stockade 06_3",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1605.8,
+      "y": 576.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434948
+      ]
+    },
+    "Oubliette_06_4": {
+      "id": "Oubliette_06_4",
+      "label": "Stockade 06_4",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1657.9,
+      "y": 559.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7434949
+      ]
+    },
+    "Oubliette_07": {
+      "id": "Oubliette_07",
+      "label": "Stockade 07",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1648.4,
+      "y": 607.4,
+      "w": 20.4,
+      "h": 15.7,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": []
+    },
+    "Oubliette_07_1": {
+      "id": "Oubliette_07_1",
+      "label": "Stockade 07_1",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1445.7,
+      "y": 620.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434953
+      ]
+    },
+    "Oubliette_07_2": {
+      "id": "Oubliette_07_2",
+      "label": "Stockade 07_2",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1509.3,
+      "y": 581.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434954
+      ]
+    },
+    "Oubliette_08": {
+      "id": "Oubliette_08",
+      "label": "Stockade 08",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1719.8,
+      "y": 654.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434955,
+        7434956
+      ]
+    },
+    "Oubliette_09": {
+      "id": "Oubliette_09",
+      "label": "Stockade 09",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1637.4,
+      "y": 665.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434957,
+        7434958,
+        7434959
+      ]
+    },
+    "Oubliette_10": {
+      "id": "Oubliette_10",
+      "label": "Stockade 10",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1567.4,
+      "y": 665.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434960
+      ]
+    },
+    "Oubliette_11": {
+      "id": "Oubliette_11",
+      "label": "Stockade 11",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1801.7,
+      "y": 639.3,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434961
+      ]
+    },
+    "Oubliette_12": {
+      "id": "Oubliette_12",
+      "label": "Stockade 12",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1876.1,
+      "y": 622.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434962
+      ]
+    },
+    "Oubliette_13": {
+      "id": "Oubliette_13",
+      "label": "Stockade 13",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1725.1,
+      "y": 616.7,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434965,
+        7434966,
+        7434967,
+        7434968
+      ]
+    },
+    "Oubliette_13_1": {
+      "id": "Oubliette_13_1",
+      "label": "Stockade 13_1",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1792.6,
+      "y": 587.3,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434963
+      ]
+    },
+    "Oubliette_13_2": {
+      "id": "Oubliette_13_2",
+      "label": "Stockade 13_2",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1807.1,
+      "y": 683.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434964
+      ]
+    },
+    "Oubliette_14": {
+      "id": "Oubliette_14",
+      "label": "Stockade 14",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1853.8,
+      "y": 653.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434969
+      ]
+    },
+    "Oubliette_15": {
+      "id": "Oubliette_15",
+      "label": "Stockade 15",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1913.5,
+      "y": 653.1,
+      "w": 34.6,
+      "h": 25.2,
+      "respite": true,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434970
+      ]
+    },
+    "Oubliette_16": {
+      "id": "Oubliette_16",
+      "label": "Stockade 16",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1979.1,
+      "y": 638.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434971,
+        7434972
+      ]
+    },
+    "Oubliette_17": {
+      "id": "Oubliette_17",
+      "label": "Stockade 17",
+      "area": "stockade",
+      "area_name": "Stockade",
+      "x": 1515.4,
+      "y": 774.7,
+      "w": 20.4,
+      "h": 15.7,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": []
+    },
+    "Outside_01": {
+      "id": "Outside_01",
+      "label": "Hinterlands 01",
+      "area": "hinterlands",
+      "area_name": "Hinterlands",
+      "x": 1979.1,
+      "y": 556.0,
+      "w": 20.4,
+      "h": 15.7,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": []
+    },
+    "Outside_02": {
+      "id": "Outside_02",
+      "label": "Hinterlands 02",
+      "area": "hinterlands",
+      "area_name": "Hinterlands",
+      "x": 2043.4,
+      "y": 556.0,
+      "w": 20.4,
+      "h": 15.7,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": []
+    },
+    "Outside_03": {
+      "id": "Outside_03",
+      "label": "Hinterlands 03",
+      "area": "hinterlands",
+      "area_name": "Hinterlands",
+      "x": 1979.1,
+      "y": 473.3,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434973,
+        7434974,
+        7434975,
+        7434976
+      ]
+    },
+    "Swamp_01": {
+      "id": "Swamp_01",
+      "label": "Verboten Domain 01",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1313.4,
+      "y": 783.3,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434991
+      ]
+    },
+    "Swamp_02": {
+      "id": "Swamp_02",
+      "label": "Verboten Domain 02",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1055.3,
+      "y": 766.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435010,
+        7435011
+      ]
+    },
+    "Swamp_03": {
+      "id": "Swamp_03",
+      "label": "Verboten Domain 03",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1336.3,
+      "y": 820.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435012,
+        7435013
+      ]
+    },
+    "Swamp_04": {
+      "id": "Swamp_04",
+      "label": "Verboten Domain 04",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1396.1,
+      "y": 835.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7434977,
+        7434978
+      ]
+    },
+    "Swamp_05": {
+      "id": "Swamp_05",
+      "label": "Verboten Domain 05",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1399.1,
+      "y": 899.7,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434979,
+        7434980
+      ]
+    },
+    "Swamp_06": {
+      "id": "Swamp_06",
+      "label": "Verboten Domain 06",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1463.4,
+      "y": 883.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434981,
+        7434982,
+        7434983
+      ]
+    },
+    "Swamp_07": {
+      "id": "Swamp_07",
+      "label": "Verboten Domain 07",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1340.9,
+      "y": 929.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434984,
+        7434985
+      ]
+    },
+    "Swamp_08": {
+      "id": "Swamp_08",
+      "label": "Verboten Domain 08",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1281.1,
+      "y": 1020.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434986,
+        7434987,
+        7434988
+      ]
+    },
+    "Swamp_09": {
+      "id": "Swamp_09",
+      "label": "Verboten Domain 09",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1278.1,
+      "y": 853.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434989,
+        7434990
+      ]
+    },
+    "Swamp_10": {
+      "id": "Swamp_10",
+      "label": "Verboten Domain 10",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1214.6,
+      "y": 908.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434992,
+        7434993
+      ]
+    },
+    "Swamp_11": {
+      "id": "Swamp_11",
+      "label": "Verboten Domain 11",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1395.3,
+      "y": 967.8,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434994,
+        7434995
+      ]
+    },
+    "Swamp_12": {
+      "id": "Swamp_12",
+      "label": "Verboten Domain 12",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1455.8,
+      "y": 1030.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434996,
+        7434997
+      ]
+    },
+    "Swamp_13": {
+      "id": "Swamp_13",
+      "label": "Verboten Domain 13",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1271.2,
+      "y": 909.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7434998,
+        7434999,
+        7435000
+      ]
+    },
+    "Swamp_14": {
+      "id": "Swamp_14",
+      "label": "Verboten Domain 14",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1279.7,
+      "y": 965.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435001,
+        7435002
+      ]
+    },
+    "Swamp_15": {
+      "id": "Swamp_15",
+      "label": "Verboten Domain 15",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1395.3,
+      "y": 1030.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7435003,
+        7435004
+      ]
+    },
+    "Swamp_16": {
+      "id": "Swamp_16",
+      "label": "Verboten Domain 16",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1341.7,
+      "y": 1070.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435005
+      ]
+    },
+    "Swamp_17": {
+      "id": "Swamp_17",
+      "label": "Verboten Domain 17",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1285.4,
+      "y": 1071.9,
+      "w": 20.4,
+      "h": 15.7,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": []
+    },
+    "Swamp_18": {
+      "id": "Swamp_18",
+      "label": "Verboten Domain 18",
+      "area": "verboten_domain",
+      "area_name": "Verboten Domain",
+      "x": 1229.1,
+      "y": 1073.4,
+      "w": 34.6,
+      "h": 25.2,
+      "respite": false,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435006,
+        7435007,
+        7435008,
+        7435009
+      ]
+    },
+    "Village_01": {
+      "id": "Village_01",
+      "label": "Cliffside Hamlet 01",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 729.6,
+      "y": 459.4,
+      "w": 20.4,
+      "h": 15.7,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": []
+    },
+    "Village_02": {
+      "id": "Village_02",
+      "label": "Cliffside Hamlet 02",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 784.4,
+      "y": 426.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435014,
+        7435015,
+        7435016
+      ]
+    },
+    "Village_03": {
+      "id": "Village_03",
+      "label": "Cliffside Hamlet 03",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 854.1,
+      "y": 402.8,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435017,
+        7435018,
+        7435019,
+        7435020
+      ]
+    },
+    "Village_04": {
+      "id": "Village_04",
+      "label": "Cliffside Hamlet 04",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 880.0,
+      "y": 370.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435022,
+        7435023,
+        7435024
+      ]
+    },
+    "Village_04_1": {
+      "id": "Village_04_1",
+      "label": "Cliffside Hamlet 04_1",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 870.9,
+      "y": 347.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7435021
+      ]
+    },
+    "Village_05": {
+      "id": "Village_05",
+      "label": "Cliffside Hamlet 05",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 924.5,
+      "y": 399.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435025
+      ]
+    },
+    "Village_06": {
+      "id": "Village_06",
+      "label": "Cliffside Hamlet 06",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 984.1,
+      "y": 397.5,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435026,
+        7435027,
+        7435028,
+        7435029,
+        7435030,
+        7435031
+      ]
+    },
+    "Village_07": {
+      "id": "Village_07",
+      "label": "Cliffside Hamlet 07",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 1085.2,
+      "y": 373.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435032,
+        7435033,
+        7435034
+      ]
+    },
+    "Village_08": {
+      "id": "Village_08",
+      "label": "Cliffside Hamlet 08",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 1085.2,
+      "y": 400.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7435035,
+        7435036,
+        7435037
+      ]
+    },
+    "Village_09": {
+      "id": "Village_09",
+      "label": "Cliffside Hamlet 09",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 1156.0,
+      "y": 377.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435038,
+        7435039
+      ]
+    },
+    "Village_10": {
+      "id": "Village_10",
+      "label": "Cliffside Hamlet 10",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 1218.4,
+      "y": 374.5,
+      "w": 34.6,
+      "h": 25.2,
+      "respite": false,
+      "boss": true,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435040
+      ]
+    },
+    "Village_11": {
+      "id": "Village_11",
+      "label": "Cliffside Hamlet 11",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 1293.4,
+      "y": 374.5,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435042,
+        7435043,
+        7435044
+      ]
+    },
+    "Village_11_1": {
+      "id": "Village_11_1",
+      "label": "Cliffside Hamlet 11_1",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 1283.5,
+      "y": 345.4,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435041
+      ]
+    },
+    "Village_12": {
+      "id": "Village_12",
+      "label": "Cliffside Hamlet 12",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 988.8,
+      "y": 445.0,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435045
+      ]
+    },
+    "Village_13": {
+      "id": "Village_13",
+      "label": "Cliffside Hamlet 13",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 854.1,
+      "y": 452.5,
+      "w": 34.6,
+      "h": 23.6,
+      "respite": true,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435046,
+        7435047,
+        7435048,
+        7435049
+      ]
+    },
+    "Village_14": {
+      "id": "Village_14",
+      "label": "Cliffside Hamlet 14",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 1130.8,
+      "y": 343.1,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": true,
+      "checks": [
+        7435050,
+        7435051,
+        7435052
+      ]
+    },
+    "Village_15": {
+      "id": "Village_15",
+      "label": "Cliffside Hamlet 15",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 1396.1,
+      "y": 405.2,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": false,
+      "subspirit": false,
+      "checks": [
+        7435053,
+        7435054,
+        7435055
+      ]
+    },
+    "Village_16": {
+      "id": "Village_16",
+      "label": "Cliffside Hamlet 16",
+      "area": "cliffside_hamlet",
+      "area_name": "Cliffside Hamlet",
+      "x": 932.9,
+      "y": 475.6,
+      "w": 28.3,
+      "h": 20.4,
+      "respite": false,
+      "boss": false,
+      "tablet": true,
+      "subspirit": false,
+      "checks": [
+        7435056,
+        7435057
+      ]
+    }
+  }
+}

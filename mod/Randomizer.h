@@ -108,6 +108,8 @@ private:
 	int _min_chapter = 1;
 	int _max_chapter = 10;
 	int _tickCounter = 0;
+	size_t _roomTotalChecks = 0;
+	size_t _roomClearedChecks = 0;
 
 	int32_t RestPointTag = -1;
 	int32_t BlueprintGeneratedClassIndex = -1;
@@ -149,12 +151,12 @@ private:
 	void GameDataReady();
 	bool FindTableRow(const std::string& item, FTableRowProxy& result);
 	bool PlayerHasItem(const FTableRowProxy& proxy);
-	void AddItem(const std::string& item);
+	void AddItem(const std::string& item, const std::string& senderName = "");
 	void RemoveItem(const std::string& item);
 	void AddClearableCheck(const std::string& name, CG::UClearableComponent* comp);
 	void UpdateChecks();
 	void UpdateItems();
-	void QueueTipNotification(const FTableRowProxy& result);
+	void QueueTipNotification(const FTableRowProxy& result, const std::string& senderName = "");
 	void CreateOutsetRespite();
 	void ModifyEnemyTables();
 	void FixChapterProgression(CG::UParameterEnemyComponent* parameterEnemyComponent);

@@ -16,6 +16,12 @@ namespace
     double NowSeconds()
     {
         return std::chrono::duration<double>(
+            std::chrono::steady_clock::now().time_since_epoch()).count();
+    }
+
+    double EpochSeconds()
+    {
+        return std::chrono::duration<double>(
             std::chrono::system_clock::now().time_since_epoch()).count();
     }
 
@@ -27,9 +33,42 @@ namespace
         return s;
     }
 
-    bool ParseHostPort(const std::string& input, std::wstring& outHost, INTERNET_PORT& outPort, bool& outForcePlain)
+    std::string UrlDecode(const std::string& in)
+    {
+        std::string out;
+        out.reserve(in.size());
+        for (size_t i = 0; i < in.size(); ++i)
+        {
+            if (in[i] == '%' && i + 2 < in.size())
+            {
+                char hex[3] = { in[i + 1], in[i + 2], 0 };
+                char* end = nullptr;
+                long val = std::strtol(hex, &end, 16);
+                if (end == hex + 2)
+                {
+                    out.push_back(static_cast<char>(val));
+                    i += 2;
+                    continue;
+                }
+            }
+            out.push_back(in[i]);
+        }
+        return out;
+    }
+
+    // Parses host:port, ws://host:port, wss://host:port, /connect host:port, or archipelago://slot:pass@host:port
+    bool ParseConnectionTarget(
+        const std::string& input,
+        std::wstring& outHost,
+        INTERNET_PORT& outPort,
+        bool& outForcePlain,
+        std::string& ioSlot,
+        std::string& ioPass)
     {
         std::string s = TrimCopy(input);
+        if (s.size() >= 9 && _strnicmp(s.c_str(), "/connect ", 9) == 0)
+            s = TrimCopy(s.substr(9));
+
         outForcePlain = false;
         if (s.rfind("wss://", 0) == 0)
         {
@@ -40,9 +79,31 @@ namespace
             s = s.substr(5);
             outForcePlain = true;
         }
+        else if (s.rfind("archipelago://", 0) == 0)
+        {
+            s = s.substr(14);
+        }
+
         size_t slash = s.find('/');
         if (slash != std::string::npos)
             s = s.substr(0, slash);
+
+        size_t atPos = s.find('@');
+        if (atPos != std::string::npos)
+        {
+            std::string userInfo = s.substr(0, atPos);
+            s = s.substr(atPos + 1);
+            size_t sep = userInfo.find(':');
+            if (sep != std::string::npos)
+            {
+                if (ioSlot.empty()) ioSlot = UrlDecode(userInfo.substr(0, sep));
+                if (ioPass.empty()) ioPass = UrlDecode(userInfo.substr(sep + 1));
+            }
+            else if (ioSlot.empty())
+            {
+                ioSlot = UrlDecode(userInfo);
+            }
+        }
 
         std::string host = s;
         INTERNET_PORT port = 38281;
@@ -69,7 +130,15 @@ namespace
         if (flags & 1) return 0xAF99EFFF; // Progression (plum/violet)
         if (flags & 2) return 0x6D8BE8FF; // Useful (slate blue)
         if (flags & 4) return 0xFA8072FF; // Trap (salmon)
-        return 0x00EEEEEF;                // Filler (cyan)
+        return 0x5CE1E6FF;                // Filler (cyan)
+    }
+
+    double ComputeToastDuration(const std::string& text)
+    {
+        double sec = 4.2 + static_cast<double>(text.size()) * 0.032;
+        if (sec < 4.5) return 4.5;
+        if (sec > 8.5) return 8.5;
+        return sec;
     }
 
     void ApplySettingLine(ApSlotConfig& cfg, const std::string& item)
@@ -163,12 +232,15 @@ void ApClient::Connect(const std::string& hostPort, const std::string& slot, con
         std::lock_guard<std::mutex> lock(mutex_);
         statusText_ = "Connecting to " + server + "...";
         hasSlotData_ = false;
+        itemSavedCountReady_ = false;
+        initialItemsSynced_ = false;
         sentLocationIds_.clear();
         receivedItems_.clear();
         sendQueue_.clear();
         goalSent_ = false;
         pendingDeathLink_ = false;
     }
+    ++uiRevision_;
 
     PushFeedMessage("Connecting to " + server + " as " + slotName + "...", 0xFFE082FF);
     netThread_ = std::thread(&ApClient::NetworkThreadMain, this, server, slotName, password, deathLinkEnabled);
@@ -181,9 +253,12 @@ void ApClient::Disconnect()
         netThread_.join();
 
     state_.store(State::Disconnected);
-    std::lock_guard<std::mutex> lock(mutex_);
-    statusText_ = "Disconnected";
-    sendQueue_.clear();
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        statusText_ = "Disconnected";
+        sendQueue_.clear();
+    }
+    ++uiRevision_;
 }
 
 bool ApClient::StartSoloFromFile(const std::string& seedFilePath)
@@ -226,8 +301,7 @@ bool ApClient::StartSoloFromFile(const std::string& seedFilePath)
     }
     else
     {
-        // Offline vanilla/solo fallback with deterministic timestamp seed
-        cfg.seed = static_cast<uint32_t>(NowSeconds()) % INT_MAX;
+        cfg.seed = static_cast<uint32_t>(EpochSeconds()) % INT_MAX;
         cfg.seedStr = std::to_string(cfg.seed);
         PushFeedMessage("Play Solo active (no EnderLiliesSeed.txt found; running clean solo profile).", 0x81C784FF);
     }
@@ -236,9 +310,13 @@ bool ApClient::StartSoloFromFile(const std::string& seedFilePath)
         std::lock_guard<std::mutex> lock(mutex_);
         slotConfig_ = std::move(cfg);
         hasSlotData_ = true;
+        itemSavedCountReady_ = true;
+        initialItemsSynced_ = true;
         statusText_ = "Play Solo (Seed " + slotConfig_.seedStr + ")";
     }
     state_.store(State::SoloMode);
+    ++uiRevision_;
+    PushToast("Play Solo", "Seed " + slotConfig_.seedStr + " active", 0x81C784FF);
     return true;
 }
 
@@ -280,6 +358,7 @@ void ApClient::SendLocationCheck(const std::string& locationKey)
         if (!sentLocationIds_.insert(locId).second)
             return;
     }
+    ++uiRevision_;
 
     JsonMini::Value pkt = JsonMini::Value::Object({
         { "cmd", JsonMini::Value::Str("LocationChecks") },
@@ -313,6 +392,7 @@ void ApClient::SendEndingReached(const std::string& endingKey)
         });
         QueueSend(JsonMini::Dump(JsonMini::Value::Array({ std::move(pkt) })));
         PushFeedMessage("Goal completed (" + endingKey + ")! Sent ClientGoal to Archipelago.", 0xFFD54FFF);
+        PushToast("Goal Completed!", "Reached " + endingKey + " — Victory sent!", 0xFFD54FFF);
     }
 }
 
@@ -340,7 +420,7 @@ void ApClient::SendDeathLink(const std::string& cause)
     if (!deathLinkEnabled || state_.load() != State::Connected)
         return;
 
-    double now = NowSeconds();
+    double now = EpochSeconds();
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (now - lastDeathLinkSentTime_ < 3.0)
@@ -360,12 +440,14 @@ void ApClient::SendDeathLink(const std::string& cause)
     });
     QueueSend(JsonMini::Dump(JsonMini::Value::Array({ std::move(pkt) })));
     PushFeedMessage("[DeathLink] Sent death to multiworld.", 0xFA8072FF);
+    PushToast("DeathLink Sent", "Your death echoed across the multiworld.", 0xFA8072FF);
 }
 
 void ApClient::SetDeathLinkEnabled(bool enabled)
 {
     deathLinkEnabled = enabled;
     SaveConfig();
+    ++uiRevision_;
     if (state_.load() != State::Connected)
         return;
 
@@ -410,10 +492,11 @@ void ApClient::UpdateItemSavedCount(uint32_t savedCount)
     QueueSend(JsonMini::Dump(JsonMini::Value::Array({ std::move(pkt) })));
 }
 
-std::vector<std::string> ApClient::PollReceivedItems(uint32_t& outSavedCount)
+std::vector<ApReceivedItem> ApClient::PollReceivedItems(uint32_t& outSavedCount, bool& outSyncReady)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     outSavedCount = itemSavedCount_;
+    outSyncReady = itemSavedCountReady_;
     return receivedItems_;
 }
 
@@ -434,6 +517,18 @@ void ApClient::PushFeedMessage(const std::string& text, uint32_t rgba)
     feed_.push_back({ text, rgba });
     while (feed_.size() > 64)
         feed_.pop_front();
+    ++uiRevision_;
+}
+
+void ApClient::PushToast(const std::string& title, const std::string& detail, uint32_t accentRgba)
+{
+    double now = NowSeconds();
+    double dur = ComputeToastDuration(title + " " + detail);
+    std::lock_guard<std::mutex> lock(mutex_);
+    toasts_.push_back({ title, detail, accentRgba, now, dur });
+    while (toasts_.size() > 16)
+        toasts_.pop_front();
+    ++uiRevision_;
 }
 
 std::vector<ApFeedMessage> ApClient::GetRecentMessages(size_t maxCount) const
@@ -444,6 +539,21 @@ std::vector<ApFeedMessage> ApClient::GetRecentMessages(size_t maxCount) const
     for (size_t i = start; i < feed_.size(); ++i)
         out.push_back(feed_[i]);
     return out;
+}
+
+std::vector<ApToast> ApClient::GetActiveToasts(size_t maxCount) const
+{
+    double now = NowSeconds();
+    std::lock_guard<std::mutex> lock(mutex_);
+    std::vector<ApToast> active;
+    for (const auto& t : toasts_)
+    {
+        if (now - t.createdSec < t.durationSec)
+            active.push_back(t);
+    }
+    if (active.size() > maxCount)
+        active.erase(active.begin(), active.begin() + (active.size() - maxCount));
+    return active;
 }
 
 size_t ApClient::GetChecksSentCount() const
@@ -462,6 +572,50 @@ size_t ApClient::GetReceivedItemCount() const
 {
     std::lock_guard<std::mutex> lock(mutex_);
     return receivedItems_.size();
+}
+
+std::string ApClient::ResolvePlayerNameLocked(int slot) const
+{
+    if (slot <= 0)
+        return "Server";
+    auto it = playerNames_.find(slot);
+    if (it != playerNames_.end() && !it->second.empty())
+        return it->second;
+    return "Player " + std::to_string(slot);
+}
+
+std::string ApClient::ResolveItemNameLocked(int playerSlot, int64_t itemId) const
+{
+    auto git = slotGames_.find(playerSlot);
+    std::string game = (git != slotGames_.end() && !git->second.empty()) ? git->second : "Ender Lilies";
+    auto gmap = itemNamesByGame_.find(game);
+    if (gmap != itemNamesByGame_.end())
+    {
+        auto iit = gmap->second.find(itemId);
+        if (iit != gmap->second.end())
+            return iit->second;
+    }
+    if (game == "Ender Lilies")
+    {
+        auto kit = slotConfig_.codeToKey.find(itemId);
+        if (kit != slotConfig_.codeToKey.end())
+            return kit->second;
+    }
+    return "Item #" + std::to_string(itemId);
+}
+
+std::string ApClient::ResolveLocationNameLocked(int playerSlot, int64_t locId) const
+{
+    auto git = slotGames_.find(playerSlot);
+    std::string game = (git != slotGames_.end() && !git->second.empty()) ? git->second : "Ender Lilies";
+    auto gmap = locationNamesByGame_.find(game);
+    if (gmap != locationNamesByGame_.end())
+    {
+        auto lit = gmap->second.find(locId);
+        if (lit != gmap->second.end())
+            return lit->second;
+    }
+    return "Location #" + std::to_string(locId);
 }
 
 void ApClient::FlushSendQueue(void* wsHandle)
@@ -533,9 +687,30 @@ void ApClient::HandlePacket(const std::string& jsonText)
             {
                 for (const auto& p : playersArr.arrVal)
                 {
+                    int pTeam = static_cast<int>(p.Get("team").AsInt(team));
+                    if (pTeam != team)
+                        continue;
                     int ps = static_cast<int>(p.Get("slot").AsInt(0));
                     std::string alias = p.Get("alias").AsString(p.Get("name").AsString());
                     players[ps] = alias;
+                }
+            }
+
+            std::unordered_map<int, std::string> slotGames;
+            std::unordered_set<std::string> uniqueGames;
+            uniqueGames.insert("Ender Lilies");
+            const auto& slotInfoObj = pkt.Get("slot_info");
+            if (slotInfoObj.IsObject())
+            {
+                for (const auto& [slotKey, infoVal] : slotInfoObj.objVal)
+                {
+                    int sNum = std::atoi(slotKey.c_str());
+                    std::string gName = infoVal.Get("game").AsString();
+                    if (!gName.empty())
+                    {
+                        slotGames[sNum] = gName;
+                        uniqueGames.insert(gName);
+                    }
                 }
             }
 
@@ -600,13 +775,26 @@ void ApClient::HandlePacket(const std::string& jsonText)
                 mySlot_ = slot;
                 myTeam_ = team;
                 playerNames_ = std::move(players);
+                slotGames_ = std::move(slotGames);
                 slotConfig_ = std::move(cfg);
                 sentLocationIds_ = std::move(alreadyChecked);
                 hasSlotData_ = true;
+                itemSavedCountReady_ = false;
                 statusText_ = "Connected (" + slotName + ")";
             }
             state_.store(State::Connected);
+            ++uiRevision_;
             PushFeedMessage("Connected to Archipelago as " + slotName + "!", 0x81C784FF);
+            PushToast("Archipelago Connected", "Connected as " + slotName, 0x81C784FF);
+
+            // Request DataPackage for all games in this multiworld so item & location names resolve properly
+            JsonMini::Value gamesArr = JsonMini::Value::Array();
+            for (const auto& g : uniqueGames)
+                gamesArr.arrVal.push_back(JsonMini::Value::Str(g));
+            JsonMini::Value dpPkt = JsonMini::Value::Object({
+                { "cmd", JsonMini::Value::Str("GetDataPackage") },
+                { "games", std::move(gamesArr) }
+            });
 
             // Fetch persisted ItemSavedCount
             std::string dsKey = "Slot:" + std::to_string(team) + ":" + std::to_string(slot) + ":ItemSavedCount";
@@ -614,7 +802,82 @@ void ApClient::HandlePacket(const std::string& jsonText)
                 { "cmd", JsonMini::Value::Str("Get") },
                 { "keys", JsonMini::Value::Array({ JsonMini::Value::Str(dsKey) }) }
             });
-            QueueSend(JsonMini::Dump(JsonMini::Value::Array({ std::move(getPkt) })));
+            QueueSend(JsonMini::Dump(JsonMini::Value::Array({ std::move(dpPkt), std::move(getPkt) })));
+        }
+        else if (cmd == "DataPackage")
+        {
+            const auto& gamesObj = pkt.Get("data").Get("games");
+            if (gamesObj.IsObject())
+            {
+                std::lock_guard<std::mutex> lock(mutex_);
+                for (const auto& [gameName, gData] : gamesObj.objVal)
+                {
+                    const auto& itemsObj = gData.Get("item_name_to_id");
+                    if (itemsObj.IsObject())
+                    {
+                        auto& dest = itemNamesByGame_[gameName];
+                        for (const auto& [iName, iId] : itemsObj.objVal)
+                            dest[iId.AsInt()] = iName;
+                    }
+                    const auto& locsObj = gData.Get("location_name_to_id");
+                    if (locsObj.IsObject())
+                    {
+                        auto& dest = locationNamesByGame_[gameName];
+                        for (const auto& [lName, lId] : locsObj.objVal)
+                            dest[lId.AsInt()] = lName;
+                    }
+                }
+                // Backfill human-readable names for any already-received items
+                for (auto& ri : receivedItems_)
+                {
+                    if (ri.itemName.empty() || ri.itemName == ri.itemKey)
+                    {
+                        for (const auto& [code, key] : slotConfig_.codeToKey)
+                        {
+                            if (key == ri.itemKey)
+                            {
+                                ri.itemName = ResolveItemNameLocked(mySlot_, code);
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        else if (cmd == "RoomUpdate")
+        {
+            bool changed = false;
+            {
+                std::lock_guard<std::mutex> lock(mutex_);
+                const auto& checkedArr = pkt.Get("checked_locations");
+                if (checkedArr.IsArray())
+                {
+                    for (const auto& loc : checkedArr.arrVal)
+                    {
+                        if (sentLocationIds_.insert(loc.AsInt()).second)
+                            changed = true;
+                    }
+                }
+                const auto& playersArr = pkt.Get("players");
+                if (playersArr.IsArray())
+                {
+                    for (const auto& p : playersArr.arrVal)
+                    {
+                        int pTeam = static_cast<int>(p.Get("team").AsInt(myTeam_));
+                        if (pTeam != myTeam_)
+                            continue;
+                        int ps = static_cast<int>(p.Get("slot").AsInt(0));
+                        std::string alias = p.Get("alias").AsString(p.Get("name").AsString());
+                        if (ps > 0 && !alias.empty())
+                        {
+                            playerNames_[ps] = alias;
+                            changed = true;
+                        }
+                    }
+                }
+            }
+            if (changed)
+                ++uiRevision_;
         }
         else if (cmd == "ConnectionRefused")
         {
@@ -633,7 +896,10 @@ void ApClient::HandlePacket(const std::string& jsonText)
                 statusText_ = "Refused: " + errs;
             }
             state_.store(State::Error);
+            stopRequested_.store(true);
+            ++uiRevision_;
             PushFeedMessage("Connection refused: " + errs, 0xEF5350FF);
+            PushToast("Connection Refused", errs, 0xEF5350FF);
         }
         else if (cmd == "Retrieved")
         {
@@ -643,63 +909,174 @@ void ApClient::HandlePacket(const std::string& jsonText)
                 std::lock_guard<std::mutex> lock(mutex_);
                 for (const auto& [k, v] : keys.objVal)
                 {
-                    if (k.find("ItemSavedCount") != std::string::npos && !v.IsNull())
-                        itemSavedCount_ = static_cast<uint32_t>(v.AsInt(0));
+                    if (k.find("ItemSavedCount") != std::string::npos)
+                    {
+                        if (!v.IsNull())
+                            itemSavedCount_ = static_cast<uint32_t>(v.AsInt(0));
+                        itemSavedCountReady_ = true;
+                    }
                 }
             }
+            ++uiRevision_;
         }
         else if (cmd == "ReceivedItems")
         {
             size_t index = static_cast<size_t>(pkt.Get("index").AsInt(0));
             const auto& itemsArr = pkt.Get("items");
+            std::vector<ApToast> pendingToasts;
             if (itemsArr.IsArray())
             {
                 std::lock_guard<std::mutex> lock(mutex_);
+                bool isLiveDelta = initialItemsSynced_ && index > 0;
                 if (index == 0)
                     receivedItems_.clear();
                 for (size_t i = 0; i < itemsArr.arrVal.size(); ++i)
                 {
-                    int64_t code = itemsArr.arrVal[i].Get("item").AsInt(0);
+                    const auto& itemObj = itemsArr.arrVal[i];
+                    int64_t code = itemObj.Get("item").AsInt(0);
+                    int senderSlot = static_cast<int>(itemObj.Get("player").AsInt(0));
+                    int flags = static_cast<int>(itemObj.Get("flags").AsInt(0));
                     auto it = slotConfig_.codeToKey.find(code);
                     if (it != slotConfig_.codeToKey.end())
                     {
-                        if (index + i >= receivedItems_.size())
-                            receivedItems_.push_back(it->second);
+                        size_t globalIdx = index + i;
+                        if (globalIdx >= receivedItems_.size())
+                        {
+                            ApReceivedItem ri;
+                            ri.itemKey = it->second;
+                            ri.itemName = ResolveItemNameLocked(mySlot_, code);
+                            ri.senderSlot = senderSlot;
+                            ri.senderName = ResolvePlayerNameLocked(senderSlot);
+                            ri.flags = flags;
+                            receivedItems_.push_back(ri);
+
+                            // Only toast live arrivals (not historical replay on initial connect)
+                            if (isLiveDelta || (itemSavedCountReady_ && globalIdx >= itemSavedCount_))
+                            {
+                                std::string detail;
+                                if (senderSlot == mySlot_ && mySlot_ > 0)
+                                    detail = "Found " + ri.itemName + "!";
+                                else if (senderSlot <= 0)
+                                    detail = ri.itemName + " (Server)";
+                                else
+                                    detail = ri.itemName + " from " + ri.senderName;
+                                pendingToasts.push_back({
+                                    "Item Received",
+                                    detail,
+                                    ColorForItemFlags(flags),
+                                    0.0,
+                                    0.0
+                                });
+                            }
+                        }
                     }
                 }
+                initialItemsSynced_ = true;
             }
+            ++uiRevision_;
+            for (const auto& t : pendingToasts)
+                PushToast(t.title, t.detail, t.accentRgba);
         }
         else if (cmd == "PrintJSON")
         {
+            std::string msgType = pkt.Get("type").AsString();
             const auto& dataArr = pkt.Get("data");
             if (dataArr.IsArray())
             {
                 std::string line;
                 uint32_t color = 0xE6ECF5FF;
-                for (const auto& part : dataArr.arrVal)
                 {
-                    std::string ptype = part.Get("type").AsString();
-                    std::string text = part.Get("text").AsString();
-                    if (ptype == "player_id")
+                    std::lock_guard<std::mutex> lock(mutex_);
+                    for (const auto& part : dataArr.arrVal)
                     {
-                        int pid = std::atoi(text.c_str());
-                        std::lock_guard<std::mutex> lock(mutex_);
-                        auto it = playerNames_.find(pid);
-                        line += (it != playerNames_.end()) ? it->second : ("Player " + text);
-                    }
-                    else if (ptype == "item_id")
-                    {
-                        int flags = static_cast<int>(part.Get("flags").AsInt(0));
-                        color = ColorForItemFlags(flags);
-                        line += text;
-                    }
-                    else
-                    {
-                        line += text;
+                        std::string ptype = part.Get("type").AsString();
+                        std::string text = part.Get("text").AsString();
+                        if (ptype == "player_id")
+                        {
+                            int pid = std::atoi(text.c_str());
+                            line += ResolvePlayerNameLocked(pid);
+                        }
+                        else if (ptype == "item_id")
+                        {
+                            int flags = static_cast<int>(part.Get("flags").AsInt(0));
+                            int ownerSlot = static_cast<int>(part.Get("player").AsInt(mySlot_));
+                            int64_t itemId = std::strtoll(text.c_str(), nullptr, 10);
+                            color = ColorForItemFlags(flags);
+                            line += ResolveItemNameLocked(ownerSlot, itemId);
+                        }
+                        else if (ptype == "location_id")
+                        {
+                            int ownerSlot = static_cast<int>(part.Get("player").AsInt(mySlot_));
+                            int64_t locId = std::strtoll(text.c_str(), nullptr, 10);
+                            line += ResolveLocationNameLocked(ownerSlot, locId);
+                        }
+                        else
+                        {
+                            line += text;
+                        }
                     }
                 }
                 if (!line.empty())
                     PushFeedMessage(line, color);
+
+                // Emit targeted in-game toast notifications for ItemSend and Hint involving this player
+                if (msgType == "ItemSend")
+                {
+                    int receiving = static_cast<int>(pkt.Get("receiving").AsInt(0));
+                    const auto& itemObj = pkt.Get("item");
+                    int sender = static_cast<int>(itemObj.Get("player").AsInt(0));
+                    int64_t itemId = itemObj.Get("item").AsInt(0);
+                    int flags = static_cast<int>(itemObj.Get("flags").AsInt(0));
+
+                    std::string toastTitle, toastDetail;
+                    {
+                        std::lock_guard<std::mutex> lock(mutex_);
+                        if (sender == mySlot_ && receiving != mySlot_ && receiving > 0)
+                        {
+                            std::string iName = ResolveItemNameLocked(receiving, itemId);
+                            std::string rName = ResolvePlayerNameLocked(receiving);
+                            toastTitle = "Check Sent";
+                            toastDetail = "Sent " + iName + " to " + rName + "!";
+                        }
+                        else if (sender == mySlot_ && receiving == mySlot_ && mySlot_ > 0)
+                        {
+                            std::string iName = ResolveItemNameLocked(mySlot_, itemId);
+                            toastTitle = "Item Found";
+                            toastDetail = "Found " + iName + "!";
+                        }
+                    }
+                    if (!toastTitle.empty())
+                        PushToast(toastTitle, toastDetail, ColorForItemFlags(flags));
+                }
+                else if (msgType == "Hint")
+                {
+                    int receiving = static_cast<int>(pkt.Get("receiving").AsInt(0));
+                    const auto& itemObj = pkt.Get("item");
+                    int finder = static_cast<int>(itemObj.Get("player").AsInt(0));
+                    int64_t itemId = itemObj.Get("item").AsInt(0);
+                    int64_t locId = itemObj.Get("location").AsInt(0);
+                    int flags = static_cast<int>(itemObj.Get("flags").AsInt(0));
+
+                    std::string toastDetail;
+                    {
+                        std::lock_guard<std::mutex> lock(mutex_);
+                        if (receiving == mySlot_ || finder == mySlot_)
+                        {
+                            std::string iName = ResolveItemNameLocked(receiving, itemId);
+                            std::string lName = ResolveLocationNameLocked(finder, locId);
+                            std::string fName = ResolvePlayerNameLocked(finder);
+                            std::string rName = ResolvePlayerNameLocked(receiving);
+                            if (receiving == mySlot_ && finder == mySlot_)
+                                toastDetail = "Your " + iName + " is at " + lName;
+                            else if (receiving == mySlot_)
+                                toastDetail = "Your " + iName + " is at " + lName + " (" + fName + ")";
+                            else
+                                toastDetail = rName + "'s " + iName + " is at your " + lName;
+                        }
+                    }
+                    if (!toastDetail.empty())
+                        PushToast("Hint", toastDetail, ColorForItemFlags(flags));
+                }
             }
         }
         else if (cmd == "Bounced")
@@ -730,7 +1107,9 @@ void ApClient::HandlePacket(const std::string& jsonText)
                         pendingDeathSource_ = source;
                         pendingDeathCause_ = cause;
                     }
-                    PushFeedMessage("[DeathLink] " + (cause.empty() ? (source + " died!") : cause), 0xFA8072FF);
+                    std::string msg = cause.empty() ? (source + " died!") : cause;
+                    PushFeedMessage("[DeathLink] " + msg, 0xFA8072FF);
+                    PushToast("DeathLink", msg, 0xFA8072FF);
                 }
             }
         }
@@ -739,130 +1118,166 @@ void ApClient::HandlePacket(const std::string& jsonText)
 
 void ApClient::NetworkThreadMain(std::string hostPort, std::string slot, std::string pass, bool deathLink)
 {
-    (void)slot;
-    (void)pass;
     (void)deathLink;
 
     std::wstring host;
     INTERNET_PORT port = 38281;
     bool forcePlain = false;
-    if (!ParseHostPort(hostPort, host, port, forcePlain))
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        statusText_ = "Invalid server address";
-        state_.store(State::Error);
-        return;
-    }
-
-    HINTERNET hSession = WinHttpOpen(
-        L"EnderLiliesDecrypted/1.0",
-        WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
-        WINHTTP_NO_PROXY_NAME,
-        WINHTTP_NO_PROXY_BYPASS,
-        0);
-    if (!hSession)
-    {
-        state_.store(State::Error);
-        return;
-    }
-
-    DWORD timeoutMs = 5000;
-    WinHttpSetOption(hSession, WINHTTP_OPTION_CONNECT_TIMEOUT, &timeoutMs, sizeof(timeoutMs));
-    WinHttpSetOption(hSession, WINHTTP_OPTION_RECEIVE_TIMEOUT, &timeoutMs, sizeof(timeoutMs));
-
-    HINTERNET hConnect = WinHttpConnect(hSession, host.c_str(), port, 0);
-    if (!hConnect)
-    {
-        WinHttpCloseHandle(hSession);
-        state_.store(State::Error);
-        return;
-    }
-
-    auto tryUpgrade = [&](bool useTls) -> HINTERNET {
-        DWORD flags = useTls ? WINHTTP_FLAG_SECURE : 0;
-        HINTERNET hReq = WinHttpOpenRequest(
-            hConnect, L"GET", L"/", nullptr, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, flags);
-        if (!hReq)
-            return nullptr;
-        if (!WinHttpSetOption(hReq, WINHTTP_OPTION_UPGRADE_TO_WEB_SOCKET, nullptr, 0))
-        {
-            WinHttpCloseHandle(hReq);
-            return nullptr;
-        }
-        if (!WinHttpSendRequest(hReq, WINHTTP_NO_ADDITIONAL_HEADERS, 0, nullptr, 0, 0, 0) ||
-            !WinHttpReceiveResponse(hReq, nullptr))
-        {
-            WinHttpCloseHandle(hReq);
-            return nullptr;
-        }
-        HINTERNET hWs = WinHttpWebSocketCompleteUpgrade(hReq, 0);
-        WinHttpCloseHandle(hReq);
-        return hWs;
-    };
-
-    HINTERNET hWs = nullptr;
-    if (!forcePlain)
-        hWs = tryUpgrade(true);
-    if (!hWs && !stopRequested_.load())
-        hWs = tryUpgrade(false);
-
-    if (!hWs)
+    if (!ParseConnectionTarget(hostPort, host, port, forcePlain, slot, pass))
     {
         {
             std::lock_guard<std::mutex> lock(mutex_);
-            statusText_ = "Connection failed";
+            statusText_ = "Invalid server address";
         }
         state_.store(State::Error);
-        PushFeedMessage("Failed to connect to " + hostPort, 0xEF5350FF);
-        WinHttpCloseHandle(hConnect);
-        WinHttpCloseHandle(hSession);
+        ++uiRevision_;
         return;
     }
+    if (!slot.empty() && slot != slotName)
+        slotName = slot;
+    if (!pass.empty() && pass != password)
+        password = pass;
 
-    std::string recvAccum;
-    std::vector<char> chunk(16384);
+    static constexpr int kRetryDelays[] = { 2, 5, 10, 20, 30 };
+    int retryAttempt = 0;
+    bool everConnected = false;
 
     while (!stopRequested_.load())
     {
-        FlushSendQueue(hWs);
-
-        DWORD bytesRead = 0;
-        WINHTTP_WEB_SOCKET_BUFFER_TYPE bufType = WINHTTP_WEB_SOCKET_BINARY_MESSAGE_BUFFER_TYPE;
-        DWORD err = WinHttpWebSocketReceive(hWs, chunk.data(), static_cast<DWORD>(chunk.size()), &bytesRead, &bufType);
-        if (err == ERROR_WINHTTP_TIMEOUT)
+        HINTERNET hSession = WinHttpOpen(
+            L"EnderLiliesDecrypted/1.1",
+            WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+            WINHTTP_NO_PROXY_NAME,
+            WINHTTP_NO_PROXY_BYPASS,
+            0);
+        if (!hSession)
         {
-            continue;
+            state_.store(State::Error);
+            ++uiRevision_;
+            return;
         }
-        if (err != ERROR_SUCCESS)
+
+        DWORD timeoutMs = 5000;
+        WinHttpSetOption(hSession, WINHTTP_OPTION_CONNECT_TIMEOUT, &timeoutMs, sizeof(timeoutMs));
+        WinHttpSetOption(hSession, WINHTTP_OPTION_RECEIVE_TIMEOUT, &timeoutMs, sizeof(timeoutMs));
+
+        HINTERNET hConnect = WinHttpConnect(hSession, host.c_str(), port, 0);
+        if (!hConnect)
         {
-            if (!stopRequested_.load())
+            WinHttpCloseHandle(hSession);
+            state_.store(State::Error);
+            ++uiRevision_;
+            return;
+        }
+
+        auto tryUpgrade = [&](bool useTls) -> HINTERNET {
+            DWORD flags = useTls ? WINHTTP_FLAG_SECURE : 0;
+            HINTERNET hReq = WinHttpOpenRequest(
+                hConnect, L"GET", L"/", nullptr, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, flags);
+            if (!hReq)
+                return nullptr;
+            if (!WinHttpSetOption(hReq, WINHTTP_OPTION_UPGRADE_TO_WEB_SOCKET, nullptr, 0))
             {
-                std::lock_guard<std::mutex> lock(mutex_);
-                statusText_ = "Disconnected (network error)";
-                state_.store(State::Disconnected);
-                PushFeedMessage("Disconnected from Archipelago server.", 0xEF9A9AFF);
+                WinHttpCloseHandle(hReq);
+                return nullptr;
             }
-            break;
+            if (!WinHttpSendRequest(hReq, WINHTTP_NO_ADDITIONAL_HEADERS, 0, nullptr, 0, 0, 0) ||
+                !WinHttpReceiveResponse(hReq, nullptr))
+            {
+                WinHttpCloseHandle(hReq);
+                return nullptr;
+            }
+            HINTERNET hWs = WinHttpWebSocketCompleteUpgrade(hReq, 0);
+            WinHttpCloseHandle(hReq);
+            return hWs;
+        };
+
+        HINTERNET hWs = nullptr;
+        if (!forcePlain)
+            hWs = tryUpgrade(true);
+        if (!hWs && !stopRequested_.load())
+            hWs = tryUpgrade(false);
+
+        if (!hWs)
+        {
+            WinHttpCloseHandle(hConnect);
+            WinHttpCloseHandle(hSession);
+            if (!everConnected)
+            {
+                {
+                    std::lock_guard<std::mutex> lock(mutex_);
+                    statusText_ = "Connection failed";
+                }
+                state_.store(State::Error);
+                ++uiRevision_;
+                PushFeedMessage("Failed to connect to " + hostPort, 0xEF5350FF);
+                return;
+            }
+        }
+        else
+        {
+            std::string recvAccum;
+            std::vector<char> chunk(16384);
+
+            while (!stopRequested_.load())
+            {
+                FlushSendQueue(hWs);
+                if (state_.load() == State::Connected)
+                {
+                    everConnected = true;
+                    retryAttempt = 0;
+                }
+
+                DWORD bytesRead = 0;
+                WINHTTP_WEB_SOCKET_BUFFER_TYPE bufType = WINHTTP_WEB_SOCKET_BINARY_MESSAGE_BUFFER_TYPE;
+                DWORD err = WinHttpWebSocketReceive(hWs, chunk.data(), static_cast<DWORD>(chunk.size()), &bytesRead, &bufType);
+                if (err == ERROR_WINHTTP_TIMEOUT)
+                {
+                    continue;
+                }
+                if (err != ERROR_SUCCESS || bufType == WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE)
+                {
+                    break;
+                }
+
+                recvAccum.append(chunk.data(), bytesRead);
+                if (bufType == WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE)
+                {
+                    HandlePacket(recvAccum);
+                    recvAccum.clear();
+                    FlushSendQueue(hWs);
+                }
+            }
+
+            WinHttpWebSocketClose(hWs, WINHTTP_WEB_SOCKET_SUCCESS_CLOSE_STATUS, nullptr, 0);
+            WinHttpCloseHandle(hWs);
+            WinHttpCloseHandle(hConnect);
+            WinHttpCloseHandle(hSession);
         }
 
-        if (bufType == WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE)
-        {
-            PushFeedMessage("Server closed connection.", 0xEF9A9AFF);
-            state_.store(State::Disconnected);
+        if (stopRequested_.load() || !everConnected)
             break;
-        }
 
-        recvAccum.append(chunk.data(), bytesRead);
-        if (bufType == WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE)
+        int delaySec = kRetryDelays[std::min<int>(retryAttempt++, 4)];
         {
-            HandlePacket(recvAccum);
-            recvAccum.clear();
-            FlushSendQueue(hWs);
+            std::lock_guard<std::mutex> lock(mutex_);
+            statusText_ = "Reconnecting in " + std::to_string(delaySec) + "s...";
         }
+        state_.store(State::Connecting);
+        ++uiRevision_;
+        PushFeedMessage("Connection lost. Reconnecting in " + std::to_string(delaySec) + "s...", 0xFFE082FF);
+
+        for (int ms = 0; ms < delaySec * 1000 && !stopRequested_.load(); ms += 100)
+            Sleep(100);
     }
 
-    WinHttpWebSocketClose(hWs, WINHTTP_WEB_SOCKET_SUCCESS_CLOSE_STATUS, nullptr, 0);
-    WinHttpCloseHandle(hWs);
-    WinHttpCloseHandle(hConnect);
-    WinHttpCloseHandle(hSession);
+    if (state_.load() != State::Error && state_.load() != State::SoloMode)
+    {
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            statusText_ = "Disconnected";
+        }
+        state_.store(State::Disconnected);
+        ++uiRevision_;
+    }
 }

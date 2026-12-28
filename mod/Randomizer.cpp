@@ -434,6 +434,8 @@ void Randomizer::NewMap()
 	_done.clear();
 	_bp_classes.clear();
 	_mapChecks.clear();
+	_roomTotalChecks = 0;
+	_roomClearedChecks = 0;
 	CG::UObject::ClearFunctions();
 
 	for (int i = 0; i < CG::UObject::GetGlobalObjects().Num(); ++i)
@@ -947,7 +949,7 @@ void Randomizer::UpdateDeathlink()
 	}
 }
 
-void Randomizer::QueueTipNotification(const FTableRowProxy& result)
+void Randomizer::QueueTipNotification(const FTableRowProxy& result, const std::string& senderName)
 {
 	auto* gm = static_cast<CG::AGameModeZenithBase*>(World()->AuthorityGameMode);
 	auto* pc = static_cast<CG::APC_Base_C*>(World()->OwningGameInstance->LocalPlayers[0]->PlayerController);
@@ -960,7 +962,16 @@ void Randomizer::QueueTipNotification(const FTableRowProxy& result)
 		return;
 
 	CG::FString str = CG::UKismetTextLibrary::STATIC_Conv_TextToString(data->Name);
-	auto wstr = str.ToWString() + L" was received from Archipelago";
+	std::wstring wstr = str.ToWString();
+	if (!senderName.empty() && senderName != "Server")
+	{
+		std::wstring wsender(senderName.begin(), senderName.end());
+		wstr += L" received from " + wsender;
+	}
+	else
+	{
+		wstr += L" received from Archipelago";
+	}
 
 	CG::FText text = pc->PlayerUI->WBP_TipNotification->TipText->Text;
 	text.SetFromString(CG::FString(wstr.c_str()));
@@ -1178,7 +1189,7 @@ void Randomizer::RefreshAptitudes()
 	}
 }
 
-void Randomizer::AddItem(const std::string& item)
+void Randomizer::AddItem(const std::string& item, const std::string& senderName)
 {
 	auto* pc = static_cast<CG::AZenithPlayerController*>(World()->OwningGameInstance->LocalPlayers[0]->PlayerController);
 	auto* gm = static_cast<CG::AGameModeZenithBase*>(World()->AuthorityGameMode);
@@ -1211,7 +1222,7 @@ void Randomizer::AddItem(const std::string& item)
 		pc->InventoryComponent->AddItem(handle);
 		if (!notif_visible)
 		{
-			QueueTipNotification(result);
+			QueueTipNotification(result, senderName);
 			notif_visible = true;
 		}
 	}
@@ -1251,15 +1262,16 @@ void Randomizer::RemoveItem(const std::string& item)
 
 void Randomizer::AddClearableCheck(const std::string& name, CG::UClearableComponent* comp)
 {
-	if (comp && !_completedChecks.count(name))
-		_mapChecks[comp] = name;
+	if (!comp)
+		return;
+	if (_completedChecks.count(name))
+		return;
+	if (_mapChecks.emplace(comp, name).second)
+		++_roomTotalChecks;
 }
 
 void Randomizer::UpdateChecks()
 {
-	size_t totalInRoom = _mapChecks.size();
-	size_t clearedInRoom = 0;
-
 	for (auto it = _mapChecks.begin(); it != _mapChecks.end();)
 	{
 		if (it->first && it->first->bCleared)
@@ -1279,7 +1291,7 @@ void Randomizer::UpdateChecks()
 				}
 			}
 			it = _mapChecks.erase(it);
-			++clearedInRoom;
+			++_roomClearedChecks;
 		}
 		else
 		{
@@ -1288,7 +1300,7 @@ void Randomizer::UpdateChecks()
 	}
 
 	if (!_lastRoomName.empty())
-		Overlay::UpdateRoomProgress(_lastRoomName, clearedInRoom, totalInRoom);
+		Overlay::UpdateRoomProgress(_lastRoomName, _roomClearedChecks, _roomTotalChecks);
 }
 
 void Randomizer::UpdateItems()
@@ -1297,12 +1309,16 @@ void Randomizer::UpdateItems()
 		return;
 
 	uint32_t savedCount = 0;
-	auto items = _apClient->PollReceivedItems(savedCount);
+	bool syncReady = false;
+	auto items = _apClient->PollReceivedItems(savedCount, syncReady);
+	if (!syncReady)
+		return;
+
 	for (size_t i = _receivedItems.size(); i < items.size(); ++i)
 	{
-		_receivedItems.push_back(items[i]);
+		_receivedItems.push_back(items[i].itemKey);
 		if (_need_ap_refresh || i >= savedCount)
-			AddItem(items[i]);
+			AddItem(items[i].itemKey, items[i].senderName);
 	}
 	notif_visible = false;
 	_need_ap_refresh = false;
