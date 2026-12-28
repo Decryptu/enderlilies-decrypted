@@ -232,8 +232,6 @@ namespace
 BOOL WINAPI DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved)
 {
 	(void)lpReserved;
-	if (DetourIsHelperProcess())
-		return TRUE;
 
 	switch (ul_reason_for_call)
 	{
