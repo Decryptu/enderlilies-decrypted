@@ -3,143 +3,260 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ender Lilies Decrypted — Archipelago Player Hub</title>
+  <title>Ender Lilies Decrypted — Archipelago</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="container">
-      <div class="eyebrow">Archipelago 0.6.8+ • Standalone Native UE4 Mod</div>
-      <h1>Ender Lilies Decrypted</h1>
-      <p class="subtitle">
-        Modernized Archipelago world and drop-in Win64 <code>xinput1_3.dll</code> mod with built-in WebSocket client,
-        in-game toast notifications &amp; overlay, Play Solo, DeathLink, automatic save isolation, and live web room tracker.
-      </p>
-      <nav class="tabs" role="tablist">
-        <button class="tab active" data-tab="setup">Setup Checklist</button>
-        <button class="tab" data-tab="yaml">YAML Generator</button>
-        <button class="tab" data-tab="map">Interactive Map &amp; Live Tracker</button>
+  <canvas id="rain-canvas" class="rain-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="game-header">
+    <div class="shell header-inner">
+      <div class="brand">
+        <div class="spirit-crest" title="Incompetent Sinner — Spirit of Land's End">
+          <img src="favicon.svg" alt="Incompetent Sinner emblem" width="44" height="44">
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>Ender Lilies</h1>
+            <span class="brand-sub">Decrypted</span>
+          </div>
+          <p class="brand-meta">Archipelago 0.6.8+ &nbsp;◆&nbsp; Standalone Win64 <code>xinput1_3.dll</code></p>
+        </div>
+      </div>
+
+      <nav class="game-nav" role="tablist" aria-label="Main menu">
+        <button class="tab active" data-tab="setup" role="tab" aria-selected="true">
+          <span class="tab-main">Respite</span>
+          <span class="tab-caption">Setup</span>
+        </button>
+        <button class="tab" data-tab="yaml" role="tab" aria-selected="false">
+          <span class="tab-main">Blightborn</span>
+          <span class="tab-caption">YAML Options</span>
+        </button>
+        <button class="tab" data-tab="map" role="tab" aria-selected="false">
+          <span class="tab-main">World Map</span>
+          <span class="tab-caption">Live Tracker</span>
+        </button>
       </nav>
     </div>
+    <div class="filigree-rule" aria-hidden="true"><span class="diamond"></span></div>
   </header>
 
-  <main class="container">
-    <section id="panel-setup" class="panel active">
-      <div class="card">
-        <h2>Interactive Setup Checklist</h2>
-        <div class="mode-switch">
-          <button class="pill active" data-mode="multiworld">Join Multiworld</button>
-          <button class="pill" data-mode="host">Host Multiworld</button>
-          <button class="pill" data-mode="solo">Play Solo (Offline)</button>
-        </div>
-        <ol id="checklist" class="checklist"></ol>
-      </div>
-      <div class="card grid-2">
-        <div>
-          <h3>Key In-Game Controls</h3>
-          <ul>
-            <li><strong>F1 / Insert</strong> — Toggle Archipelago overlay</li>
-            <li><strong>Always-on Toasts</strong> — Live item receive/send &amp; hint notifications with player names</li>
-            <li><strong>Chat bar</strong> — Send room messages or <code>!hint &lt;item&gt;</code> (<code>Ctrl+V</code> paste supported)</li>
-            <li><strong>DL toggle</strong> — Enable or disable DeathLink live</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Save Safety</h3>
-          <p>
-            Connecting to an Archipelago slot automatically snapshots your vanilla saves into
-            <code>SaveGames/AP_Backups/</code> (10 rolling backups) and swaps in an isolated per-seed profile.
-          </p>
+  <main class="shell main-stage">
+    <!-- RESPITE / SETUP PANEL -->
+    <section id="panel-setup" class="panel active" role="tabpanel">
+      <div class="respite-grid">
+        <aside class="respite-sidebar">
+          <div class="game-frame">
+            <div class="frame-heading">
+              <h2>Respite</h2>
+              <span class="heading-sub">Select Pilgrimage</span>
+            </div>
+            <div class="filigree-rule compact" aria-hidden="true"><span class="diamond"></span></div>
+            <div class="respite-menu" role="radiogroup" aria-label="Setup mode">
+              <button class="menu-item pill active" data-mode="multiworld" type="button">
+                <span class="cursor-diamond" aria-hidden="true"></span>
+                <span class="menu-item-text">
+                  <strong>Join Multiworld</strong>
+                  <small>Connect to a hosted Archipelago room</small>
+                </span>
+              </button>
+              <button class="menu-item pill" data-mode="host" type="button">
+                <span class="cursor-diamond" aria-hidden="true"></span>
+                <span class="menu-item-text">
+                  <strong>Host Multiworld</strong>
+                  <small>Generate a seed &amp; host for players</small>
+                </span>
+              </button>
+              <button class="menu-item pill" data-mode="solo" type="button">
+                <span class="cursor-diamond" aria-hidden="true"></span>
+                <span class="menu-item-text">
+                  <strong>Play Solo</strong>
+                  <small>Run offline with isolated local saves</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="game-frame">
+            <div class="frame-heading">
+              <h3>In-Game Controls</h3>
+            </div>
+            <div class="filigree-rule compact" aria-hidden="true"><span class="diamond"></span></div>
+            <ul class="keybind-list">
+              <li>
+                <span class="keycaps"><kbd>F1</kbd><span class="key-sep">/</span><kbd>INS</kbd></span>
+                <span>Toggle in-game Archipelago overlay</span>
+              </li>
+              <li>
+                <span class="keycaps"><kbd>CTRL</kbd><span class="key-sep">+</span><kbd>V</kbd></span>
+                <span>Paste server, slot, or <code>!hint</code> into chat</span>
+              </li>
+              <li>
+                <span class="keycaps"><kbd>TOASTS</kbd></span>
+                <span>Always-on live item receive, send &amp; hint feed</span>
+              </li>
+              <li>
+                <span class="keycaps"><kbd>DL</kbd></span>
+                <span>Toggle DeathLink live from the overlay</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="game-frame finding-note">
+            <div class="frame-heading">
+              <h3>Save Sanctuary</h3>
+            </div>
+            <div class="filigree-rule compact" aria-hidden="true"><span class="diamond"></span></div>
+            <p class="lore-text">
+              Connecting to an Archipelago slot automatically snapshots your vanilla saves into
+              <code>SaveGames/AP_Backups/</code> (10 rolling backups) and swaps in an isolated per-seed profile.
+            </p>
+          </div>
+        </aside>
+
+        <div class="respite-main">
+          <div class="game-frame">
+            <div class="frame-heading split">
+              <div>
+                <h2>Preparation Rite</h2>
+                <span class="heading-sub" id="checklist-mode-label">Join Multiworld</span>
+              </div>
+              <div class="rite-meta">
+                <span id="checklist-progress" class="counter-tag">0 / 0</span>
+                <button id="btn-reset-checklist" type="button" class="el-btn subtle small">Reset</button>
+              </div>
+            </div>
+            <div class="filigree-rule compact" aria-hidden="true"><span class="diamond"></span></div>
+            <ol id="checklist" class="checklist"></ol>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="panel-yaml" class="panel">
+    <!-- BLIGHTBORN / YAML GENERATOR PANEL -->
+    <section id="panel-yaml" class="panel" role="tabpanel">
       <div class="yaml-layout">
-        <div class="card">
-          <h2>Player Options</h2>
-          <div class="field-row">
-            <label for="player-name">Player / Slot Name</label>
-            <input id="player-name" type="text" value="Lily" maxlength="16">
+        <div class="game-frame">
+          <div class="frame-heading split">
+            <div>
+              <h2>Blightborn Options</h2>
+              <span class="heading-sub">Configure your Archipelago YAML</span>
+            </div>
+            <span class="counter-tag" id="options-count">Options</span>
           </div>
-          <div class="field-row">
-            <label for="yaml-desc">Description</label>
-            <input id="yaml-desc" type="text" value="Ender Lilies Decrypted YAML">
-          </div>
-          <div id="options-form" class="options-grid"></div>
-        </div>
-        <div class="card sticky">
-          <div class="card-header">
-            <h2>Generated YAML</h2>
-            <div class="actions">
-              <button id="btn-copy-yaml" class="btn">Copy</button>
-              <button id="btn-dl-yaml" class="btn primary">Download .yaml</button>
+          <div class="filigree-rule compact" aria-hidden="true"><span class="diamond"></span></div>
+
+          <div class="identity-grid">
+            <div class="field-row">
+              <label for="player-name">Player / Slot Name</label>
+              <input id="player-name" type="text" value="Lily" maxlength="16" autocomplete="off">
+            </div>
+            <div class="field-row">
+              <label for="yaml-desc">Description</label>
+              <input id="yaml-desc" type="text" value="Ender Lilies Decrypted YAML" autocomplete="off">
             </div>
           </div>
+
+          <div id="options-form" class="options-grid"></div>
+        </div>
+
+        <div class="game-frame tablet-frame sticky">
+          <div class="frame-heading split">
+            <div>
+              <h2>Stone Tablet</h2>
+              <span class="heading-sub">Generated YAML</span>
+            </div>
+            <div class="actions">
+              <button id="btn-copy-yaml" type="button" class="el-btn">Copy</button>
+              <button id="btn-dl-yaml" type="button" class="el-btn primary">Download .yaml</button>
+            </div>
+          </div>
+          <div class="filigree-rule compact" aria-hidden="true"><span class="diamond"></span></div>
           <pre id="yaml-preview" class="code-box"></pre>
         </div>
       </div>
     </section>
 
-    <section id="panel-map" class="panel">
-      <div class="card tracker-card">
-        <div class="card-header">
+    <!-- WORLD MAP / LIVE TRACKER PANEL -->
+    <section id="panel-map" class="panel" role="tabpanel">
+      <div class="game-frame tracker-hud">
+        <div class="frame-heading split">
           <div>
-            <h2>Live Archipelago Session &amp; Spoiler Tracker</h2>
-            <p class="muted" style="margin:0;">Connect read-only to your Archipelago room to track checks live on the map, or load a <code>Spoiler.txt</code> log.</p>
+            <h2>Land's End — Live Session</h2>
+            <span class="heading-sub">Connect read-only to an Archipelago room or inspect a Spoiler.txt</span>
           </div>
-          <span id="tracker-status" class="status-pill">Not connected</span>
+          <span id="tracker-status" class="status-sigil">Not connected</span>
         </div>
 
         <form id="tracker-form" class="tracker-bar">
-          <input id="ap-server" type="text" placeholder="archipelago.gg:38281" autocomplete="off">
-          <input id="ap-slot" type="text" placeholder="Slot Name" autocomplete="off">
-          <input id="ap-pass" type="password" placeholder="Password (optional)" autocomplete="off">
-          <button id="btn-ap-connect" type="submit" class="btn primary">Connect Live</button>
-          <button id="btn-ap-disconnect" type="button" class="btn" hidden>Disconnect</button>
-          <label class="btn file-btn" title="Load an Archipelago Spoiler.txt">
-            Load Spoiler.txt
+          <input id="ap-server" type="text" placeholder="archipelago.gg:38281" autocomplete="off" aria-label="Server address">
+          <input id="ap-slot" type="text" placeholder="Slot Name" autocomplete="off" aria-label="Slot name">
+          <input id="ap-pass" type="password" placeholder="Password (optional)" autocomplete="off" aria-label="Password">
+          <button id="btn-ap-connect" type="submit" class="el-btn primary">Connect</button>
+          <button id="btn-ap-disconnect" type="button" class="el-btn danger" hidden>Disconnect</button>
+          <label class="el-btn file-btn" title="Load an Archipelago Spoiler.txt">
+            Spoiler.txt
             <input id="spoiler-file" type="file" accept=".txt,text/plain" hidden>
           </label>
         </form>
 
         <div id="spoiler-controls" class="spoiler-bar" hidden>
           <span id="spoiler-summary" class="muted"></span>
-          <select id="spoiler-player" hidden></select>
+          <select id="spoiler-player" hidden aria-label="Spoiler player"></select>
           <label class="inline-check">
             <input id="spoiler-reveal" type="checkbox">
+            <span class="check-box" aria-hidden="true"></span>
             <span>Reveal unfound items</span>
           </label>
-          <button id="btn-spoiler-clear" type="button" class="btn small">Close Spoiler</button>
+          <button id="btn-spoiler-clear" type="button" class="el-btn subtle small">Close Spoiler</button>
         </div>
 
         <div id="tracker-progress-wrap" class="progress-wrap" hidden>
+          <span class="gauge-cap" aria-hidden="true"></span>
           <div class="progress-bar"><div id="tracker-progress-fill" class="progress-fill"></div></div>
-          <span id="tracker-progress-text" class="muted">0 / 0 checks</span>
+          <span class="gauge-cap" aria-hidden="true"></span>
+          <span id="tracker-progress-text" class="counter-tag">0 / 0</span>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
+      <div class="game-frame map-frame">
+        <div class="frame-heading split">
           <div>
-            <h2>Land's End Interactive Room Atlas</h2>
-            <p class="muted" style="margin:0;">Scroll or pinch to zoom, drag to pan, and click any room pin to filter checks.</p>
+            <h2>World Map</h2>
+            <span class="heading-sub">Scroll or pinch to zoom · drag to pan · click a room pin to filter</span>
           </div>
           <div class="atlas-legend">
-            <span class="leg"><i class="dot uncleared"></i>Remaining</span>
-            <span class="leg"><i class="dot partial"></i>Partial</span>
-            <span class="leg"><i class="dot cleared"></i>Cleared</span>
-            <span class="leg"><i class="dot boss"></i>Boss Room</span>
+            <span class="leg"><i class="leg-room uncleared"></i>Remaining</span>
+            <span class="leg"><i class="leg-room partial"></i>Partial</span>
+            <span class="leg"><i class="leg-room cleared"></i>Purified</span>
+            <span class="leg"><i class="leg-room boss"></i>Boss</span>
+            <span class="leg"><i class="leg-respite"></i>Respite</span>
           </div>
         </div>
+        <div class="filigree-rule compact" aria-hidden="true"><span class="diamond"></span></div>
         <div id="atlas-container" class="atlas-stage"></div>
       </div>
 
-      <div class="card">
+      <div class="game-frame">
+        <div class="frame-heading split">
+          <div>
+            <h2>Findings &amp; Checks</h2>
+            <span class="heading-sub">All randomized locations across Land's End</span>
+          </div>
+          <span id="check-count" class="counter-tag">0 checks</span>
+        </div>
+        <div class="filigree-rule compact" aria-hidden="true"><span class="diamond"></span></div>
+
         <div class="filter-bar">
           <input id="check-search" type="search" placeholder="Search checks, rooms, vanilla or found items...">
-          <select id="area-filter"><option value="ALL">All Areas</option></select>
-          <select id="group-filter">
+          <select id="area-filter" aria-label="Filter by area"><option value="ALL">All Areas</option></select>
+          <select id="group-filter" aria-label="Filter by type">
             <option value="ALL">All Types</option>
             <option value="Boss">Bosses</option>
             <option value="SubSpirit">Sub-Spirits</option>
@@ -147,20 +264,20 @@
             <option value="Finding">Findings</option>
             <option value="Standard">Standard</option>
           </select>
-          <select id="status-filter" hidden>
+          <select id="status-filter" hidden aria-label="Filter by status">
             <option value="ALL">All Statuses</option>
             <option value="REMAINING">Remaining Only</option>
-            <option value="FOUND">Found Only</option>
+            <option value="FOUND">Purified Only</option>
           </select>
-          <button id="room-pill" type="button" class="btn small" hidden></button>
-          <span id="check-count" class="badge">0 checks</span>
+          <button id="room-pill" type="button" class="el-btn small room-filter-btn" hidden></button>
         </div>
+
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th id="th-status" hidden>Status</th>
-                <th>Check Name</th>
+                <th>Location</th>
                 <th>Area</th>
                 <th>Type</th>
                 <th id="th-item" hidden>Item</th>
@@ -174,8 +291,13 @@
     </section>
   </main>
 
-  <footer class="footer container">
-    Ender Lilies Decrypted • Derived from Trexounay's EnderLilies.Archipelago &amp; EnderLilies.Randomizer (with tracker inspiration from Lurch9229).
+  <footer class="game-footer">
+    <div class="filigree-rule" aria-hidden="true"><span class="diamond"></span></div>
+    <div class="shell footer-inner">
+      <span>Ender Lilies Decrypted</span>
+      <span class="footer-sep">◆</span>
+      <span>Derived from Trexounay's EnderLilies.Archipelago &amp; EnderLilies.Randomizer (tracker inspiration from Lurch9229)</span>
+    </div>
   </footer>
 
   <script type="module" src="app.js"></script>

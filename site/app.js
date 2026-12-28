@@ -1,8 +1,8 @@
 import { parseSpoiler, RoomTracker } from "./tracker.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const MAP_IMAGE_URL = "./assets/maps/landsend.png";
 const ROOM_PREF_KEY = "el-decrypted-room-pref";
+const CHECKLIST_KEY = "el-decrypted-checklist-v1";
 
 let WORLD_DATA = null;
 let MAPS_META = null;
@@ -10,6 +10,7 @@ let LOC_BY_ADDR = new Map();
 let ROOM_BY_ADDR = new Map();
 let selectedRoomId = "";
 let recentChecks = new Set();
+let activeMode = "multiworld";
 
 const OPTION_VALUES = {};
 const viewState = { x: 0, y: 0, w: 2200, h: 1320, initialized: false };
@@ -36,18 +37,24 @@ const tracking = {
   },
 };
 
+const MODE_LABELS = {
+  multiworld: "Join Multiworld",
+  host: "Host Multiworld",
+  solo: "Play Solo (Offline)",
+};
+
 const CHECKLISTS = {
   multiworld: [
     "Download the latest Ender Lilies Decrypted release (xinput1_3.dll).",
     "Copy xinput1_3.dll into your Steam folder: ENDER LILIES\\EnderLilies\\Binaries\\Win64\\ (next to EnderLiliesSteam-Win64-Shipping.exe).",
-    "Generate and submit your YAML from the YAML Generator tab.",
+    "Generate and submit your YAML from the Blightborn YAML Options tab.",
     "Launch Ender Lilies through Steam and press F1 (or Insert) to open the in-game Archipelago overlay.",
     "Enter your server:port, Slot Name, and Password, then click Connect before loading your save.",
-    "Optional: connect the Interactive Map & Live Tracker tab on this site (or PopTracker) to follow checks in real time."
+    "Optional: connect the World Map tab on this site (or PopTracker) to follow checks in real time."
   ],
   host: [
     "Install Archipelago 0.6.8+ and place enderlilies.apworld into Archipelago's custom_worlds folder.",
-    "Collect player YAMLs (use the YAML Generator tab for Ender Lilies) into Archipelago's Players folder.",
+    "Collect player YAMLs (use the Blightborn YAML Options tab for Ender Lilies) into Archipelago's Players folder.",
     "Run ArchipelagoGenerate and host the resulting .zip on archipelago.gg or ArchipelagoServer.",
     "Share the host:port with players — they only need xinput1_3.dll (no LiveSplit required)."
   ],
@@ -58,12 +65,160 @@ const CHECKLISTS = {
   ]
 };
 
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+
+function startRainAtmosphere() {
+  const canvas = document.getElementById("rain-canvas");
+  if (!canvas) return;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let w = 0;
+  let h = 0;
+  const drops = [];
+  const motes = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  for (let i = 0; i < 64; i++) {
+    drops.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      len: 14 + Math.random() * 22,
+      speed: 3.4 + Math.random() * 3.8,
+      alpha: 0.05 + Math.random() * 0.09,
+    });
+  }
+  for (let i = 0; i < 20; i++) {
+    motes.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1.0 + Math.random() * 1.8,
+      vx: -0.25 + Math.random() * 0.5,
+      vy: 0.22 + Math.random() * 0.45,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.08 + Math.random() * 0.14,
+    });
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.lineWidth = 1;
+    for (const d of drops) {
+      ctx.strokeStyle = `rgba(210, 206, 196, ${d.alpha})`;
+      ctx.beginPath();
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x - d.len * 0.18, d.y + d.len);
+      ctx.stroke();
+      d.x -= d.speed * 0.18;
+      d.y += d.speed;
+      if (d.y > h + 20) {
+        d.y = -24;
+        d.x = Math.random() * (w + 160);
+      }
+    }
+
+    for (const m of motes) {
+      m.phase += 0.014;
+      m.x += m.vx + Math.sin(m.phase) * 0.25;
+      m.y += m.vy;
+      if (m.y > h + 10) {
+        m.y = -10;
+        m.x = Math.random() * w;
+      }
+      ctx.fillStyle = `rgba(235, 226, 204, ${m.alpha})`;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
 function svgEl(tag, attrs = {}) {
   const el = document.createElementNS(SVG_NS, tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (v !== undefined && v !== null) el.setAttribute(k, String(v));
   }
   return el;
+}
+
+function loadChecklistState() {
+  try {
+    return JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveChecklistState(state) {
+  try {
+    localStorage.setItem(CHECKLIST_KEY, JSON.stringify(state));
+  } catch { /* ignore quota */ }
+}
+
+function updateChecklistProgress(mode) {
+  const steps = CHECKLISTS[mode] || [];
+  const state = loadChecklistState();
+  const checked = new Set(state[mode] || []);
+  const el = document.getElementById("checklist-progress");
+  if (el) el.textContent = `${checked.size} / ${steps.length} Complete`;
+}
+
+function renderChecklist(mode) {
+  activeMode = mode;
+  const labelEl = document.getElementById("checklist-mode-label");
+  if (labelEl) labelEl.textContent = MODE_LABELS[mode] || mode;
+
+  const list = document.getElementById("checklist");
+  list.innerHTML = "";
+  const state = loadChecklistState();
+  const checked = new Set(state[mode] || []);
+
+  (CHECKLISTS[mode] || []).forEach((step, idx) => {
+    const li = document.createElement("li");
+    const label = document.createElement("label");
+
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = checked.has(idx);
+    input.addEventListener("change", () => {
+      const next = loadChecklistState();
+      const set = new Set(next[mode] || []);
+      if (input.checked) set.add(idx);
+      else set.delete(idx);
+      next[mode] = [...set];
+      saveChecklistState(next);
+      updateChecklistProgress(mode);
+    });
+
+    const sigil = document.createElement("span");
+    sigil.className = "step-sigil";
+    sigil.setAttribute("aria-hidden", "true");
+
+    const num = document.createElement("span");
+    num.className = "step-num";
+    num.textContent = ROMAN[idx] || String(idx + 1);
+
+    const text = document.createElement("span");
+    text.className = "step-text";
+    text.textContent = step;
+
+    label.append(input, sigil, num, text);
+    li.appendChild(label);
+    list.appendChild(li);
+  });
+
+  updateChecklistProgress(mode);
 }
 
 function marksStorageKey(spoiler) {
@@ -85,16 +240,6 @@ function saveMarks() {
   try {
     localStorage.setItem(marksStorageKey(tracking.spoiler), JSON.stringify([...tracking.marks]));
   } catch { /* ignore quota */ }
-}
-
-function renderChecklist(mode) {
-  const list = document.getElementById("checklist");
-  list.innerHTML = "";
-  (CHECKLISTS[mode] || []).forEach((step) => {
-    const li = document.createElement("li");
-    li.innerHTML = `<label><input type="checkbox"><span>${step}</span></label>`;
-    list.appendChild(li);
-  });
 }
 
 function buildYamlText() {
@@ -122,6 +267,9 @@ function updateYamlPreview() {
 function renderOptionsForm() {
   const container = document.getElementById("options-form");
   container.innerHTML = "";
+  const countBadge = document.getElementById("options-count");
+  if (countBadge) countBadge.textContent = `${WORLD_DATA.options.length} Options`;
+
   for (const opt of WORLD_DATA.options) {
     OPTION_VALUES[opt.name] = opt.default;
     const card = document.createElement("div");
@@ -158,16 +306,21 @@ function renderOptionsForm() {
       card.appendChild(inp);
     } else {
       const wrap = document.createElement("label");
-      wrap.style.fontWeight = "400";
+      wrap.className = "opt-toggle";
       const chk = document.createElement("input");
       chk.type = "checkbox";
       chk.checked = Boolean(opt.default);
+      const box = document.createElement("span");
+      box.className = "check-box";
+      box.setAttribute("aria-hidden", "true");
+      const txt = document.createElement("span");
+      txt.textContent = chk.checked ? "Enabled" : "Disabled";
       chk.addEventListener("change", () => {
         OPTION_VALUES[opt.name] = chk.checked;
+        txt.textContent = chk.checked ? "Enabled" : "Disabled";
         updateYamlPreview();
       });
-      wrap.appendChild(chk);
-      wrap.appendChild(document.createTextNode(" Enabled"));
+      wrap.append(chk, box, txt);
       card.appendChild(wrap);
     }
 
@@ -186,9 +339,7 @@ function attachPanZoom(viewport, svg, baseW, baseH) {
   if (!viewState.initialized) {
     Object.assign(viewState, { x: 0, y: 0, w: baseW, h: baseH, initialized: true });
   }
-  const pins = [...svg.querySelectorAll(".atlas-pin")];
   const clampW = (w) => Math.min(baseW, Math.max(baseW / 6, w));
-  let pinScale = "";
 
   function apply() {
     viewState.w = clampW(viewState.w);
@@ -197,12 +348,6 @@ function attachPanZoom(viewport, svg, baseW, baseH) {
     viewState.y = Math.max(0, Math.min(baseH - viewState.h, viewState.y));
     svg.setAttribute("viewBox", `${viewState.x.toFixed(1)} ${viewState.y.toFixed(1)} ${viewState.w.toFixed(1)} ${viewState.h.toFixed(1)}`);
     viewport.classList.toggle("zoomed", viewState.w < baseW);
-    const scale = Math.sqrt(viewState.w / baseW).toFixed(3);
-    if (scale === pinScale) return;
-    pinScale = scale;
-    for (const pin of pins) {
-      pin.setAttribute("transform", `translate(${pin.dataset.x}, ${pin.dataset.y}) scale(${scale})`);
-    }
   }
   apply();
 
@@ -264,7 +409,7 @@ function attachPanZoom(viewport, svg, baseW, baseH) {
   }
   viewport.addEventListener("pointerdown", (event) => {
     if (event.button !== 0 || pointers.size > 1) return;
-    if (!pointers.size && event.target.closest(".atlas-pin")) return;
+    if (!pointers.size && event.target.closest(".map-room.interactive")) return;
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     viewport.setPointerCapture(event.pointerId);
     takeGrip();
@@ -337,17 +482,42 @@ function renderAtlas() {
     viewBox: `0 0 ${width} ${height}`,
     preserveAspectRatio: "xMidYMid meet",
   });
-  svg.append(svgEl("image", { href: MAP_IMAGE_URL, x: 0, y: 0, width, height }));
 
-  const pinLayer = svgEl("g", { class: "atlas-pins" });
+  // Subtle architectural drafting grid
+  const gridLayer = svgEl("g", { class: "map-grid" });
+  for (let gx = 80; gx < width; gx += 80) {
+    gridLayer.append(svgEl("line", { class: "map-grid-line", x1: gx, y1: 0, x2: gx, y2: height }));
+  }
+  for (let gy = 80; gy < height; gy += 80) {
+    gridLayer.append(svgEl("line", { class: "map-grid-line", x1: 0, y1: gy, x2: width, y2: gy }));
+  }
+  svg.append(gridLayer);
+
+  // Room-to-room connections
+  const edgeLayer = svgEl("g", { class: "map-edges" });
+  for (const edge of MAPS_META.edges || []) {
+    const ra = MAPS_META.rooms[edge.a];
+    const rb = MAPS_META.rooms[edge.b];
+    if (!ra || !rb) continue;
+    const isDimmed = areaFilter !== "ALL" && ra.area_name !== areaFilter && rb.area_name !== areaFilter;
+    const line = svgEl("line", {
+      class: `map-edge${edge.kind === "area_transition" ? " transition" : ""}${isDimmed ? " dimmed" : ""}`,
+      x1: ra.x,
+      y1: ra.y,
+      x2: rb.x,
+      y2: rb.y,
+    });
+    edgeLayer.append(line);
+  }
+  svg.append(edgeLayer);
+
+  const roomLayer = svgEl("g", { class: "map-rooms" });
   const tooltip = document.createElement("div");
   tooltip.className = "atlas-tooltip";
   tooltip.hidden = true;
 
   for (const [roomId, room] of Object.entries(MAPS_META.rooms)) {
-    if (!room.checks || room.checks.length === 0) continue;
-
-    const roomLocs = room.checks.map((addr) => LOC_BY_ADDR.get(addr)).filter(Boolean);
+    const roomLocs = (room.checks || []).map((addr) => LOC_BY_ADDR.get(addr)).filter(Boolean);
     const matchingLocs = roomLocs.filter((loc) => {
       if (groupFilter !== "ALL" && loc.group !== groupFilter) return false;
       if (tracking.active) {
@@ -357,8 +527,8 @@ function renderAtlas() {
       }
       return true;
     });
-    if (!matchingLocs.length) continue;
 
+    const hasMatching = matchingLocs.length > 0;
     const foundCount = matchingLocs.filter((loc) => tracking.found(loc.address)).length;
     const totalCount = matchingLocs.length;
     const isLit = matchingLocs.some((loc) => recentChecks.has(loc.address));
@@ -366,92 +536,151 @@ function renderAtlas() {
     const isDimmed = areaFilter !== "ALL" && room.area_name !== areaFilter;
 
     const g = svgEl("g", {
-      class: "atlas-pin",
-      transform: `translate(${room.x}, ${room.y})`,
-      tabindex: "0",
-      role: "button",
-      "aria-label": `${room.label}: ${tracking.active ? `${foundCount}/${totalCount} found` : `${totalCount} checks`}`,
+      class: "map-room",
+      ...(hasMatching ? {
+        tabindex: "0",
+        role: "button",
+        "aria-label": `${room.label}: ${tracking.active ? `${foundCount}/${totalCount} purified` : `${totalCount} checks`}`,
+      } : {}),
     });
-    g.dataset.x = room.x;
-    g.dataset.y = room.y;
+
+    if (hasMatching) {
+      g.classList.add("interactive", "has-checks");
+    }
     if (room.boss) g.classList.add("boss");
     if (isSelected) g.classList.add("selected");
     if (isDimmed) g.classList.add("dimmed");
     if (isLit) g.classList.add("lit");
-    if (tracking.active) {
+    if (hasMatching && tracking.active) {
       if (foundCount === totalCount) g.classList.add("cleared");
       else if (foundCount > 0) g.classList.add("partial");
     }
 
-    const r = totalCount >= 5 ? 12 : totalCount >= 2 ? 10 : 8.5;
+    const x0 = room.x - room.w / 2;
+    const y0 = room.y - room.h / 2;
+
     if (isSelected || isLit) {
-      g.append(svgEl("circle", { class: "pin-ring", r: r + 4.5 }));
-    }
-    if (room.boss) {
-      const d = r + 1.5;
-      g.append(svgEl("polygon", { class: "pin-body", points: `0,${-d} ${d},0 0,${d} ${-d},0` }));
-    } else {
-      g.append(svgEl("circle", { class: "pin-body", r }));
-    }
-
-    const labelNum = tracking.active ? (totalCount - foundCount) : totalCount;
-    if (labelNum > 0) {
-      const t = svgEl("text");
-      t.textContent = String(labelNum);
-      g.append(t);
+      g.append(svgEl("rect", {
+        class: "room-halo",
+        x: x0 - 3,
+        y: y0 - 3,
+        width: room.w + 6,
+        height: room.h + 6,
+        rx: 1,
+      }));
     }
 
-    const showTip = (event) => {
-      const summary = tracking.active
-        ? `${foundCount} / ${totalCount} found (${totalCount - foundCount} remaining)`
-        : `${totalCount} ${totalCount === 1 ? "check" : "checks"}`;
-      const previewLines = matchingLocs.slice(0, 4).map((loc) => {
-        const shortName = loc.name.includes(" - ") ? loc.name.split(" - ").slice(1).join(" - ") : loc.name;
-        const foundMark = tracking.active && tracking.found(loc.address) ? "✓ " : "";
-        const itemStr = tracking.item(loc.address);
-        return `${foundMark}${shortName}${itemStr ? ` → ${itemStr}` : ""}`;
+    g.append(svgEl("rect", {
+      class: "room-box",
+      x: x0,
+      y: y0,
+      width: room.w,
+      height: room.h,
+      rx: 1,
+    }));
+
+    if (room.respite) {
+      const rx = x0 + 5;
+      const ry = y0 + 5;
+      const d = 2.8;
+      g.append(svgEl("polygon", {
+        class: "room-respite",
+        points: `${rx},${ry - d} ${rx + d},${ry} ${rx},${ry + d} ${rx - d},${ry}`,
+      }));
+    }
+
+    if (hasMatching) {
+      const labelNum = tracking.active ? (totalCount - foundCount) : totalCount;
+      if (labelNum > 0) {
+        const t = svgEl("text", {
+          class: "room-count",
+          x: room.x,
+          y: room.y + 0.5,
+        });
+        t.textContent = String(labelNum);
+        g.append(t);
+      }
+
+      const showTip = (event) => {
+        const summary = tracking.active
+          ? `${foundCount} / ${totalCount} purified (${totalCount - foundCount} remaining)`
+          : `${totalCount} ${totalCount === 1 ? "check" : "checks"}`;
+        const previewLines = matchingLocs.slice(0, 4).map((loc) => {
+          const shortName = loc.name.includes(" - ") ? loc.name.split(" - ").slice(1).join(" - ") : loc.name;
+          const foundMark = tracking.active && tracking.found(loc.address) ? "◆ " : "◇ ";
+          const itemStr = tracking.item(loc.address);
+          return `${foundMark}${shortName}${itemStr ? ` → ${itemStr}` : ""}`;
+        });
+        if (matchingLocs.length > 4) previewLines.push(`+${matchingLocs.length - 4} more…`);
+
+        tooltip.replaceChildren();
+        const titleEl = document.createElement("strong");
+        titleEl.textContent = `${room.label} — ${room.area_name}`;
+        const sumEl = document.createElement("small");
+        sumEl.textContent = summary;
+        tooltip.append(titleEl, sumEl);
+        for (const line of previewLines) {
+          const s = document.createElement("small");
+          s.textContent = line;
+          tooltip.append(s);
+        }
+        tooltip.hidden = false;
+
+        const rect = stage.getBoundingClientRect();
+        const box = g.getBoundingClientRect();
+        const px = (event.clientX ?? box.right) - rect.left + 14;
+        const py = (event.clientY ?? box.bottom) - rect.top + 14;
+        tooltip.style.left = `${Math.min(Math.max(8, rect.width - 305), Math.max(8, px))}px`;
+        tooltip.style.top = `${Math.min(Math.max(8, rect.height - 130), Math.max(8, py))}px`;
+      };
+
+      g.addEventListener("pointerenter", showTip);
+      g.addEventListener("pointermove", showTip);
+      g.addEventListener("pointerleave", () => { tooltip.hidden = true; });
+      g.addEventListener("click", () => {
+        selectedRoomId = selectedRoomId === roomId ? "" : roomId;
+        updateRoomPill();
+        renderAllMapViews();
       });
-      if (matchingLocs.length > 4) previewLines.push(`+${matchingLocs.length - 4} more…`);
+      g.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          g.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        }
+      });
+    }
 
-      tooltip.replaceChildren();
-      const titleEl = document.createElement("strong");
-      titleEl.textContent = `${room.label} (${room.area_name})`;
-      const sumEl = document.createElement("small");
-      sumEl.textContent = summary;
-      tooltip.append(titleEl, sumEl);
-      for (const line of previewLines) {
-        const s = document.createElement("small");
-        s.textContent = line;
-        tooltip.append(s);
-      }
-      tooltip.hidden = false;
-
-      const rect = stage.getBoundingClientRect();
-      const box = g.getBoundingClientRect();
-      const px = (event.clientX ?? box.right) - rect.left + 14;
-      const py = (event.clientY ?? box.bottom) - rect.top + 14;
-      tooltip.style.left = `${Math.min(Math.max(8, rect.width - 290), Math.max(8, px))}px`;
-      tooltip.style.top = `${Math.min(Math.max(8, rect.height - 120), Math.max(8, py))}px`;
-    };
-
-    g.addEventListener("pointerenter", showTip);
-    g.addEventListener("pointermove", showTip);
-    g.addEventListener("pointerleave", () => { tooltip.hidden = true; });
-    g.addEventListener("click", () => {
-      selectedRoomId = selectedRoomId === roomId ? "" : roomId;
-      updateRoomPill();
-      renderAllMapViews();
-    });
-    g.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        g.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-      }
-    });
-    pinLayer.append(g);
+    roomLayer.append(g);
   }
+  svg.append(roomLayer);
 
-  svg.append(pinLayer);
+  // Crisp, collision-free serif biome labels
+  const labelLayer = svgEl("g", { class: "map-labels" });
+  for (const area of Object.values(MAPS_META.areas || {})) {
+    const isDimmed = areaFilter !== "ALL" && area.name !== areaFilter;
+    const isActive = areaFilter !== "ALL" && area.name === areaFilter;
+    const lx = area.label_x ?? area.cx;
+    const ly = area.label_y ?? (area.y - 24);
+    const halfRule = Math.max(40, area.name.length * 4.8);
+
+    labelLayer.append(svgEl("line", {
+      class: `map-area-rule${isDimmed ? " dimmed" : ""}`,
+      x1: lx - halfRule,
+      y1: ly + 11,
+      x2: lx + halfRule,
+      y2: ly + 11,
+    }));
+
+    const text = svgEl("text", {
+      class: `map-area-label${isActive ? " active-area" : ""}${isDimmed ? " dimmed" : ""}`,
+      x: lx,
+      y: ly,
+    });
+    text.textContent = area.name.toUpperCase();
+    labelLayer.append(text);
+  }
+  svg.append(labelLayer);
+
   viewport.append(svg);
   const controls = attachPanZoom(viewport, svg, width, height);
 
@@ -502,7 +731,7 @@ function updateProgressBar() {
   const pct = total > 0 ? (found / total) * 100 : 0;
   wrap.hidden = false;
   fill.style.width = `${pct.toFixed(1)}%`;
-  text.textContent = `${found} / ${total} checks (${pct.toFixed(1)}%)`;
+  text.textContent = `${found} / ${total} (${pct.toFixed(1)}%)`;
 }
 
 function renderChecksTable() {
@@ -523,7 +752,7 @@ function renderChecksTable() {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `check-status-btn${isFound ? " found" : ""}`;
-        btn.textContent = isFound ? "✓ Found" : "○ Open";
+        btn.textContent = isFound ? "◆ Purified" : "◇ Open";
         btn.addEventListener("click", () => {
           if (tracking.marks.has(loc.address)) tracking.marks.delete(loc.address);
           else tracking.marks.add(loc.address);
@@ -532,13 +761,14 @@ function renderChecksTable() {
         });
         tdStatus.appendChild(btn);
       } else {
-        tdStatus.textContent = isFound ? "✓ Found" : "○ Open";
-        tdStatus.style.color = isFound ? "var(--ok)" : "var(--muted)";
+        tdStatus.textContent = isFound ? "◆ Purified" : "◇ Open";
+        tdStatus.style.color = isFound ? "var(--pure)" : "var(--ash)";
       }
       tr.appendChild(tdStatus);
     }
 
     const tdName = document.createElement("td");
+    tdName.className = "col-loc";
     tdName.textContent = loc.name;
     const tdArea = document.createElement("td");
     tdArea.textContent = loc.area;
@@ -572,18 +802,24 @@ function renderAllMapViews() {
 function setTrackerStatus(kind, message) {
   const pill = document.getElementById("tracker-status");
   pill.textContent = message;
-  pill.className = `status-pill ${kind}`;
+  pill.className = `status-sigil ${kind}`;
   const connected = kind === "connected" || kind === "connecting" || kind === "retrying";
   document.getElementById("btn-ap-connect").hidden = connected;
   document.getElementById("btn-ap-disconnect").hidden = !connected;
 }
 
 async function init() {
+  startRainAtmosphere();
+
   document.querySelectorAll(".tab").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
       document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
       btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
       document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
     });
   });
@@ -595,6 +831,14 @@ async function init() {
       renderChecklist(btn.dataset.mode);
     });
   });
+
+  document.getElementById("btn-reset-checklist")?.addEventListener("click", () => {
+    const state = loadChecklistState();
+    state[activeMode] = [];
+    saveChecklistState(state);
+    renderChecklist(activeMode);
+  });
+
   renderChecklist("multiworld");
 
   const [worldResp, metaResp] = await Promise.all([
@@ -614,8 +858,12 @@ async function init() {
   document.getElementById("player-name").addEventListener("input", updateYamlPreview);
   document.getElementById("yaml-desc").addEventListener("input", updateYamlPreview);
 
-  document.getElementById("btn-copy-yaml").addEventListener("click", async () => {
+  const copyBtn = document.getElementById("btn-copy-yaml");
+  copyBtn.addEventListener("click", async () => {
     await navigator.clipboard.writeText(buildYamlText());
+    const prev = copyBtn.textContent;
+    copyBtn.textContent = "Copied";
+    setTimeout(() => { copyBtn.textContent = prev; }, 1400);
   });
   document.getElementById("btn-dl-yaml").addEventListener("click", () => {
     const player = document.getElementById("player-name").value.trim() || "Lily";
