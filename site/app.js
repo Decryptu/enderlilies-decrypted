@@ -43,26 +43,119 @@ const MODE_LABELS = {
   solo: "Play Solo (Offline)",
 };
 
+const REPO_URL = "https://github.com/Decryptu/enderlilies-decrypted";
+const RELEASE_URL = `${REPO_URL}/releases/latest`;
+const DL_DLL_URL = `${RELEASE_URL}/download/xinput1_3.dll`;
+const DL_APWORLD_URL = `${RELEASE_URL}/download/enderlilies.apworld`;
+const DL_TRACKER_URL = `${RELEASE_URL}/download/enderlilies-poptracker.zip`;
+const AP_RELEASES_URL = "https://github.com/ArchipelagoMW/Archipelago/releases/latest";
+const AP_HOST_URL = "https://archipelago.gg/uploads";
+const POPTRACKER_URL = "https://github.com/black-sliver/PopTracker/releases/latest";
+
 const CHECKLISTS = {
   multiworld: [
-    "Download the latest Ender Lilies Decrypted release (xinput1_3.dll).",
-    "Copy xinput1_3.dll into your Steam folder: ENDER LILIES\\EnderLilies\\Binaries\\Win64\\ (next to EnderLiliesSteam-Win64-Shipping.exe).",
-    "Generate and submit your YAML from the Blightborn YAML Options tab.",
-    "Launch Ender Lilies through Steam and press F1 (or Insert) to open the in-game Archipelago overlay.",
-    "Enter your server:port, Slot Name, and Password, then click Connect before loading your save.",
-    "Optional: connect the World Map tab on this site (or PopTracker) to follow checks in real time."
+    [
+      "Download ",
+      { text: "xinput1_3.dll", href: DL_DLL_URL },
+      " from the ",
+      { text: "latest Ender Lilies Decrypted release", href: RELEASE_URL },
+      ".",
+    ],
+    [
+      "Copy ",
+      { code: "xinput1_3.dll" },
+      " into your Steam folder: ",
+      { code: "ENDER LILIES\\EnderLilies\\Binaries\\Win64\\" },
+      " (next to ",
+      { code: "EnderLiliesSteam-Win64-Shipping.exe" },
+      ").",
+    ],
+    [
+      "Generate and submit your YAML from the ",
+      { text: "Blightborn YAML Options", tab: "yaml" },
+      " tab.",
+    ],
+    [
+      "Launch Ender Lilies through Steam and press ",
+      { code: "F1" },
+      " (or ",
+      { code: "Insert" },
+      ") to open the in-game Archipelago overlay.",
+    ],
+    [
+      "Enter your ",
+      { code: "server:port" },
+      ", Slot Name, and Password, then click Connect before loading your save.",
+    ],
+    [
+      "Optional: open the ",
+      { text: "World Map", tab: "map" },
+      " tab on this site — or install ",
+      { text: "PopTracker", href: POPTRACKER_URL },
+      " with ",
+      { text: "enderlilies-poptracker.zip", href: DL_TRACKER_URL },
+      " — to track checks live.",
+    ],
   ],
   host: [
-    "Install Archipelago 0.6.8+ and place enderlilies.apworld into Archipelago's custom_worlds folder.",
-    "Collect player YAMLs (use the Blightborn YAML Options tab for Ender Lilies) into Archipelago's Players folder.",
-    "Run ArchipelagoGenerate and host the resulting .zip on archipelago.gg or ArchipelagoServer.",
-    "Share the host:port with players — they only need xinput1_3.dll (no LiveSplit required)."
+    [
+      "Install ",
+      { text: "Archipelago 0.6.8+", href: AP_RELEASES_URL },
+      " and download ",
+      { text: "enderlilies.apworld", href: DL_APWORLD_URL },
+      " into Archipelago's ",
+      { code: "custom_worlds" },
+      " folder.",
+    ],
+    [
+      "Collect player YAMLs (use the ",
+      { text: "Blightborn YAML Options", tab: "yaml" },
+      " tab for Ender Lilies) into Archipelago's ",
+      { code: "Players" },
+      " folder.",
+    ],
+    [
+      "Run ",
+      { code: "ArchipelagoGenerate" },
+      " and host the resulting ",
+      { code: ".zip" },
+      " on ",
+      { text: "archipelago.gg", href: AP_HOST_URL },
+      " or ",
+      { code: "ArchipelagoServer" },
+      ".",
+    ],
+    [
+      "Share the ",
+      { code: "host:port" },
+      " with players — they only need ",
+      { text: "xinput1_3.dll", href: DL_DLL_URL },
+      " (no LiveSplit required).",
+    ],
   ],
   solo: [
-    "Copy xinput1_3.dll into ENDER LILIES\\EnderLilies\\Binaries\\Win64\\.",
-    "Optional: place an EnderLiliesSeed.txt next to xinput1_3.dll for a custom seed.",
-    "Launch Ender Lilies, press F1, and click Play Solo to run offline with isolated saves."
-  ]
+    [
+      "Download ",
+      { text: "xinput1_3.dll", href: DL_DLL_URL },
+      " from the ",
+      { text: "latest release", href: RELEASE_URL },
+      " and copy it into ",
+      { code: "ENDER LILIES\\EnderLilies\\Binaries\\Win64\\" },
+      ".",
+    ],
+    [
+      "Optional: place an ",
+      { code: "EnderLiliesSeed.txt" },
+      " next to ",
+      { code: "xinput1_3.dll" },
+      " for a custom seed.",
+    ],
+    [
+      "Launch Ender Lilies, press ",
+      { code: "F1" },
+      ", and click Play Solo to run offline with isolated saves.",
+    ],
+  ],
 };
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
@@ -211,7 +304,35 @@ function renderChecklist(mode) {
 
     const text = document.createElement("span");
     text.className = "step-text";
-    text.textContent = step;
+    for (const part of step) {
+      if (typeof part === "string") {
+        text.appendChild(document.createTextNode(part));
+      } else if (part.code) {
+        const c = document.createElement("code");
+        c.textContent = part.code;
+        text.appendChild(c);
+      } else if (part.href) {
+        const a = document.createElement("a");
+        a.className = "step-link";
+        a.href = part.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = part.text;
+        a.addEventListener("click", (ev) => ev.stopPropagation());
+        text.appendChild(a);
+      } else if (part.tab) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "step-tab-link";
+        b.textContent = part.text;
+        b.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          activateTab(part.tab);
+        });
+        text.appendChild(b);
+      }
+    }
 
     label.append(input, sigil, num, text);
     li.appendChild(label);
@@ -808,20 +929,22 @@ function setTrackerStatus(kind, message) {
   document.getElementById("btn-ap-disconnect").hidden = !connected;
 }
 
+function activateTab(tabName) {
+  document.querySelectorAll(".tab").forEach((b) => {
+    const on = b.dataset.tab === tabName;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  document.querySelectorAll(".panel").forEach((p) => {
+    p.classList.toggle("active", p.id === `panel-${tabName}`);
+  });
+}
+
 async function init() {
   startRainAtmosphere();
 
   document.querySelectorAll(".tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
-    });
+    btn.addEventListener("click", () => activateTab(btn.dataset.tab));
   });
 
   document.querySelectorAll(".pill").forEach((btn) => {
