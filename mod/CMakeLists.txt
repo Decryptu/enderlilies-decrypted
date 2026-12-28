@@ -31,7 +31,6 @@ else()
         "${detours_SOURCE_DIR}/src/modules.cpp"
         "${detours_SOURCE_DIR}/src/disasm.cpp"
         "${detours_SOURCE_DIR}/src/image.cpp"
-        "${detours_SOURCE_DIR}/src/creatwth.cpp"
     )
     target_include_directories(detours_static PUBLIC "${detours_SOURCE_DIR}/src")
     target_compile_definitions(detours_static PRIVATE WIN32_LEAN_AND_MEAN)
