@@ -4,7 +4,7 @@ Standing scope and future enhancements for **Ender Lilies Decrypted**.
 
 ## Status
 
-**v1.1.0 released** — all M1–M5 milestones (upstream audit, Archipelago `0.6.8+` world modernization, standalone native C++ `xinput1_3.dll` mod with built-in WebSocket client / DX11 overlay / always-on toast notifications / DataPackage name resolution / auto-reconnect / Play Solo / save isolation / DeathLink, IP-clean PopTracker pack with procedural Land's End room atlas, GitHub Pages player hub with live WebSocket session tracker and spoiler log support, and CI/release packaging) are complete.
+**v1.1.1 released** — all M1–M5 milestones (upstream audit, Archipelago `0.6.8+` world modernization, standalone native C++ `xinput1_3.dll` mod with built-in WebSocket client / DX11 overlay / always-on toast notifications / DataPackage name resolution / auto-reconnect / Play Solo / save isolation / DeathLink, IP-clean PopTracker pack with procedural Land's End room atlas, GitHub Pages player hub with *Ender Lilies* in-game UI / native SVG room map / live WebSocket session tracker and spoiler log support, and CI/release packaging) are complete.
 
 ## Future Ideas (Post-v1.0)
 

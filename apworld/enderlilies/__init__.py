@@ -36,7 +36,7 @@ from .Regions import entrances, indirect_connections, regions as regions_list
 from .Rules import get_rules
 
 ENDERLILIES = "Ender Lilies"
-WORLD_VERSION = "1.1.0"
+WORLD_VERSION = "1.1.1"
 
 
 class EnderLiliesWeb(WebWorld):
