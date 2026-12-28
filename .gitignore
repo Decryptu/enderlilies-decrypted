@@ -1,0 +1,49 @@
+# Local references, dumps, save backups, and extracted research data
+/local/
+/dist/
+/build/
+/build-*/
+
+# Never commit retail UE4 game binaries, pak/IoStore containers, or raw game assets
+*.pak
+*.ucas
+*.utoc
+*.uasset
+*.uexp
+*.ubulk
+*.sav
+*.exe
+*.dll
+*.pdb
+
+# Local workspace instruction files (kept untracked)
+AGENTS.md
+CLAUDE.md
+.claude/
+
+# C++ / .NET build outputs
+bin/
+obj/
+x64/
+Debug/
+Release/
+*.obj
+*.lib
+*.exp
+*.ilk
+*.user
+*.suo
+*.nupkg
+compile_commands.json
+
+# Python / Node / editor state
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.vs/
+.idea/
+*.swp
+*~
+*.log
