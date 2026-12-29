@@ -100,7 +100,7 @@ class StartingSpirit(Choice):
         elif self.value == StartingSpirit.option_any_sub_spirit:
             return StartingSpirit.spirits[8:]
         else:
-            return StartingSpirit.spirits[self.value]
+            return [StartingSpirit.spirits[self.value]]
 
 
 @option("starting_location")

@@ -40,6 +40,18 @@ namespace
 		auto chapter2 = reinterpret_cast<CG::FEnemyParameterLevelData*>(data[1].ptr);
 		return chapter1->HP == chapter2->HP;
 	}
+
+	std::wstring Utf8ToWide(const std::string& utf8)
+	{
+		if (utf8.empty())
+			return L"";
+		int needed = MultiByteToWideChar(CP_UTF8, 0, utf8.data(), static_cast<int>(utf8.size()), nullptr, 0);
+		if (needed <= 0)
+			return std::wstring(utf8.begin(), utf8.end());
+		std::wstring out(static_cast<size_t>(needed), L'\0');
+		MultiByteToWideChar(CP_UTF8, 0, utf8.data(), static_cast<int>(utf8.size()), out.data(), needed);
+		return out;
+	}
 }
 
 Randomizer::Randomizer(const std::string& path)
@@ -331,6 +343,7 @@ void Randomizer::NewGame()
 
 	if (_apClient && _apClient->HasSlotData())
 	{
+		_appliedSlotRev = _apClient->GetSlotDataRevision();
 		ApSlotConfig cfg = _apClient->GetSlotConfigSnapshot();
 		if (_saveManager && !cfg.seedStr.empty())
 		{
@@ -670,6 +683,51 @@ void Randomizer::ModifySpawnPoints()
 	}
 }
 
+void Randomizer::HotReloadSlotData()
+{
+	if (!_apClient || !_apClient->HasSlotData())
+		return;
+
+	uint64_t rev = _apClient->GetSlotDataRevision();
+	if (rev == _appliedSlotRev)
+		return;
+
+	_appliedSlotRev = rev;
+	ApSlotConfig cfg = _apClient->GetSlotConfigSnapshot();
+	if (_saveManager && !cfg.seedStr.empty())
+		_saveManager->ActivateProfile(_apClient->slotName, cfg.seedStr);
+
+	LoadFromSlotConfig(cfg);
+	ModifySpirits();
+	FindNames();
+
+	if (_starting_room > 0)
+		ChangeStartingRoom(_starting_room);
+	if (_shuffle_bgm)
+		ShuffleMusic();
+	if (_shuffle_relics)
+		ShuffleRelicSlots();
+
+	auto* gm = static_cast<CG::AGameModeZenithBase*>(World()->AuthorityGameMode);
+	if (gm)
+	{
+		gm->MaxDifficultyLevel = _max_chapter;
+		if (gm->DifficultyLevel > _max_chapter)
+			gm->SetDifficultyLevel(_max_chapter);
+		else if (gm->DifficultyLevel < _min_chapter)
+			gm->SetDifficultyLevel(_min_chapter);
+	}
+
+	// Re-apply replacements to actors in the currently loaded room
+	_done.clear();
+	_receivedItems.clear();
+	FindItems("BP_Character_Boss_Base_C");
+	FindItems("BP_Interactable_Item_C");
+	FindItems("BP_Interactable_Treasure_C");
+	FindItems("BP_WorldTravelVolume_C");
+	FindItems("BP_Interactable_WorldTravel_C");
+}
+
 void Randomizer::Update()
 {
 	++_tickCounter;
@@ -677,6 +735,9 @@ void Randomizer::Update()
 	// Throttle actor discovery to every 10 ticks (room entry already runs an immediate pass)
 	if ((_tickCounter % 10) == 0)
 	{
+		if (_apClient && _apClient->HasSlotData() && _apClient->GetSlotDataRevision() != _appliedSlotRev)
+			HotReloadSlotData();
+
 		FindItems("BP_Character_Boss_Base_C");
 		FindItems("BP_Interactable_Item_C");
 		FindItems("BP_Interactable_Treasure_C");
@@ -965,7 +1026,7 @@ void Randomizer::QueueTipNotification(const FTableRowProxy& result, const std::s
 	std::wstring wstr = str.ToWString();
 	if (!senderName.empty() && senderName != "Server")
 	{
-		std::wstring wsender(senderName.begin(), senderName.end());
+		std::wstring wsender = Utf8ToWide(senderName);
 		wstr += L" received from " + wsender;
 	}
 	else
@@ -981,6 +1042,10 @@ void Randomizer::QueueTipNotification(const FTableRowProxy& result, const std::s
 
 int Randomizer::AddAPItem(const std::string& item)
 {
+	auto cached = _apItemRowCache.find(item);
+	if (cached != _apItemRowCache.end())
+		return cached->second;
+
 	auto* gm = static_cast<CG::AGameModeZenithBase*>(World()->AuthorityGameMode);
 	CG::UDataTable* table = gm->ItemTipTable;
 	auto* tip = table->GetValue<CG::FItemTipData>(0);
@@ -998,19 +1063,22 @@ int Randomizer::AddAPItem(const std::string& item)
 	std::string game = (second != std::string::npos) ? item.substr(first + 1, second - first - 1) : "Archipelago";
 	std::string obj = (second != std::string::npos) ? item.substr(second + 1) : item;
 
-	std::wstring wgame(game.begin(), game.end());
-	std::wstring wplayer(player.begin(), player.end());
+	std::wstring wgame = Utf8ToWide(game);
+	std::wstring wplayer = Utf8ToWide(player);
+	std::wstring wobj = Utf8ToWide(obj);
 
 	new_tip.ItemType = CG::Zenith_EItemType::EItemType__EItemType_MAX;
 	if (switch_set)
 		memcpy(new_tip.Icon, switch_set->Icon, 0x28);
 
-	new_tip.Name = std::wstring(obj.begin(), obj.end()).c_str();
+	new_tip.Name = wobj.c_str();
 	new_tip.ShortExplanation = L"Archipelago Item";
-	new_tip.Description = (std::wstring(L"This item belongs to ") + wplayer + L" in " + wgame + L".").c_str();
+	std::wstring desc = L"This item belongs to " + wplayer + L" in " + wgame + L".";
+	new_tip.Description = desc.c_str();
 	new_tip.AddToInventory = false;
 
 	table->AddRow(name, new_tip);
+	_apItemRowCache[item] = name.Number;
 	return name.Number;
 }
 
@@ -1317,7 +1385,7 @@ void Randomizer::UpdateItems()
 	for (size_t i = _receivedItems.size(); i < items.size(); ++i)
 	{
 		_receivedItems.push_back(items[i].itemKey);
-		if (_need_ap_refresh || i >= savedCount)
+		if (!items[i].itemKey.empty() && (_need_ap_refresh || i >= savedCount))
 			AddItem(items[i].itemKey, items[i].senderName);
 	}
 	notif_visible = false;
@@ -1329,7 +1397,7 @@ void Randomizer::OnSave()
 	if (_apClient)
 		_apClient->UpdateItemSavedCount(static_cast<uint32_t>(_receivedItems.size()));
 	if (_saveManager)
-		_saveManager->CreateRollingBackup("save");
+		_saveManager->CreateRollingBackup("save", 120.0);
 }
 
 void Randomizer::OnEndingReached()

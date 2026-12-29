@@ -3,10 +3,12 @@ ScriptHost:LoadScript("scripts/autotracking/location_mapping.lua")
 
 CUR_INDEX = -1
 PROGRESSIVE_DASH_COUNT = 0
+CHECKED_LOCATIONS = {}
 
 function onClear(slot_data)
     CUR_INDEX = -1
     PROGRESSIVE_DASH_COUNT = 0
+    CHECKED_LOCATIONS = {}
     for _, v in pairs(ITEM_MAPPING) do
         if v[1] ~= "progressive_dash" then
             local obj = Tracker:FindObjectForCode(v[1])
@@ -60,6 +62,10 @@ function onItem(index, item_id, item_name, player_number)
 end
 
 function onLocation(location_id, location_name)
+    if CHECKED_LOCATIONS[location_id] then
+        return
+    end
+    CHECKED_LOCATIONS[location_id] = true
     local loc_path = LOCATION_MAPPING[location_id]
     if not loc_path then
         return

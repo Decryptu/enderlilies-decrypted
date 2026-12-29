@@ -36,7 +36,7 @@ def parse_items() -> list[dict]:
 def parse_locations() -> list[dict]:
     src = (APWORLD / "Locations.py").read_text(encoding="utf-8")
     pattern = re.compile(
-        r'"([^"]+)"\s*:\s*LocationData\(address=(0x[0-9a-fA-F]+),\s*key=\'([^\']+)\',\s*group=([^,]+),\s*content=(?:\'([^\']*)\'|None)\)'
+        r'["\']([^"\']+)["\']\s*:\s*LocationData\(address=(0x[0-9a-fA-F]+),\s*key=\'([^\']+)\',\s*group=([^,]+),\s*content=(?:\'([^\']*)\'|None)\)'
     )
     locs = []
     for m in pattern.finditer(src):

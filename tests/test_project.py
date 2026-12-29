@@ -21,7 +21,8 @@ def test_world_data_json_in_sync() -> None:
     assert payload["game"] == "Ender Lilies"
     assert payload["minimum_ap_version"] == "0.6.8"
     assert len(payload["items"]) == 163
-    assert len(payload["locations"]) >= 333
+    assert len(payload["locations"]) == 334
+    assert any(loc["name"] == "Starting Spirit" for loc in payload["locations"])
     assert len(payload["options"]) >= 20
 
 
@@ -58,6 +59,8 @@ def test_poptracker_pack_integrity() -> None:
     item_map = (tracker / "scripts" / "autotracking" / "item_mapping.lua").read_text(encoding="utf-8")
     assert "progressive_dash" in item_map
     assert "0x717287" in item_map or str(0x717287) in item_map
+    ap_lua = (tracker / "scripts" / "autotracking" / "archipelago.lua").read_text(encoding="utf-8")
+    assert "CHECKED_LOCATIONS" in ap_lua
 
 
 def test_site_files_present() -> None:
@@ -90,7 +93,28 @@ def test_mod_features_and_cmake() -> None:
     assert "DataPackage" in ap_cpp
     assert "RoomUpdate" in ap_cpp
     assert "PushToast" in ap_cpp
+    assert "GenerateUuid" in ap_cpp
+    assert "completedLocationKeys_" in ap_cpp
+    assert "autoConnectEnabled" in ap_cpp
+    assert "enableYamlDeathLink" in ap_cpp
 
     ov_cpp = (ROOT / "mod" / "Overlay.cpp").read_text(encoding="utf-8")
     assert "RenderToastsToDib" in ov_cpp
+    assert "RenderMiniHudToDib" in ov_cpp
     assert "ReadClipboardAscii" in ov_cpp
+    assert "WriteClipboardAscii" in ov_cpp
+    assert "VK_F2" in ov_cpp
+
+    sm_cpp = (ROOT / "mod" / "SaveManager.cpp").read_text(encoding="utf-8")
+    assert "RecoverInterruptedProfile" in sm_cpp
+    assert "_active_profile.txt" in sm_cpp
+    assert "_vanilla_initial" in sm_cpp
+
+    rnd_cpp = (ROOT / "mod" / "Randomizer.cpp").read_text(encoding="utf-8")
+    assert "HotReloadSlotData" in rnd_cpp
+    assert "Utf8ToWide" in rnd_cpp
+    assert "_apItemRowCache" in rnd_cpp
+
+    er_py = (ROOT / "apworld" / "enderlilies" / "EntranceRandomizer.py").read_text(encoding="utf-8")
+    assert "def timing(" not in er_py
+    assert "self.visiting" in er_py

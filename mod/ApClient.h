@@ -80,7 +80,8 @@ public:
     std::string server = "archipelago.gg:38281";
     std::string slotName = "Player1";
     std::string password;
-    bool deathLinkEnabled = false;
+    std::atomic<bool> deathLinkEnabled{ false };
+    std::atomic<bool> autoConnectEnabled{ false };
 
     // Connection control
     void Connect(const std::string& hostPort, const std::string& slot, const std::string& pass, bool deathLink);
@@ -91,6 +92,7 @@ public:
     State GetState() const { return state_.load(); }
     std::string GetStatusText() const;
     bool HasSlotData() const;
+    uint64_t GetSlotDataRevision() const { return slotDataRevision_.load(); }
     ApSlotConfig GetSlotConfigSnapshot() const;
 
     // Outgoing game -> AP events
@@ -100,6 +102,7 @@ public:
     void SendDeathLink(const std::string& cause = "");
     void UpdateItemSavedCount(uint32_t savedCount);
     void SetDeathLinkEnabled(bool enabled);
+    void SetAutoConnectEnabled(bool enabled);
 
     // Incoming AP -> game queues
     std::vector<ApReceivedItem> PollReceivedItems(uint32_t& outSavedCount, bool& outSyncReady);
@@ -116,6 +119,8 @@ public:
     size_t GetChecksSentCount() const;
     size_t GetTotalChecksCount() const;
     size_t GetReceivedItemCount() const;
+    size_t GetStoneTabletCount() const;
+    std::string GetGoalDisplayName() const;
 
 private:
     void NetworkThreadMain(std::string hostPort, std::string slot, std::string pass, bool deathLink);
@@ -127,11 +132,14 @@ private:
     std::string ResolvePlayerNameLocked(int slot) const;
     std::string ResolveItemNameLocked(int playerSlot, int64_t itemId) const;
     std::string ResolveLocationNameLocked(int playerSlot, int64_t locId) const;
+    static std::string GenerateUuid();
 
     std::string modDir_;
+    std::string clientUuid_;
     std::atomic<State> state_{ State::Disconnected };
     std::atomic<bool> stopRequested_{ false };
     std::atomic<uint64_t> uiRevision_{ 1 };
+    std::atomic<uint64_t> slotDataRevision_{ 0 };
     std::thread netThread_;
 
     mutable std::mutex mutex_;
@@ -141,6 +149,8 @@ private:
     bool initialItemsSynced_ = false;
     ApSlotConfig slotConfig_;
     std::unordered_set<int64_t> sentLocationIds_;
+    std::unordered_set<std::string> completedLocationKeys_;
+    std::unordered_set<std::string> pendingEndingKeys_;
     std::vector<ApReceivedItem> receivedItems_;
     uint32_t itemSavedCount_ = 0;
     bool goalSent_ = false;

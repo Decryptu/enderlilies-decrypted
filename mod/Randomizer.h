@@ -108,6 +108,7 @@ private:
 	int _min_chapter = 1;
 	int _max_chapter = 10;
 	int _tickCounter = 0;
+	uint64_t _appliedSlotRev = 0;
 	size_t _roomTotalChecks = 0;
 	size_t _roomClearedChecks = 0;
 
@@ -125,6 +126,7 @@ private:
 	std::string _path;
 
 	std::unordered_map<std::string, FTableRowProxy> _replacements;
+	std::unordered_map<std::string, int> _apItemRowCache;
 	std::unordered_map<std::string, int32_t> _player_start_tags;
 	std::unordered_map<std::string, int32_t> _events;
 	std::unordered_set<CG::FDataTableRowHandle*> _done;
@@ -133,6 +135,7 @@ private:
 	CG::UWorldLoaderSubsystem* GetWorldLoader(CG::UGameInstanceZenithBase* gi) const;
 	void ClearReplacements();
 	void LoadFromSlotConfig(const ApSlotConfig& cfg);
+	void HotReloadSlotData();
 	void UpdateDeathlink();
 
 	void ModifySpirits();

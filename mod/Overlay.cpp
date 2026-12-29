@@ -32,6 +32,9 @@ namespace Overlay
         constexpr int kPanelX = 24;
         constexpr int kPanelY = 24;
 
+        constexpr int kHudW = 460;
+        constexpr int kHudH = 34;
+
         constexpr int kToastW = 400;
         constexpr int kToastH = 320;
         constexpr int kToastMarginRight = 24;
@@ -51,9 +54,12 @@ namespace Overlay
         ApClient* g_client = nullptr;
         SaveManager* g_saveMgr = nullptr;
         std::atomic<bool> g_visible{ false };
+        std::atomic<bool> g_hudVisible{ false };
         std::atomic<bool> g_initialized{ false };
         std::atomic<bool> g_panelDirty{ true };
+        std::atomic<bool> g_hudDirty{ true };
         uint64_t g_lastClientRev = 0;
+        uint64_t g_lastHudClientRev = 0;
         double g_lastToastPaintSec = 0.0;
         std::mutex g_uiMutex;
 
@@ -82,6 +88,8 @@ namespace Overlay
         ID3D11Buffer* g_vb = nullptr;
         ID3D11Texture2D* g_tex = nullptr;
         ID3D11ShaderResourceView* g_srv = nullptr;
+        ID3D11Texture2D* g_hudTex = nullptr;
+        ID3D11ShaderResourceView* g_hudSrv = nullptr;
         ID3D11Texture2D* g_toastTex = nullptr;
         ID3D11ShaderResourceView* g_toastSrv = nullptr;
         ID3D11SamplerState* g_sampler = nullptr;
@@ -92,6 +100,10 @@ namespace Overlay
         HDC g_memDC = nullptr;
         HBITMAP g_dib = nullptr;
         uint32_t* g_dibPixels = nullptr;
+
+        HDC g_hudDC = nullptr;
+        HBITMAP g_hudDib = nullptr;
+        uint32_t* g_hudPixels = nullptr;
 
         HDC g_toastDC = nullptr;
         HBITMAP g_toastDib = nullptr;
@@ -105,9 +117,10 @@ namespace Overlay
         RECT g_rcServer{ 18, 52, 360, 76 };
         RECT g_rcSlot{ 18, 86, 232, 110 };
         RECT g_rcPass{ 242, 86, 360, 110 };
-        RECT g_rcBtnConnect{ 372, 52, 542, 76 };
-        RECT g_rcBtnSolo{ 372, 86, 462, 110 };
-        RECT g_rcBtnDL{ 468, 86, 542, 110 };
+        RECT g_rcBtnConnect{ 372, 52, 466, 76 };
+        RECT g_rcBtnAuto{ 472, 52, 542, 76 };
+        RECT g_rcBtnSolo{ 372, 86, 466, 110 };
+        RECT g_rcBtnDL{ 472, 86, 542, 110 };
         RECT g_rcChat{ 18, 426, 454, 452 };
         RECT g_rcBtnSend{ 462, 426, 542, 452 };
 
@@ -181,6 +194,25 @@ namespace Overlay
             return result;
         }
 
+        void WriteClipboardAscii(const std::string& text)
+        {
+            if (text.empty() || !OpenClipboard(nullptr))
+                return;
+            EmptyClipboard();
+            HGLOBAL hMem = GlobalAlloc(GMEM_MOVEABLE, text.size() + 1);
+            if (hMem)
+            {
+                void* ptr = GlobalLock(hMem);
+                if (ptr)
+                {
+                    std::memcpy(ptr, text.c_str(), text.size() + 1);
+                    GlobalUnlock(hMem);
+                    SetClipboardData(CF_TEXT, hMem);
+                }
+            }
+            CloseClipboard();
+        }
+
         void DrawTextBox(HDC dc, const RECT& r, const char* placeholder, const std::string& val, bool focused, bool mask)
         {
             FillRectSolid(dc, r, focused ? RGB(34, 40, 56) : RGB(22, 26, 36));
@@ -217,6 +249,7 @@ namespace Overlay
                 return;
             HDC screen = GetDC(nullptr);
             g_memDC = CreateCompatibleDC(screen);
+            g_hudDC = CreateCompatibleDC(screen);
             g_toastDC = CreateCompatibleDC(screen);
             ReleaseDC(nullptr, screen);
 
@@ -235,6 +268,7 @@ namespace Overlay
             };
 
             g_dib = createTopDownDib(g_memDC, kPanelW, kPanelH, &g_dibPixels);
+            g_hudDib = createTopDownDib(g_hudDC, kHudW, kHudH, &g_hudPixels);
             g_toastDib = createTopDownDib(g_toastDC, kToastW, kToastH, &g_toastPixels);
 
             g_fontTitle = CreateFontA(18, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
@@ -305,9 +339,13 @@ namespace Overlay
             bool isConn = (st == ApClient::State::Connected || st == ApClient::State::Connecting);
             DrawButton(g_memDC, g_rcBtnConnect, isConn ? "Disconnect" : "Connect",
                 isConn ? RGB(130, 48, 56) : RGB(46, 102, 168));
+            bool autoConn = g_client->autoConnectEnabled.load();
+            DrawButton(g_memDC, g_rcBtnAuto, autoConn ? "Auto: ON" : "Auto: OFF",
+                autoConn ? RGB(48, 96, 130) : RGB(46, 52, 68));
             DrawButton(g_memDC, g_rcBtnSolo, "Play Solo", RGB(52, 86, 72));
-            DrawButton(g_memDC, g_rcBtnDL, g_client->deathLinkEnabled ? "DL: ON" : "DL: OFF",
-                g_client->deathLinkEnabled ? RGB(145, 58, 58) : RGB(50, 56, 72));
+            bool dlOn = g_client->deathLinkEnabled.load();
+            DrawButton(g_memDC, g_rcBtnDL, dlOn ? "DL: ON" : "DL: OFF",
+                dlOn ? RGB(145, 58, 58) : RGB(50, 56, 72));
 
             // Stats bar
             RECT statsRc{ 18, 118, kPanelW - 18, 140 };
@@ -316,7 +354,8 @@ namespace Overlay
             SetTextColor(g_memDC, RGB(180, 200, 230));
             std::string statsText = "Checks: " + std::to_string(g_client->GetChecksSentCount()) + "/" +
                 std::to_string(g_client->GetTotalChecksCount()) +
-                " | Recv: " + std::to_string(g_client->GetReceivedItemCount());
+                " | Tablets: " + std::to_string(g_client->GetStoneTabletCount()) + "/7" +
+                " | Goal: " + g_client->GetGoalDisplayName();
             if (!room.empty())
                 statsText += " | Room: " + room + " (" + std::to_string(rClr) + "/" + std::to_string(rTot) + ")";
             if (g_saveMgr && g_saveMgr->IsProfileActive())
@@ -373,6 +412,61 @@ namespace Overlay
                 uint32_t g = ((bgra >> 8) & 0xFF);
                 uint32_t r = ((bgra >> 16) & 0xFF);
                 g_dibPixels[i] = (235u << 24) | (b << 16) | (g << 8) | r;
+            }
+        }
+
+        // Renders compact always-on mini-HUD pill (toggled with F2)
+        void RenderMiniHudToDib()
+        {
+            EnsureGdiSurfaces();
+            if (!g_hudPixels || !g_client)
+                return;
+
+            RECT full{ 0, 0, kHudW, kHudH };
+            FillRectSolid(g_hudDC, full, RGB(14, 18, 28));
+            FrameRectSolid(g_hudDC, full, RGB(78, 102, 148));
+
+            ApClient::State st = g_client->GetState();
+            COLORREF accent = RGB(160, 175, 200);
+            if (st == ApClient::State::Connected || st == ApClient::State::SoloMode)
+                accent = RGB(129, 212, 140);
+            else if (st == ApClient::State::Connecting)
+                accent = RGB(255, 224, 130);
+            else if (st == ApClient::State::Error)
+                accent = RGB(240, 110, 110);
+
+            RECT bar{ 0, 0, 5, kHudH };
+            FillRectSolid(g_hudDC, bar, accent);
+
+            std::string room;
+            size_t rClr = 0, rTot = 0;
+            {
+                std::lock_guard<std::mutex> lock(g_uiMutex);
+                room = g_currentRoom;
+                rClr = g_roomCleared;
+                rTot = g_roomTotal;
+            }
+
+            std::string text = "AP " + std::to_string(g_client->GetChecksSentCount()) + "/" +
+                std::to_string(g_client->GetTotalChecksCount()) +
+                " | Tablets " + std::to_string(g_client->GetStoneTabletCount()) + "/7" +
+                " | " + g_client->GetGoalDisplayName();
+            if (!room.empty() && rTot > 0)
+                text += " | Room " + std::to_string(rClr) + "/" + std::to_string(rTot);
+
+            SelectObject(g_hudDC, g_fontSmall);
+            SetTextColor(g_hudDC, RGB(228, 236, 250));
+            RECT rc{ 12, 2, kHudW - 10, kHudH - 2 };
+            DrawTextA(g_hudDC, text.c_str(), -1, &rc, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+
+            const size_t total = static_cast<size_t>(kHudW) * kHudH;
+            for (size_t i = 0; i < total; ++i)
+            {
+                uint32_t bgra = g_hudPixels[i];
+                uint32_t b = (bgra & 0xFF);
+                uint32_t g = ((bgra >> 8) & 0xFF);
+                uint32_t r = ((bgra >> 16) & 0xFF);
+                g_hudPixels[i] = (212u << 24) | (b << 16) | (g << 8) | r;
             }
         }
 
@@ -463,9 +557,10 @@ namespace Overlay
                     sl = g_editSlot;
                     p = g_editPassword;
                 }
-                g_client->Connect(s, sl, p, g_client->deathLinkEnabled);
+                g_client->Connect(s, sl, p, g_client->deathLinkEnabled.load());
             }
             g_panelDirty.store(true);
+            g_hudDirty.store(true);
         }
 
         void SendCurrentChat()
@@ -495,9 +590,22 @@ namespace Overlay
                 }
                 return 0;
             }
+            if (msg == WM_KEYDOWN && wParam == VK_F2)
+            {
+                g_hudVisible.store(!g_hudVisible.load());
+                g_hudDirty.store(true);
+                return 0;
+            }
 
             if (g_visible.load())
             {
+                if (msg == WM_LBUTTONUP || msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP || msg == WM_MOUSEWHEEL)
+                {
+                    int mx = GET_X_LPARAM(lParam) - kPanelX;
+                    int my = GET_Y_LPARAM(lParam) - kPanelY;
+                    if (mx >= 0 && mx < kPanelW && my >= 0 && my < kPanelH)
+                        return 0;
+                }
                 if (msg == WM_LBUTTONDOWN)
                 {
                     int mx = GET_X_LPARAM(lParam) - kPanelX;
@@ -528,13 +636,17 @@ namespace Overlay
                         {
                             TriggerConnectOrDisconnect();
                         }
+                        else if (PtInRectLocal(g_rcBtnAuto, mx, my) && g_client)
+                        {
+                            g_client->SetAutoConnectEnabled(!g_client->autoConnectEnabled.load());
+                        }
                         else if (PtInRectLocal(g_rcBtnSolo, mx, my) && g_client)
                         {
                             g_client->StartSoloFromFile();
                         }
                         else if (PtInRectLocal(g_rcBtnDL, mx, my) && g_client)
                         {
-                            g_client->SetDeathLinkEnabled(!g_client->deathLinkEnabled);
+                            g_client->SetDeathLinkEnabled(!g_client->deathLinkEnabled.load());
                         }
                         else if (PtInRectLocal(g_rcBtnSend, mx, my))
                         {
@@ -585,7 +697,8 @@ namespace Overlay
                     }
                     if (f != FocusField::None)
                     {
-                        if (msg == WM_KEYDOWN && wParam == 'V' && (GetKeyState(VK_CONTROL) & 0x8000))
+                        bool ctrlHeld = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
+                        if (msg == WM_KEYDOWN && ctrlHeld && wParam == 'V')
                         {
                             std::string pasted = ReadClipboardAscii(120);
                             if (!pasted.empty())
@@ -603,6 +716,28 @@ namespace Overlay
                                     g_panelDirty.store(true);
                                 }
                             }
+                            return 0;
+                        }
+                        if (msg == WM_KEYDOWN && ctrlHeld && (wParam == 'A' || wParam == 'U' || wParam == VK_BACK))
+                        {
+                            std::lock_guard<std::mutex> lock(g_uiMutex);
+                            if (g_focus == FocusField::Server) g_editServer.clear();
+                            else if (g_focus == FocusField::Slot) g_editSlot.clear();
+                            else if (g_focus == FocusField::Password) g_editPassword.clear();
+                            else if (g_focus == FocusField::Chat) g_editChat.clear();
+                            g_panelDirty.store(true);
+                            return 0;
+                        }
+                        if (msg == WM_KEYDOWN && ctrlHeld && wParam == 'C')
+                        {
+                            std::string copyVal;
+                            {
+                                std::lock_guard<std::mutex> lock(g_uiMutex);
+                                if (g_focus == FocusField::Server) copyVal = g_editServer;
+                                else if (g_focus == FocusField::Slot) copyVal = g_editSlot;
+                                else if (g_focus == FocusField::Chat) copyVal = g_editChat;
+                            }
+                            WriteClipboardAscii(copyVal);
                             return 0;
                         }
                         // Swallow key events while typing so Lily doesn't move or pause
@@ -627,7 +762,7 @@ namespace Overlay
                                 TriggerConnectOrDisconnect();
                             return 0;
                         }
-                        if (ch == '\t' || ch == 27 || ch == 22) // Tab, Esc, Ctrl+V handled in WM_KEYDOWN
+                        if (ch == '\t' || ch == 27 || ch == 22 || ch == 1 || ch == 3 || ch == 21 || ch == 127)
                             return 0;
                         std::lock_guard<std::mutex> lock(g_uiMutex);
                         std::string* target = nullptr;
@@ -763,6 +898,7 @@ namespace Overlay
             };
 
             createDynamicTex(kPanelW, kPanelH, &g_tex, &g_srv);
+            createDynamicTex(kHudW, kHudH, &g_hudTex, &g_hudSrv);
             createDynamicTex(kToastW, kToastH, &g_toastTex, &g_toastSrv);
 
             D3D11_SAMPLER_DESC sd{};
@@ -799,10 +935,11 @@ namespace Overlay
             if (InitD3DResources(swapChain) && g_client && g_vb && g_vs && g_ps)
             {
                 bool showPanel = g_visible.load();
+                bool showHud = !showPanel && g_hudVisible.load();
                 auto activeToasts = g_client->GetActiveToasts(5);
                 bool showToasts = !activeToasts.empty();
 
-                if (showPanel || showToasts)
+                if (showPanel || showHud || showToasts)
                 {
                     ID3D11Texture2D* backBuf = nullptr;
                     if (SUCCEEDED(swapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), reinterpret_cast<void**>(&backBuf))) && backBuf)
@@ -835,6 +972,18 @@ namespace Overlay
                                 DrawTexturedQuad(g_srv, static_cast<float>(kPanelX), static_cast<float>(kPanelY),
                                     static_cast<float>(kPanelW), static_cast<float>(kPanelH), W, H);
                             }
+                            else if (showHud && g_hudTex && g_hudSrv)
+                            {
+                                uint64_t rev = g_client->GetUiRevision();
+                                if (g_hudDirty.exchange(false) || rev != g_lastHudClientRev)
+                                {
+                                    g_lastHudClientRev = rev;
+                                    RenderMiniHudToDib();
+                                    UploadPixels(g_hudTex, g_hudPixels, kHudW, kHudH);
+                                }
+                                DrawTexturedQuad(g_hudSrv, static_cast<float>(kPanelX), static_cast<float>(kPanelY),
+                                    static_cast<float>(kHudW), static_cast<float>(kHudH), W, H);
+                            }
 
                             if (showToasts && g_toastTex && g_toastSrv)
                             {
@@ -850,6 +999,7 @@ namespace Overlay
                                 DrawTexturedQuad(g_toastSrv, tx, ty, static_cast<float>(kToastW), static_cast<float>(kToastH), W, H);
                             }
 
+                            g_context->OMSetRenderTargets(0, nullptr, nullptr);
                             rtv->Release();
                         }
                         backBuf->Release();
@@ -950,6 +1100,8 @@ namespace Overlay
         };
         safeRelease(g_toastSrv);
         safeRelease(g_toastTex);
+        safeRelease(g_hudSrv);
+        safeRelease(g_hudTex);
         safeRelease(g_srv);
         safeRelease(g_tex);
         safeRelease(g_vb);
@@ -965,6 +1117,8 @@ namespace Overlay
 
         if (g_dib) { DeleteObject(g_dib); g_dib = nullptr; }
         if (g_memDC) { DeleteDC(g_memDC); g_memDC = nullptr; }
+        if (g_hudDib) { DeleteObject(g_hudDib); g_hudDib = nullptr; }
+        if (g_hudDC) { DeleteDC(g_hudDC); g_hudDC = nullptr; }
         if (g_toastDib) { DeleteObject(g_toastDib); g_toastDib = nullptr; }
         if (g_toastDC) { DeleteDC(g_toastDC); g_toastDC = nullptr; }
         if (g_fontTitle) { DeleteObject(g_fontTitle); g_fontTitle = nullptr; }
@@ -978,6 +1132,13 @@ namespace Overlay
     {
         g_visible.store(visible);
         g_panelDirty.store(true);
+    }
+
+    bool IsMiniHudVisible() { return g_hudVisible.load(); }
+    void SetMiniHudVisible(bool visible)
+    {
+        g_hudVisible.store(visible);
+        g_hudDirty.store(true);
     }
 
     void RecordTransition(const std::string& fromRoom, const std::string& toRoom)
@@ -998,6 +1159,7 @@ namespace Overlay
             g_roomCleared = clearedInRoom;
             g_roomTotal = totalInRoom;
             g_panelDirty.store(true);
+            g_hudDirty.store(true);
         }
     }
 }

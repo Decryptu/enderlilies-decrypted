@@ -3,18 +3,6 @@ from typing import Callable, List, Optional, Dict, Set, Tuple
 from .Locations import locations
 from .Names import names as el
 from .Rules import get_rules
-import time
-
-
-def timing(f, *args, **kwargs):
-    def decorator(*args, **kwargs):
-        start = time.time()
-        r = f(*args, **kwargs)
-        end = time.time()
-        print("Time:", f, end - start)
-        return r
-
-    return decorator
 
 
 class Portal:
@@ -1302,6 +1290,7 @@ class EntranceRandomizerState:
     dirty: bool
     destinations: Set[str]
     can_reach_locations: Set[str]
+    visiting: Set[str]
 
     def __init__(
         self, portals: Dict[str, Portal], rules: Dict[str, Callable[[object], bool]]
@@ -1309,6 +1298,7 @@ class EntranceRandomizerState:
         self.locations = [l for l, data in locations.items() if not data.address]
         self.portals = portals
         self.can_reach_locations = set()
+        self.visiting = set()
         self.rules = rules
         self.destinations = {p.dst for _, p in portals.items()}
 
@@ -1319,7 +1309,13 @@ class EntranceRandomizerState:
         if key in self.can_reach_locations:
             return True
         if key in self.rules:
-            return self.rules[key](self)
+            if key in self.visiting:
+                return False
+            self.visiting.add(key)
+            try:
+                return self.rules[key](self)
+            finally:
+                self.visiting.discard(key)
         return key not in self.destinations
 
     def count(self, key: str, player) -> int:
@@ -1327,26 +1323,24 @@ class EntranceRandomizerState:
 
     def add_location(self, location: str) -> None:
         self.can_reach_locations.add(location)
-        if location in self.locations:
-            self.dirty = True
-            self.locations.remove(location)
         if location in self.portals:
             self.can_reach_locations.add(self.portals[location].dst)
             self.dirty = True
 
     def can_complete(self) -> bool:
+        pending = [loc for loc in self.locations if loc not in self.can_reach_locations]
         self.dirty = True
-        while self.dirty:
-            full = True
+        while self.dirty and pending:
             self.dirty = False
-            iterator = reversed(range(len(self.locations)))
-            for i in iterator:
-                location = self.locations[i]
+            next_pending: List[str] = []
+            for location in pending:
                 if self.rules[location](self):
                     self.add_location(location)
+                    self.dirty = True
                 else:
-                    full = False
-        return full
+                    next_pending.append(location)
+            pending = next_pending
+        return not pending
 
 
 class EntranceRandomizer:
@@ -1409,8 +1403,3 @@ class EntranceRandomizer:
         return {
             location: portal.dst for location, portal in self.portals_locations.items()
         }
-
-
-def test():
-    e = EntranceRandomizer(el["Ossuary"])
-    print(e.Randomize(e.get_portals()))

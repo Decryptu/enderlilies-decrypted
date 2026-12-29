@@ -4,14 +4,14 @@ Standing scope and future enhancements for **Ender Lilies Decrypted**.
 
 ## Status
 
-**v1.1.1 released** — all M1–M5 milestones (upstream audit, Archipelago `0.6.8+` world modernization, standalone native C++ `xinput1_3.dll` mod with built-in WebSocket client / DX11 overlay / always-on toast notifications / DataPackage name resolution / auto-reconnect / Play Solo / save isolation / DeathLink, IP-clean PopTracker pack with procedural Land's End room atlas, GitHub Pages player hub with *Ender Lilies* in-game UI / native SVG room map / live WebSocket session tracker and spoiler log support, and CI/release packaging) are complete.
+**v1.2.0 released** — all M1–M5 milestones (upstream audit, Archipelago `0.6.8+` world modernization, standalone native C++ `xinput1_3.dll` mod with built-in WebSocket client / DX11 overlay / F2 mini-HUD / always-on toast notifications / DataPackage name resolution / auto-connect & auto-reconnect / offline check sync / hot-reload / Play Solo / crash-safe save isolation / DeathLink, IP-clean PopTracker pack with procedural Land's End room atlas, GitHub Pages player hub with *Ender Lilies* in-game UI / native SVG room map / live WebSocket session tracker and spoiler log support, and CI/release packaging) are complete.
 
 ## Future Ideas (Post-v1.0)
 
 - [ ] **Custom goals:** spirit-count / boss-hunt / tablet-count goal variants in `apworld/enderlilies/`.
 - [ ] **Additional pacing & trap options:** optional Blight traps, boss rush scaling, and relic loadout presets.
 - [ ] **In-game map check pins:** render remaining room check markers directly on the in-game UE4 map widget.
-- [ ] **Linux / Steam Deck Proton guide:** document and test Proton `WINEDLLOVERRIDES="xinput1_3=n,b"` setup.
+- [x] **Linux / Steam Deck Proton guide:** document `WINEDLLOVERRIDES="xinput1_3=n,b"` setup in `setup_en.md`.
 
 ## Standing Decisions
 

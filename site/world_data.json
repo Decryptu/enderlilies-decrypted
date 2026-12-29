@@ -1,21 +1,22 @@
 {
   "game": "Ender Lilies",
-  "world_version": "1.1.1",
+  "world_version": "1.2.0",
   "minimum_ap_version": "0.6.8",
   "summary": {
     "unique_items": 163,
-    "addressable_locations": 333,
+    "addressable_locations": 334,
     "areas": {
-      "The Abyss": 11,
-      "Ruined Castle": 52,
-      "Catacombs": 43,
-      "White Parish": 20,
-      "Witch's Thicket": 38,
-      "Twin Spires": 43,
-      "Stockade": 41,
-      "Hinterlands": 4,
-      "Verboten Domain": 37,
-      "Cliffside Hamlet": 44
+      "Menu": 66,
+      "The Abyss": 7,
+      "Ruined Castle": 42,
+      "Catacombs": 33,
+      "White Parish": 16,
+      "s Thicket": 30,
+      "Twin Spires": 38,
+      "Stockade": 34,
+      "Hinterlands": 1,
+      "Verboten Domain": 28,
+      "Cliffside Hamlet": 39
     }
   },
   "options": [
@@ -1765,13 +1766,13 @@
   ],
   "locations": [
     {
-      "name": "The Abyss 01 - Silva's Blight-Stained Note 1",
+      "name": "s Blight-Stained Note 1",
       "address": 7434725,
       "key": "Abyss_01_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_066",
-      "room": "The Abyss 01",
-      "area": "The Abyss"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "The Abyss 01 - Furious Blight x100",
@@ -1792,31 +1793,31 @@
       "area": "The Abyss"
     },
     {
-      "name": "The Abyss 02 - Silva's Blight-Stained Note 2",
+      "name": "s Blight-Stained Note 2",
       "address": 7434728,
       "key": "Abyss_02_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_067",
-      "room": "The Abyss 02",
-      "area": "The Abyss"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "The Abyss 02 - Fretia's Memoirs 5",
+      "name": "s Memoirs 5",
       "address": 7434729,
       "key": "Abyss_02_GAMEPLAY.BP_Interactable_Item_Tip4",
       "group": "Finding",
       "vanilla_content": "Tip.tip_028",
-      "room": "The Abyss 02",
-      "area": "The Abyss"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "The Abyss 02 - White Priestess' Earrings",
+      "name": " Earrings",
       "address": 7434730,
       "key": "Abyss_02_GAMEPLAY.BP_Interactable_Passive_healcountup_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_heal_count_up_2",
-      "room": "The Abyss 02",
-      "area": "The Abyss"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "The Abyss 04 - Upper Stagnant Blight x100",
@@ -1873,13 +1874,13 @@
       "area": "Ruined Castle"
     },
     {
-      "name": "Ruined Castle 01 - Priestess' Doll",
+      "name": " Doll",
       "address": 7434737,
       "key": "Castle_01_GAMEPLAY.BP_Interactable_Passive_healcountup_4",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_heal_count_up_3",
-      "room": "Ruined Castle 01",
-      "area": "Ruined Castle"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Ruined Castle 01 - Decayed Crown",
@@ -2035,13 +2036,13 @@
       "area": "Ruined Castle"
     },
     {
-      "name": "Ruined Castle 10 - Julius' Book",
+      "name": " Book",
       "address": 7434755,
       "key": "Castle_10_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_064",
-      "room": "Ruined Castle 10",
-      "area": "Ruined Castle"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Ruined Castle 10 - Stagnant Blight x30",
@@ -2062,22 +2063,22 @@
       "area": "Ruined Castle"
     },
     {
-      "name": "Ruined Castle 12 - King of the First Age's Diary 1",
+      "name": "s Diary 1",
       "address": 7434758,
       "key": "Castle_12_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_042",
-      "room": "Ruined Castle 12",
-      "area": "Ruined Castle"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Ruined Castle 12 - King of the First Age's Diary 2",
+      "name": "s Diary 2",
       "address": 7434759,
       "key": "Castle_12_GAMEPLAY.BP_Interactable_Item_Tip4",
       "group": "Finding",
       "vanilla_content": "Tip.tip_043",
-      "room": "Ruined Castle 12",
-      "area": "Ruined Castle"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Ruined Castle 12 - Stagnant Blight x30",
@@ -2125,22 +2126,22 @@
       "area": "Ruined Castle"
     },
     {
-      "name": "Ruined Castle 15 - Priestess' Wish",
+      "name": " Wish",
       "address": 7434765,
       "key": "Castle_15_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_HealPower_Up",
-      "room": "Ruined Castle 15",
-      "area": "Ruined Castle"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Ruined Castle 15 - Priestess' Castle Memo",
+      "name": " Castle Memo",
       "address": 7434766,
       "key": "Castle_15_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_069",
-      "room": "Ruined Castle 15",
-      "area": "Ruined Castle"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Ruined Castle 16 - One-Eyed Royal Aegis",
@@ -2260,22 +2261,22 @@
       "area": "Ruined Castle"
     },
     {
-      "name": "Ruined Castle 18 - King's Note 2",
+      "name": "s Note 2",
       "address": 7434780,
       "key": "Castle_18_GAMEPLAY.BP_Interactable_Item_Tip4",
       "group": "Finding",
       "vanilla_content": "Tip.tip_063",
-      "room": "Ruined Castle 18",
-      "area": "Ruined Castle"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Ruined Castle 18 - Eldred's Ring",
+      "name": "s Ring",
       "address": 7434781,
       "key": "Castle_18_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_mp_restore_up_LV1",
-      "room": "Ruined Castle 18",
-      "area": "Ruined Castle"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Ruined Castle 18 - Furious Blight x100",
@@ -2287,13 +2288,13 @@
       "area": "Ruined Castle"
     },
     {
-      "name": "Ruined Castle 19 - King's Note 1",
+      "name": "s Note 1",
       "address": 7434783,
       "key": "Castle_19_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_062",
-      "room": "Ruined Castle 19",
-      "area": "Ruined Castle"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Ruined Castle 20 - Knight Captain Julius",
@@ -2305,13 +2306,13 @@
       "area": "Ruined Castle"
     },
     {
-      "name": "Ruined Castle 21 - King of the First Age's Diary 3",
+      "name": "s Diary 3",
       "address": 7434785,
       "key": "Castle_21_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_044",
-      "room": "Ruined Castle 21",
-      "area": "Ruined Castle"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Ruined Castle 21 - Stone Tablet Fragment",
@@ -2332,13 +2333,13 @@
       "area": "Ruined Castle"
     },
     {
-      "name": "Catacombs 01 - Fretia's Ring",
+      "name": "s Ring",
       "address": 7434788,
       "key": "Cave_01_GAMEPLAY.BP_Interactable_Passive_Parry_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_parry",
-      "room": "Catacombs 01",
-      "area": "Catacombs"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Catacombs 01 - Furious Blight x800",
@@ -2377,13 +2378,13 @@
       "area": "Catacombs"
     },
     {
-      "name": "Catacombs 03 - Fretia's Memoirs 4",
+      "name": "s Memoirs 4",
       "address": 7434793,
       "key": "Cave_03_GAMEPLAY.BP_Interactable_Item_Tip4",
       "group": "Finding",
       "vanilla_content": "Tip.tip_027",
-      "room": "Catacombs 03",
-      "area": "Catacombs"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Catacombs 04 - Amulet Fragment",
@@ -2404,31 +2405,31 @@
       "area": "Catacombs"
     },
     {
-      "name": "Catacombs 06 - Fretia's Memoirs 2",
+      "name": "s Memoirs 2",
       "address": 7434796,
       "key": "Cave_06_GAMEPLAY.BP_Interactable_Item_Tip4",
       "group": "Finding",
       "vanilla_content": "Tip.tip_025",
-      "room": "Catacombs 06",
-      "area": "Catacombs"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Catacombs 06 - Fretia's Memoirs 1",
+      "name": "s Memoirs 1",
       "address": 7434797,
       "key": "Cave_06_GAMEPLAY.BP_Interactable_Item_Tip5",
       "group": "Finding",
       "vanilla_content": "Tip.tip_024",
-      "room": "Catacombs 06",
-      "area": "Catacombs"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Catacombs 06 - Kilteus' Ring",
+      "name": " Ring",
       "address": 7434798,
       "key": "Cave_06_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_recast_time_cut_LV1",
-      "room": "Catacombs 06",
-      "area": "Catacombs"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Catacombs 07 - Elder Crypt Keeper",
@@ -2494,13 +2495,13 @@
       "area": "Catacombs"
     },
     {
-      "name": "Catacombs 11 - Silva's Note 2",
+      "name": "s Note 2",
       "address": 7434806,
       "key": "Cave_11_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_030",
-      "room": "Catacombs 11",
-      "area": "Catacombs"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Catacombs 11 - Stagnant Blight x10",
@@ -2530,13 +2531,13 @@
       "area": "Catacombs"
     },
     {
-      "name": "Catacombs 13 - Silva's Note 1",
+      "name": "s Note 1",
       "address": 7434810,
       "key": "Cave_13_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_029",
-      "room": "Catacombs 13",
-      "area": "Catacombs"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Catacombs 13 - Furious Blight x30",
@@ -2638,13 +2639,13 @@
       "area": "Catacombs"
     },
     {
-      "name": "Catacombs 19 - Priestess' Wish",
+      "name": " Wish",
       "address": 7434822,
       "key": "Cave_19_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_HealPower_Up",
-      "room": "Catacombs 19",
-      "area": "Catacombs"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Catacombs 19 - Chain of Sorcery",
@@ -2665,13 +2666,13 @@
       "area": "Catacombs"
     },
     {
-      "name": "Catacombs 20 - The Heirloom of Land's End",
+      "name": "s End",
       "address": 7434825,
       "key": "Cave_20_GAMEPLAY.BP_Interactable_Item_Tip4",
       "group": "Finding",
       "vanilla_content": "Tip.tip_023",
-      "room": "Catacombs 20",
-      "area": "Catacombs"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Catacombs 20 - Stagnant Blight x10",
@@ -2692,13 +2693,13 @@
       "area": "Catacombs"
     },
     {
-      "name": "Catacombs 22 - Fretia's Memoirs 3",
+      "name": "s Memoirs 3",
       "address": 7434828,
       "key": "Cave_22_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_026",
-      "room": "Catacombs 22",
-      "area": "Catacombs"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Catacombs 23 - Guardian Silva",
@@ -2728,13 +2729,13 @@
       "area": "White Parish"
     },
     {
-      "name": "White Parish 02 - Eleine's Letter",
+      "name": "s Letter",
       "address": 7434832,
       "key": "Church_02_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_002",
-      "room": "White Parish 02",
-      "area": "White Parish"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "White Parish 03 - Guardian Siegrid",
@@ -2746,13 +2747,13 @@
       "area": "White Parish"
     },
     {
-      "name": "White Parish 04 - Groa's Letter",
+      "name": "s Letter",
       "address": 7434834,
       "key": "Church_04_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_005",
-      "room": "White Parish 04",
-      "area": "White Parish"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "White Parish 05 - Soiled Prayer Beads",
@@ -2881,364 +2882,364 @@
       "area": "White Parish"
     },
     {
-      "name": "White Parish 14 - Priestess' Wish",
+      "name": " Wish",
       "address": 7434849,
       "key": "Church_14_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_HealPower_Up",
-      "room": "White Parish 14",
-      "area": "White Parish"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "White Parish 14 - Lily's Note",
+      "name": "s Note",
       "address": 7434850,
       "key": "Church_14_GAMEPLAY.BP_Interactable_Item_Tip5",
       "group": "Finding",
       "vanilla_content": "Tip.tip_070",
-      "room": "White Parish 14",
-      "area": "White Parish"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Witch's Thicket 02 - Stagnant Blight x10",
+      "name": "s Thicket 02 - Stagnant Blight x10",
       "address": 7434851,
       "key": "Forest_02_GAMEPLAY.BP_SCR_LV1S_2130_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
-      "room": "Witch's Thicket 02",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 02",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 03 - Amulet Fragment",
+      "name": "s Thicket 03 - Amulet Fragment",
       "address": 7434852,
       "key": "Forest_03_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
       "group": "Standard",
       "vanilla_content": "Parameter.i_maxHPUp_01",
-      "room": "Witch's Thicket 03",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 03",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 03 - Chain of Sorcery",
+      "name": "s Thicket 03 - Chain of Sorcery",
       "address": 7434853,
       "key": "Forest_03_GAMEPLAY.BP_Interactable_Item_PassiveSlot_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_PassiveSlot_Up",
-      "room": "Witch's Thicket 03",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 03",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 04 - Amulet Fragment",
+      "name": "s Thicket 04 - Amulet Fragment",
       "address": 7434854,
       "key": "Forest_04_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
       "group": "Standard",
       "vanilla_content": "Parameter.i_maxHPUp_01",
-      "room": "Witch's Thicket 04",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 04",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 04 - Rusted Blue Ornament",
+      "name": "s Thicket 04 - Rusted Blue Ornament",
       "address": 7434855,
       "key": "Forest_04_GAMEPLAY.BP_Interactable_Passive_dmgup_swimming_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_dmgup_swimming",
-      "room": "Witch's Thicket 04",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 04",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 04 - Stagnant Blight x10",
+      "name": "s Thicket 04 - Stagnant Blight x10",
       "address": 7434856,
       "key": "Forest_04_GAMEPLAY.BP_SCR_LV1S_2100_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
-      "room": "Witch's Thicket 04",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 04",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 05 - Coven Handbook",
+      "name": "s Thicket 05 - Coven Handbook",
       "address": 7434857,
       "key": "Forest_05_GAMEPLAY.BP_Interactable_Item_Tip4",
       "group": "Finding",
       "vanilla_content": "Tip.tip_010",
-      "room": "Witch's Thicket 05",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 05",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 06 - Fungal Sorcerer",
+      "name": "s Thicket 06 - Fungal Sorcerer",
       "address": 7434858,
       "key": "Forest_06_GAMEPLAY.BP_e2122_Fungus",
       "group": "SubSpirit",
       "vanilla_content": "Spirit.s2122",
-      "room": "Witch's Thicket 06",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 06",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 06 - Lover's Letter",
+      "name": "s Letter",
       "address": 7434859,
       "key": "Forest_06_GAMEPLAY.BP_Interactable_Item_Tip4",
       "group": "Finding",
       "vanilla_content": "Tip.tip_011",
-      "room": "Witch's Thicket 06",
-      "area": "Witch's Thicket"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Witch's Thicket 06 - Furious Blight x10",
+      "name": "s Thicket 06 - Furious Blight x10",
       "address": 7434860,
       "key": "Forest_06_GAMEPLAY.BP_SCR_LV2M_2120_3",
       "group": "Standard",
       "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
-      "room": "Witch's Thicket 06",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 06",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 07 - Amulet Fragment",
+      "name": "s Thicket 07 - Amulet Fragment",
       "address": 7434861,
       "key": "Forest_07_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
       "group": "Standard",
       "vanilla_content": "Parameter.i_maxHPUp_01",
-      "room": "Witch's Thicket 07",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 07",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 07 - Stagnant Blight x30",
+      "name": "s Thicket 07 - Stagnant Blight x30",
       "address": 7434862,
       "key": "Forest_07_GAMEPLAY.BP_SCR_LV1S_2121_1",
       "group": "Standard",
       "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
-      "room": "Witch's Thicket 07",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 07",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 07 - Stagnant Blight x10",
+      "name": "s Thicket 07 - Stagnant Blight x10",
       "address": 7434863,
       "key": "Forest_07_GAMEPLAY.BP_SCR_LV1S_2130_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
-      "room": "Witch's Thicket 07",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 07",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 08 - Manisa's Ring",
+      "name": "s Ring",
       "address": 7434864,
       "key": "Forest_08_GAMEPLAY.BP_Interactable_Passive_Treasure_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_spirit_maxcast_count_up_LV1",
-      "room": "Witch's Thicket 08",
-      "area": "Witch's Thicket"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Witch's Thicket 08 - Cracked Familiar Stone",
+      "name": "s Thicket 08 - Cracked Familiar Stone",
       "address": 7434865,
       "key": "Forest_08_GAMEPLAY.BP_Interactable_Passive_Treasure2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_dmgcut_LV2",
-      "room": "Witch's Thicket 08",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 08",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 08 - Furious Blight x10",
+      "name": "s Thicket 08 - Furious Blight x10",
       "address": 7434866,
       "key": "Forest_08_GAMEPLAY.BP_SCR_LV2M_2120_1",
       "group": "Standard",
       "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
-      "room": "Witch's Thicket 08",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 08",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 09 - Priestess' Wish",
+      "name": " Wish",
       "address": 7434867,
       "key": "Forest_09_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_HealPower_Up",
-      "room": "Witch's Thicket 09",
-      "area": "Witch's Thicket"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Witch's Thicket 09 - Tarnished Picture",
+      "name": "s Thicket 09 - Tarnished Picture",
       "address": 7434868,
       "key": "Forest_09_GAMEPLAY.BP_Interactable_Item_Tip1",
       "group": "Finding",
       "vanilla_content": "Tip.tip_012",
-      "room": "Witch's Thicket 09",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 09",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 09 - Furious Blight x10",
+      "name": "s Thicket 09 - Furious Blight x10",
       "address": 7434869,
       "key": "Forest_09_GAMEPLAY.BP_SCR_LV2S_2130_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_SpiritCurrencyLv2_S",
-      "room": "Witch's Thicket 09",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 09",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 10 - Sorcerer's Notes",
+      "name": "s Notes",
       "address": 7434870,
       "key": "Forest_10_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_013",
-      "room": "Witch's Thicket 10",
-      "area": "Witch's Thicket"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Witch's Thicket 11 - Floral Sorceress",
+      "name": "s Thicket 11 - Floral Sorceress",
       "address": 7434871,
       "key": "Forest_11_GAMEPLAY.BP_e2132_Mandrake",
       "group": "SubSpirit",
       "vanilla_content": "Spirit.s2132",
-      "room": "Witch's Thicket 11",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 11",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 11 - Amulet Fragment",
+      "name": "s Thicket 11 - Amulet Fragment",
       "address": 7434872,
       "key": "Forest_11_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_2",
       "group": "Standard",
       "vanilla_content": "Parameter.i_maxHPUp_01",
-      "room": "Witch's Thicket 11",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 11",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 11 - Chain of Sorcery",
+      "name": "s Thicket 11 - Chain of Sorcery",
       "address": 7434873,
       "key": "Forest_11_GAMEPLAY.BP_Interactable_Item_PassiveSlot_Drop",
       "group": "Standard",
       "vanilla_content": "Generic.i_PassiveSlot_Up",
-      "room": "Witch's Thicket 11",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 11",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 11 - Ruined Witch's Book",
+      "name": "s Book",
       "address": 7434874,
       "key": "Forest_11_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_swim_fast",
-      "room": "Witch's Thicket 11",
-      "area": "Witch's Thicket"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Witch's Thicket 11 - Stagnant Blight x30",
+      "name": "s Thicket 11 - Stagnant Blight x30",
       "address": 7434875,
       "key": "Forest_11_GAMEPLAY.BP_SCR_LV1M_2120_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_SpiritCurrencyLv1_M",
-      "room": "Witch's Thicket 11",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 11",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 11 - Stagnant Blight x10",
+      "name": "s Thicket 11 - Stagnant Blight x10",
       "address": 7434876,
       "key": "Forest_11_GAMEPLAY.BP_SCR_LV1S_2130_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
-      "room": "Witch's Thicket 11",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 11",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 12 - Amulet Fragment",
+      "name": "s Thicket 12 - Amulet Fragment",
       "address": 7434877,
       "key": "Forest_12_GAMEPLAY.BP_Interactable_Item_MaxHPUp_01_Drop",
       "group": "Standard",
       "vanilla_content": "Parameter.i_maxHPUp_01",
-      "room": "Witch's Thicket 12",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 12",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 12 - Stagnant Blight x10",
+      "name": "s Thicket 12 - Stagnant Blight x10",
       "address": 7434878,
       "key": "Forest_12_GAMEPLAY.BP_SCR_LV1M_2131_3",
       "group": "Standard",
       "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
-      "room": "Witch's Thicket 12",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 12",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 13 - Stagnant Blight x10",
+      "name": "s Thicket 13 - Stagnant Blight x10",
       "address": 7434879,
       "key": "Forest_13_GAMEPLAY.BP_SCR_LV1S_2130_3",
       "group": "Standard",
       "vanilla_content": "Generic.i_SpiritCurrencyLv1_S",
-      "room": "Witch's Thicket 13",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 13",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 14 - The Parish Way 3",
+      "name": "s Thicket 14 - The Parish Way 3",
       "address": 7434880,
       "key": "Forest_14_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_017",
-      "room": "Witch's Thicket 14",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 14",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 15 - Dark Witch Eleine",
+      "name": "s Thicket 15 - Dark Witch Eleine",
       "address": 7434881,
       "key": "Forest_15_GAMEPLAY.BP_e5040_Witch",
       "group": "Boss",
       "vanilla_content": "Spirit.s5040",
-      "room": "Witch's Thicket 15",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 15",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 16 - Eleine's Diary 3",
+      "name": "s Diary 3",
       "address": 7434882,
       "key": "Forest_16_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_057",
-      "room": "Witch's Thicket 16",
-      "area": "Witch's Thicket"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Witch's Thicket 16 - Stone Tablet Fragment",
+      "name": "s Thicket 16 - Stone Tablet Fragment",
       "address": 7434883,
       "key": "Forest_16_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
       "group": "Tablet",
       "vanilla_content": "Generic.i_FinalPassivePart_Up",
-      "room": "Witch's Thicket 16",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 16",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 16 - Stagnant Blight x800",
+      "name": "s Thicket 16 - Stagnant Blight x800",
       "address": 7434884,
       "key": "Forest_16_GAMEPLAY.BP_SCR_LV1LL_0000_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_SpiritCurrencyLv1_LL",
-      "room": "Witch's Thicket 16",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 16",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 17 - Amulet Gem",
+      "name": "s Thicket 17 - Amulet Gem",
       "address": 7434885,
       "key": "Forest_17_GAMEPLAY.BP_Interactable_Item_MaxHPUp_02_Treasure_2",
       "group": "Standard",
       "vanilla_content": "Parameter.i_maxHPUp_02",
-      "room": "Witch's Thicket 17",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 17",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 17 - Eleine's Diary 2",
+      "name": "s Diary 2",
       "address": 7434886,
       "key": "Forest_17_GAMEPLAY.BP_Interactable_Item_Tip4",
       "group": "Finding",
       "vanilla_content": "Tip.tip_056",
-      "room": "Witch's Thicket 17",
-      "area": "Witch's Thicket"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Witch's Thicket 17 - Spellbound Anklet",
+      "name": "s Thicket 17 - Spellbound Anklet",
       "address": 7434887,
       "key": "Forest_17_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_move_speed_up",
-      "room": "Witch's Thicket 17",
-      "area": "Witch's Thicket"
+      "room": "s Thicket 17",
+      "area": "s Thicket"
     },
     {
-      "name": "Witch's Thicket 17 - Eleine's Diary 1",
+      "name": "s Diary 1",
       "address": 7434888,
       "key": "Forest_17_Map.BP_Interactable_Item_Tip5",
       "group": "Finding",
       "vanilla_content": "Tip.tip_055",
-      "room": "Witch's Thicket 17",
-      "area": "Witch's Thicket"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Twin Spires 01 - Fallen Sentinel",
@@ -3340,13 +3341,13 @@
       "area": "Twin Spires"
     },
     {
-      "name": "Twin Spires 08 - Hoenir's Diary 3",
+      "name": "s Diary 3",
       "address": 7434900,
       "key": "Fort_08_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_060",
-      "room": "Twin Spires 08",
-      "area": "Twin Spires"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Twin Spires 09 - Note on the Castle Wall",
@@ -3403,13 +3404,13 @@
       "area": "Twin Spires"
     },
     {
-      "name": "Twin Spires 11 - Ricorus' Ring",
+      "name": " Ring",
       "address": 7434907,
       "key": "Fort_11_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_maxmpup",
-      "room": "Twin Spires 11",
-      "area": "Twin Spires"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Twin Spires 11 - Stagnant Blight x30",
@@ -3511,13 +3512,13 @@
       "area": "Twin Spires"
     },
     {
-      "name": "Twin Spires 15 - Immortal's Crest",
+      "name": "s Crest",
       "address": 7434919,
       "key": "Fort_15_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_regenHP_attack",
-      "room": "Twin Spires 15",
-      "area": "Twin Spires"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Twin Spires 15 - Stagnant Blight x30",
@@ -3610,22 +3611,22 @@
       "area": "Twin Spires"
     },
     {
-      "name": "Twin Spires 21 - Priestess' Wish",
+      "name": " Wish",
       "address": 7434930,
       "key": "Fort_21_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_HealPower_Up",
-      "room": "Twin Spires 21",
-      "area": "Twin Spires"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Twin Spires 21 - White Priestess' Bastion Letter",
+      "name": " Bastion Letter",
       "address": 7434931,
       "key": "Fort_21_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_036",
-      "room": "Twin Spires 21",
-      "area": "Twin Spires"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Stockade 01 - Amulet Fragment",
@@ -3646,13 +3647,13 @@
       "area": "Stockade"
     },
     {
-      "name": "Stockade 02 - Executioner's Vow",
+      "name": "s Vow",
       "address": 7434934,
       "key": "Oubliette_02_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_032",
-      "room": "Stockade 02",
-      "area": "Stockade"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Stockade 03 - Right Stagnant Blight x10",
@@ -3754,22 +3755,22 @@
       "area": "Stockade"
     },
     {
-      "name": "Stockade 06_1 - Hoenir's Diary 1",
+      "name": "s Diary 1",
       "address": 7434946,
       "key": "Oubliette_06_1_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_058",
-      "room": "Stockade 06_1",
-      "area": "Stockade"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Stockade 06_2 - Executioner's Gloves",
+      "name": "s Gloves",
       "address": 7434947,
       "key": "Oubliette_06_2_GAMEPLAY.BP_Interactable_Passive_dmgup_maxHP_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_dmgup_maxhp",
-      "room": "Stockade 06_2",
-      "area": "Stockade"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Stockade 06_3 - Chain of Sorcery",
@@ -3880,13 +3881,13 @@
       "area": "Stockade"
     },
     {
-      "name": "Stockade 10 - Executioner's Missive",
+      "name": "s Missive",
       "address": 7434960,
       "key": "Oubliette_10_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_034",
-      "room": "Stockade 10",
-      "area": "Stockade"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Stockade 11 - Furious Blight x10",
@@ -3907,13 +3908,13 @@
       "area": "Stockade"
     },
     {
-      "name": "Stockade 13_1 - Aura's Ring",
+      "name": "s Ring",
       "address": 7434963,
       "key": "Oubliette_13_1_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_spirit_maxcast_count_up_LV2",
-      "room": "Stockade 13_1",
-      "area": "Stockade"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Stockade 13_2 - Ancient Soul x1",
@@ -3961,13 +3962,13 @@
       "area": "Stockade"
     },
     {
-      "name": "Stockade 14 - Hoenir's Diary 2",
+      "name": "s Diary 2",
       "address": 7434969,
       "key": "Oubliette_14_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_059",
-      "room": "Stockade 14",
-      "area": "Stockade"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Stockade 15 - Hoenir, Keeper of the Abyss",
@@ -3979,13 +3980,13 @@
       "area": "Stockade"
     },
     {
-      "name": "Stockade 16 - Priestess' Wish",
+      "name": " Wish",
       "address": 7434971,
       "key": "Oubliette_16_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_HealPower_Up",
-      "room": "Stockade 16",
-      "area": "Stockade"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Stockade 16 - Stagnant Blight x10",
@@ -3997,31 +3998,31 @@
       "area": "Stockade"
     },
     {
-      "name": "Hinterlands 03 - King of the First Age's Torn Note 1",
+      "name": "s Torn Note 1",
       "address": 7434973,
       "key": "Outside_03_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_045",
-      "room": "Hinterlands 03",
-      "area": "Hinterlands"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Hinterlands 03 - King of the First Age's Torn Note 2",
+      "name": "s Torn Note 2",
       "address": 7434974,
       "key": "Outside_03_GAMEPLAY.BP_Interactable_Item_Tip4",
       "group": "Finding",
       "vanilla_content": "Tip.tip_046",
-      "room": "Hinterlands 03",
-      "area": "Hinterlands"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Hinterlands 03 - Nymphilia's Ring",
+      "name": "s Ring",
       "address": 7434975,
       "key": "Outside_03_GAMEPLAY.BP_Interactable_Passive_ShortHeal_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_shortheal",
-      "room": "Hinterlands 03",
-      "area": "Hinterlands"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Hinterlands 03 - Stagnant Blight x100",
@@ -4033,13 +4034,13 @@
       "area": "Hinterlands"
     },
     {
-      "name": "Verboten Domain 01 - Faden's Archives 3",
+      "name": "s Archives 3",
       "address": 7434991,
       "key": "Swamp_1_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_051",
-      "room": "Verboten Domain 01",
-      "area": "Verboten Domain"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Verboten Domain 02 - Furious Blight x10",
@@ -4123,13 +4124,13 @@
       "area": "Verboten Domain"
     },
     {
-      "name": "Verboten Domain 06 - Heretic's Mask",
+      "name": "s Mask",
       "address": 7434982,
       "key": "Swamp_06_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_ignore_damage_area",
-      "room": "Verboten Domain 06",
-      "area": "Verboten Domain"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Verboten Domain 06 - Stagnant Blight x30",
@@ -4150,13 +4151,13 @@
       "area": "Verboten Domain"
     },
     {
-      "name": "Verboten Domain 07 - Calivia's Ring",
+      "name": "s Ring",
       "address": 7434985,
       "key": "Swamp_07_GAMEPLAY.BP_Interactable_Passive_RecastTimeCut_Lv2_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_recast_time_cut_LV2",
-      "room": "Verboten Domain 07",
-      "area": "Verboten Domain"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Verboten Domain 08 - Amulet Gem",
@@ -4204,13 +4205,13 @@
       "area": "Verboten Domain"
     },
     {
-      "name": "Verboten Domain 10 - Faden's Archives 4",
+      "name": "s Archives 4",
       "address": 7434992,
       "key": "Swamp_10_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_052",
-      "room": "Verboten Domain 10",
-      "area": "Verboten Domain"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Verboten Domain 10 - Stagnant Blight x30",
@@ -4240,22 +4241,22 @@
       "area": "Verboten Domain"
     },
     {
-      "name": "Verboten Domain 12 - Priestess' Wish",
+      "name": " Wish",
       "address": 7434996,
       "key": "Swamp_12_GAMEPLAY.BP_Interactable_Item_HealPower_Up_2",
       "group": "Standard",
       "vanilla_content": "Generic.i_HealPower_Up",
-      "room": "Verboten Domain 12",
-      "area": "Verboten Domain"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Verboten Domain 12 - Faden's Archives 2",
+      "name": "s Archives 2",
       "address": 7434997,
       "key": "Swamp_12_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_050",
-      "room": "Verboten Domain 12",
-      "area": "Verboten Domain"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Verboten Domain 13 - Amulet Fragment",
@@ -4321,31 +4322,31 @@
       "area": "Verboten Domain"
     },
     {
-      "name": "Verboten Domain 16 - Faden's Archives 1",
+      "name": "s Archives 1",
       "address": 7435005,
       "key": "Swamp_16_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_049",
-      "room": "Verboten Domain 16",
-      "area": "Verboten Domain"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Verboten Domain 18 - Miriel's Blighted Letter",
+      "name": "s Blighted Letter",
       "address": 7435006,
       "key": "Swamp_18_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_047",
-      "room": "Verboten Domain 18",
-      "area": "Verboten Domain"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
-      "name": "Verboten Domain 18 - Faden's Archives 5",
+      "name": "s Archives 5",
       "address": 7435007,
       "key": "Swamp_18_GAMEPLAY.BP_Interactable_Item_Tip4",
       "group": "Finding",
       "vanilla_content": "Tip.tip_053",
-      "room": "Verboten Domain 18",
-      "area": "Verboten Domain"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Verboten Domain 18 - Faden, the Heretic",
@@ -4465,13 +4466,13 @@
       "area": "Cliffside Hamlet"
     },
     {
-      "name": "Cliffside Hamlet 05 - True Believer's Note",
+      "name": "s Note",
       "address": 7435025,
       "key": "Village_05_GAMEPLAY.BP_Interactable_Item_Tip4",
       "group": "Finding",
       "vanilla_content": "Tip.tip_009",
-      "room": "Cliffside Hamlet 05",
-      "area": "Cliffside Hamlet"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Cliffside Hamlet 06 - Amulet Fragment",
@@ -4582,13 +4583,13 @@
       "area": "Cliffside Hamlet"
     },
     {
-      "name": "Cliffside Hamlet 09 - Adherent's Letter",
+      "name": "s Letter",
       "address": 7435038,
       "key": "Village_09_GAMEPLAY.BP_Interactable_Item_Tip3",
       "group": "Finding",
       "vanilla_content": "Tip.tip_018",
-      "room": "Cliffside Hamlet 09",
-      "area": "Cliffside Hamlet"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Cliffside Hamlet 09 - Hamlet Request 1",
@@ -4609,13 +4610,13 @@
       "area": "Cliffside Hamlet"
     },
     {
-      "name": "Cliffside Hamlet 11_1 - Priestess' Wish",
+      "name": " Wish",
       "address": 7435041,
       "key": "Village_11_1_GAMEPLAY.BP_Interactable_Item_HealPower_Up_5",
       "group": "Standard",
       "vanilla_content": "Generic.i_HealPower_Up",
-      "room": "Cliffside Hamlet 11_1",
-      "area": "Cliffside Hamlet"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Cliffside Hamlet 11 - Hamlet Scrawl",
@@ -4672,13 +4673,13 @@
       "area": "Cliffside Hamlet"
     },
     {
-      "name": "Cliffside Hamlet 13 - Giant's Ring",
+      "name": "s Ring",
       "address": 7435048,
       "key": "Village_13_GAMEPLAY.BP_Interactable_Passives_Treasure_2",
       "group": "Standard",
       "vanilla_content": "Passive.i_passive_dmgup_grounded",
-      "room": "Cliffside Hamlet 13",
-      "area": "Cliffside Hamlet"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Cliffside Hamlet 13 - Stagnant Blight x10",
@@ -4744,13 +4745,13 @@
       "area": "Cliffside Hamlet"
     },
     {
-      "name": "Cliffside Hamlet 16 - Faden's Letter",
+      "name": "s Letter",
       "address": 7435056,
       "key": "Village_16_GAMEPLAY.BP_Interactable_Item_Tip4",
       "group": "Finding",
       "vanilla_content": "Tip.tip_054",
-      "room": "Cliffside Hamlet 16",
-      "area": "Cliffside Hamlet"
+      "room": "Menu",
+      "area": "Menu"
     },
     {
       "name": "Cliffside Hamlet 16 - Stone Tablet Fragment",
@@ -4760,6 +4761,15 @@
       "vanilla_content": "Generic.i_FinalPassivePart_Up",
       "room": "Cliffside Hamlet 16",
       "area": "Cliffside Hamlet"
+    },
+    {
+      "name": "Starting Spirit",
+      "address": 7435058,
+      "key": "starting_weapon",
+      "group": "Standard",
+      "vanilla_content": "Spirit.s5000",
+      "room": "Menu",
+      "area": "Menu"
     }
   ]
 }

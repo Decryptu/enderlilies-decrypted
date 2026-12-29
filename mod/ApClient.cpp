@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <chrono>
 #include <fstream>
+#include <random>
 #include <sstream>
 
 #pragma comment(lib, "winhttp.lib")
@@ -171,12 +172,41 @@ namespace
                 cfg.maxChapter = std::atoi(item.substr(eq + 1).c_str());
         }
     }
+
+    bool IsVersionNewer(int64_t majA, int64_t minA, int64_t bldA, int64_t majB, int64_t minB, int64_t bldB)
+    {
+        if (majA != majB) return majA > majB;
+        if (minA != minB) return minA > minB;
+        return bldA > bldB;
+    }
+}
+
+std::string ApClient::GenerateUuid()
+{
+    static constexpr const char* kHex = "0123456789abcdef";
+    std::random_device rd;
+    std::mt19937_64 gen(rd() ^ static_cast<uint64_t>(GetTickCount64()));
+    std::uniform_int_distribution<int> dist(0, 15);
+    std::string out = "el-";
+    out.reserve(35);
+    for (int i = 0; i < 32; ++i)
+        out.push_back(kHex[dist(gen)]);
+    return out;
 }
 
 ApClient::ApClient(const std::string& modDir) : modDir_(modDir)
 {
     LoadConfig();
-    PushFeedMessage("Ender Lilies Decrypted ready. Press F1 to open Archipelago overlay.", 0xC8D8F0FF);
+    if (clientUuid_.empty())
+    {
+        clientUuid_ = GenerateUuid();
+        SaveConfig();
+    }
+    PushFeedMessage("Ender Lilies Decrypted ready. Press F1 for overlay, F2 for mini-HUD.", 0xC8D8F0FF);
+    if (autoConnectEnabled.load() && !server.empty() && !slotName.empty())
+    {
+        Connect(server, slotName, password, deathLinkEnabled.load());
+    }
 }
 
 ApClient::~ApClient()
@@ -201,7 +231,9 @@ void ApClient::LoadConfig()
         if (key == "server" && !val.empty()) server = val;
         else if (key == "slot" && !val.empty()) slotName = val;
         else if (key == "password") password = val;
-        else if (key == "death_link") deathLinkEnabled = (val == "1" || val == "true");
+        else if (key == "death_link") deathLinkEnabled.store(val == "1" || val == "true");
+        else if (key == "auto_connect") autoConnectEnabled.store(val == "1" || val == "true");
+        else if (key == "uuid" && !val.empty()) clientUuid_ = val;
     }
 }
 
@@ -213,7 +245,10 @@ void ApClient::SaveConfig() const
     out << "server=" << server << "\n";
     out << "slot=" << slotName << "\n";
     out << "password=" << password << "\n";
-    out << "death_link=" << (deathLinkEnabled ? "1" : "0") << "\n";
+    out << "death_link=" << (deathLinkEnabled.load() ? "1" : "0") << "\n";
+    out << "auto_connect=" << (autoConnectEnabled.load() ? "1" : "0") << "\n";
+    if (!clientUuid_.empty())
+        out << "uuid=" << clientUuid_ << "\n";
 }
 
 void ApClient::Connect(const std::string& hostPort, const std::string& slot, const std::string& pass, bool deathLink)
@@ -223,7 +258,7 @@ void ApClient::Connect(const std::string& hostPort, const std::string& slot, con
     server = TrimCopy(hostPort);
     slotName = TrimCopy(slot);
     password = pass;
-    deathLinkEnabled = deathLink;
+    deathLinkEnabled.store(deathLink);
     SaveConfig();
 
     stopRequested_.store(false);
@@ -243,7 +278,7 @@ void ApClient::Connect(const std::string& hostPort, const std::string& slot, con
     ++uiRevision_;
 
     PushFeedMessage("Connecting to " + server + " as " + slotName + "...", 0xFFE082FF);
-    netThread_ = std::thread(&ApClient::NetworkThreadMain, this, server, slotName, password, deathLinkEnabled);
+    netThread_ = std::thread(&ApClient::NetworkThreadMain, this, server, slotName, password, deathLink);
 }
 
 void ApClient::Disconnect()
@@ -269,6 +304,7 @@ bool ApClient::StartSoloFromFile(const std::string& seedFilePath)
     std::ifstream file(path);
 
     ApSlotConfig cfg;
+    cfg.goalName = "any_ending";
     cfg.victoryLocations = { "Ending_A", "Ending_B", "Ending_C" };
 
     if (file.is_open())
@@ -315,6 +351,7 @@ bool ApClient::StartSoloFromFile(const std::string& seedFilePath)
         statusText_ = "Play Solo (Seed " + slotConfig_.seedStr + ")";
     }
     state_.store(State::SoloMode);
+    ++slotDataRevision_;
     ++uiRevision_;
     PushToast("Play Solo", "Seed " + slotConfig_.seedStr + " active", 0x81C784FF);
     return true;
@@ -349,6 +386,7 @@ void ApClient::SendLocationCheck(const std::string& locationKey)
     int64_t locId = 0;
     {
         std::lock_guard<std::mutex> lock(mutex_);
+        completedLocationKeys_.insert(locationKey);
         if (state_.load() != State::Connected)
             return;
         auto it = slotConfig_.keyToAddress.find(locationKey);
@@ -372,6 +410,7 @@ void ApClient::SendEndingReached(const std::string& endingKey)
     bool shouldSendGoal = false;
     {
         std::lock_guard<std::mutex> lock(mutex_);
+        pendingEndingKeys_.insert(endingKey);
         if (state_.load() != State::Connected || goalSent_)
             return;
         for (const auto& v : slotConfig_.victoryLocations)
@@ -402,6 +441,38 @@ void ApClient::SendChat(const std::string& text)
     if (trimmed.empty())
         return;
 
+    // Local convenience slash commands
+    if (trimmed == "/help")
+    {
+        PushFeedMessage("Commands: !hint <item>, !hint_location <loc>, /deathlink, /status, /reconnect", 0x90CAF9FF);
+        return;
+    }
+    if (trimmed == "/deathlink")
+    {
+        bool next = !deathLinkEnabled.load();
+        SetDeathLinkEnabled(next);
+        PushFeedMessage(std::string("[Local] DeathLink ") + (next ? "enabled." : "disabled."), 0x90CAF9FF);
+        return;
+    }
+    if (trimmed == "/status")
+    {
+        std::string msg = "[Status] " + GetStatusText() +
+            " | Goal: " + GetGoalDisplayName() +
+            " | Checks: " + std::to_string(GetChecksSentCount()) + "/" + std::to_string(GetTotalChecksCount()) +
+            " | Tablets: " + std::to_string(GetStoneTabletCount()) + "/7";
+        PushFeedMessage(msg, 0x90CAF9FF);
+        return;
+    }
+    if (trimmed == "/reconnect")
+    {
+        Connect(server, slotName, password, deathLinkEnabled.load());
+        return;
+    }
+    if (trimmed.rfind("/hint ", 0) == 0)
+    {
+        trimmed[0] = '!';
+    }
+
     if (state_.load() != State::Connected)
     {
         PushFeedMessage("[Local] Not connected to Archipelago.", 0xEF9A9AFF);
@@ -417,21 +488,23 @@ void ApClient::SendChat(const std::string& text)
 
 void ApClient::SendDeathLink(const std::string& cause)
 {
-    if (!deathLinkEnabled || state_.load() != State::Connected)
+    if (!deathLinkEnabled.load() || state_.load() != State::Connected)
         return;
 
     double now = EpochSeconds();
+    std::string localSlot;
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (now - lastDeathLinkSentTime_ < 3.0)
             return;
         lastDeathLinkSentTime_ = now;
+        localSlot = slotName;
     }
 
     JsonMini::Value data = JsonMini::Value::Object({
         { "time", JsonMini::Value::Num(now) },
-        { "source", JsonMini::Value::Str(slotName) },
-        { "cause", JsonMini::Value::Str(cause.empty() ? (slotName + " fell to the Blight.") : cause) }
+        { "source", JsonMini::Value::Str(localSlot) },
+        { "cause", JsonMini::Value::Str(cause.empty() ? (localSlot + " fell to the Blight.") : cause) }
     });
     JsonMini::Value pkt = JsonMini::Value::Object({
         { "cmd", JsonMini::Value::Str("Bounce") },
@@ -445,7 +518,7 @@ void ApClient::SendDeathLink(const std::string& cause)
 
 void ApClient::SetDeathLinkEnabled(bool enabled)
 {
-    deathLinkEnabled = enabled;
+    deathLinkEnabled.store(enabled);
     SaveConfig();
     ++uiRevision_;
     if (state_.load() != State::Connected)
@@ -460,6 +533,13 @@ void ApClient::SetDeathLinkEnabled(bool enabled)
         { "tags", std::move(tags) }
     });
     QueueSend(JsonMini::Dump(JsonMini::Value::Array({ std::move(pkt) })));
+}
+
+void ApClient::SetAutoConnectEnabled(bool enabled)
+{
+    autoConnectEnabled.store(enabled);
+    SaveConfig();
+    ++uiRevision_;
 }
 
 void ApClient::UpdateItemSavedCount(uint32_t savedCount)
@@ -571,7 +651,35 @@ size_t ApClient::GetTotalChecksCount() const
 size_t ApClient::GetReceivedItemCount() const
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    return receivedItems_.size();
+    size_t count = 0;
+    for (const auto& ri : receivedItems_)
+    {
+        if (!ri.itemKey.empty())
+            ++count;
+    }
+    return count;
+}
+
+size_t ApClient::GetStoneTabletCount() const
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    size_t count = 0;
+    for (const auto& ri : receivedItems_)
+    {
+        if (ri.itemKey == "Generic.i_FinalPassivePart_Up")
+            ++count;
+    }
+    return count;
+}
+
+std::string ApClient::GetGoalDisplayName() const
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (slotConfig_.goalName == "ending_a") return "Ending A";
+    if (slotConfig_.goalName == "ending_b") return "Ending B";
+    if (slotConfig_.goalName == "ending_c") return "Ending C";
+    if (slotConfig_.goalName == "any_ending") return "Any Ending";
+    return slotConfig_.goalName;
 }
 
 std::string ApClient::ResolvePlayerNameLocked(int slot) const
@@ -653,20 +761,49 @@ void ApClient::HandlePacket(const std::string& jsonText)
 
         if (cmd == "RoomInfo")
         {
+            if (pkt.Get("password").boolVal && password.empty())
+            {
+                {
+                    std::lock_guard<std::mutex> lock(mutex_);
+                    statusText_ = "Room requires a password";
+                }
+                state_.store(State::Error);
+                stopRequested_.store(true);
+                ++uiRevision_;
+                PushFeedMessage("This room requires a password. Enter it and reconnect.", 0xEF5350FF);
+                PushToast("Password Required", "Enter the room password in F1 overlay.", 0xEF5350FF);
+                return;
+            }
+
+            int64_t maj = 0, min = 6, bld = 8;
+            const auto& srvVer = pkt.Get("version");
+            if (srvVer.IsObject())
+            {
+                int64_t sMaj = srvVer.Get("major").AsInt(0);
+                int64_t sMin = srvVer.Get("minor").AsInt(0);
+                int64_t sBld = srvVer.Get("build").AsInt(0);
+                if (IsVersionNewer(sMaj, sMin, sBld, maj, min, bld))
+                {
+                    maj = sMaj;
+                    min = sMin;
+                    bld = sBld;
+                }
+            }
+
             JsonMini::Value tags = JsonMini::Value::Array();
-            if (deathLinkEnabled)
+            if (deathLinkEnabled.load())
                 tags.arrVal.push_back(JsonMini::Value::Str("DeathLink"));
 
             JsonMini::Value connectPkt = JsonMini::Value::Object({
                 { "cmd", JsonMini::Value::Str("Connect") },
-                { "password", JsonMini::Value::Str(password) },
+                { "password", password.empty() ? JsonMini::Value::Null() : JsonMini::Value::Str(password) },
                 { "game", JsonMini::Value::Str("Ender Lilies") },
                 { "name", JsonMini::Value::Str(slotName) },
-                { "uuid", JsonMini::Value::Str("el-decrypted-native") },
+                { "uuid", JsonMini::Value::Str(clientUuid_) },
                 { "version", JsonMini::Value::Object({
-                    { "major", JsonMini::Value::Int(0) },
-                    { "minor", JsonMini::Value::Int(6) },
-                    { "build", JsonMini::Value::Int(8) },
+                    { "major", JsonMini::Value::Int(maj) },
+                    { "minor", JsonMini::Value::Int(min) },
+                    { "build", JsonMini::Value::Int(bld) },
                     { "class", JsonMini::Value::Str("Version") }
                 }) },
                 { "items_handling", JsonMini::Value::Int(5) }, // RemoteItems | StartingInventory
@@ -767,9 +904,9 @@ void ApClient::HandlePacket(const std::string& jsonText)
                 }
             }
 
-            if (cfg.deathLink && !deathLinkEnabled)
-                SetDeathLinkEnabled(true);
-
+            bool enableYamlDeathLink = cfg.deathLink && !deathLinkEnabled.load();
+            std::vector<int64_t> offlineChecksToFlush;
+            std::string offlineGoalEnding;
             {
                 std::lock_guard<std::mutex> lock(mutex_);
                 mySlot_ = slot;
@@ -780,29 +917,89 @@ void ApClient::HandlePacket(const std::string& jsonText)
                 sentLocationIds_ = std::move(alreadyChecked);
                 hasSlotData_ = true;
                 itemSavedCountReady_ = false;
+                initialItemsSynced_ = false;
                 statusText_ = "Connected (" + slotName + ")";
+
+                // Sync any checks completed while offline / before connecting
+                for (const auto& locKey : completedLocationKeys_)
+                {
+                    auto it = slotConfig_.keyToAddress.find(locKey);
+                    if (it != slotConfig_.keyToAddress.end() && sentLocationIds_.insert(it->second).second)
+                        offlineChecksToFlush.push_back(it->second);
+                }
+
+                // Sync goal if an ending was reached while offline
+                if (!goalSent_)
+                {
+                    for (const auto& ending : pendingEndingKeys_)
+                    {
+                        for (const auto& v : slotConfig_.victoryLocations)
+                        {
+                            if (v == ending)
+                            {
+                                goalSent_ = true;
+                                offlineGoalEnding = ending;
+                                break;
+                            }
+                        }
+                        if (!offlineGoalEnding.empty())
+                            break;
+                    }
+                }
             }
+
             state_.store(State::Connected);
+            ++slotDataRevision_;
             ++uiRevision_;
+
+            // Must happen AFTER state_ is Connected so ConnectUpdate is actually sent
+            if (enableYamlDeathLink)
+                SetDeathLinkEnabled(true);
+
             PushFeedMessage("Connected to Archipelago as " + slotName + "!", 0x81C784FF);
             PushToast("Archipelago Connected", "Connected as " + slotName, 0x81C784FF);
+
+            JsonMini::Value batch = JsonMini::Value::Array();
 
             // Request DataPackage for all games in this multiworld so item & location names resolve properly
             JsonMini::Value gamesArr = JsonMini::Value::Array();
             for (const auto& g : uniqueGames)
                 gamesArr.arrVal.push_back(JsonMini::Value::Str(g));
-            JsonMini::Value dpPkt = JsonMini::Value::Object({
+            batch.arrVal.push_back(JsonMini::Value::Object({
                 { "cmd", JsonMini::Value::Str("GetDataPackage") },
                 { "games", std::move(gamesArr) }
-            });
+            }));
 
             // Fetch persisted ItemSavedCount
             std::string dsKey = "Slot:" + std::to_string(team) + ":" + std::to_string(slot) + ":ItemSavedCount";
-            JsonMini::Value getPkt = JsonMini::Value::Object({
+            batch.arrVal.push_back(JsonMini::Value::Object({
                 { "cmd", JsonMini::Value::Str("Get") },
                 { "keys", JsonMini::Value::Array({ JsonMini::Value::Str(dsKey) }) }
-            });
-            QueueSend(JsonMini::Dump(JsonMini::Value::Array({ std::move(dpPkt), std::move(getPkt) })));
+            }));
+
+            // Flush any offline checks in a single LocationChecks packet
+            if (!offlineChecksToFlush.empty())
+            {
+                JsonMini::Value locsArr = JsonMini::Value::Array();
+                for (int64_t id : offlineChecksToFlush)
+                    locsArr.arrVal.push_back(JsonMini::Value::Int(id));
+                batch.arrVal.push_back(JsonMini::Value::Object({
+                    { "cmd", JsonMini::Value::Str("LocationChecks") },
+                    { "locations", std::move(locsArr) }
+                }));
+            }
+
+            // Flush offline goal if already reached
+            if (!offlineGoalEnding.empty())
+            {
+                batch.arrVal.push_back(JsonMini::Value::Object({
+                    { "cmd", JsonMini::Value::Str("StatusUpdate") },
+                    { "status", JsonMini::Value::Int(30) }
+                }));
+                PushFeedMessage("Synced offline goal (" + offlineGoalEnding + ") to Archipelago!", 0xFFD54FFF);
+            }
+
+            QueueSend(JsonMini::Dump(batch));
         }
         else if (cmd == "DataPackage")
         {
@@ -830,7 +1027,7 @@ void ApClient::HandlePacket(const std::string& jsonText)
                 // Backfill human-readable names for any already-received items
                 for (auto& ri : receivedItems_)
                 {
-                    if (ri.itemName.empty() || ri.itemName == ri.itemKey)
+                    if (!ri.itemKey.empty() && (ri.itemName.empty() || ri.itemName == ri.itemKey))
                     {
                         for (const auto& [code, key] : slotConfig_.codeToKey)
                         {
@@ -843,6 +1040,7 @@ void ApClient::HandlePacket(const std::string& jsonText)
                     }
                 }
             }
+            ++uiRevision_;
         }
         else if (cmd == "RoomUpdate")
         {
@@ -930,44 +1128,48 @@ void ApClient::HandlePacket(const std::string& jsonText)
                 bool isLiveDelta = initialItemsSynced_ && index > 0;
                 if (index == 0)
                     receivedItems_.clear();
+
+                size_t needed = index + itemsArr.arrVal.size();
+                if (receivedItems_.size() < needed)
+                    receivedItems_.resize(needed);
+
                 for (size_t i = 0; i < itemsArr.arrVal.size(); ++i)
                 {
                     const auto& itemObj = itemsArr.arrVal[i];
                     int64_t code = itemObj.Get("item").AsInt(0);
                     int senderSlot = static_cast<int>(itemObj.Get("player").AsInt(0));
                     int flags = static_cast<int>(itemObj.Get("flags").AsInt(0));
+                    size_t globalIdx = index + i;
+
                     auto it = slotConfig_.codeToKey.find(code);
                     if (it != slotConfig_.codeToKey.end())
                     {
-                        size_t globalIdx = index + i;
-                        if (globalIdx >= receivedItems_.size())
-                        {
-                            ApReceivedItem ri;
-                            ri.itemKey = it->second;
-                            ri.itemName = ResolveItemNameLocked(mySlot_, code);
-                            ri.senderSlot = senderSlot;
-                            ri.senderName = ResolvePlayerNameLocked(senderSlot);
-                            ri.flags = flags;
-                            receivedItems_.push_back(ri);
+                        bool wasEmpty = receivedItems_[globalIdx].itemKey.empty();
+                        ApReceivedItem ri;
+                        ri.itemKey = it->second;
+                        ri.itemName = ResolveItemNameLocked(mySlot_, code);
+                        ri.senderSlot = senderSlot;
+                        ri.senderName = ResolvePlayerNameLocked(senderSlot);
+                        ri.flags = flags;
+                        receivedItems_[globalIdx] = ri;
 
-                            // Only toast live arrivals (not historical replay on initial connect)
-                            if (isLiveDelta || (itemSavedCountReady_ && globalIdx >= itemSavedCount_))
-                            {
-                                std::string detail;
-                                if (senderSlot == mySlot_ && mySlot_ > 0)
-                                    detail = "Found " + ri.itemName + "!";
-                                else if (senderSlot <= 0)
-                                    detail = ri.itemName + " (Server)";
-                                else
-                                    detail = ri.itemName + " from " + ri.senderName;
-                                pendingToasts.push_back({
-                                    "Item Received",
-                                    detail,
-                                    ColorForItemFlags(flags),
-                                    0.0,
-                                    0.0
-                                });
-                            }
+                        // Only toast live arrivals (not historical replay on initial connect)
+                        if (wasEmpty && (isLiveDelta || (itemSavedCountReady_ && globalIdx >= itemSavedCount_)))
+                        {
+                            std::string detail;
+                            if (senderSlot == mySlot_ && mySlot_ > 0)
+                                detail = "Found " + ri.itemName + "!";
+                            else if (senderSlot <= 0)
+                                detail = ri.itemName + " (Server)";
+                            else
+                                detail = ri.itemName + " from " + ri.senderName;
+                            pendingToasts.push_back({
+                                "Item Received",
+                                detail,
+                                ColorForItemFlags(flags),
+                                0.0,
+                                0.0
+                            });
                         }
                     }
                 }
@@ -1094,7 +1296,7 @@ void ApClient::HandlePacket(const std::string& jsonText)
                     }
                 }
             }
-            if (isDeathLink && deathLinkEnabled)
+            if (isDeathLink && deathLinkEnabled.load())
             {
                 const auto& data = pkt.Get("data");
                 std::string source = data.Get("source").AsString("Unknown");
@@ -1145,7 +1347,7 @@ void ApClient::NetworkThreadMain(std::string hostPort, std::string slot, std::st
     while (!stopRequested_.load())
     {
         HINTERNET hSession = WinHttpOpen(
-            L"EnderLiliesDecrypted/1.1",
+            L"EnderLiliesDecrypted/1.2",
             WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
             WINHTTP_NO_PROXY_NAME,
             WINHTTP_NO_PROXY_BYPASS,
